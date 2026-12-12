@@ -21,11 +21,12 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.concurrency import run_in_threadpool
 
+from traceai import line_coverage
 from traceai.events import reset_events
 from traceai.requests import MAX_BODY_BYTES, unique_object
 
 SOURCES = ('tester', 'system', 'communication', 'unknown')
-CODE_BASIS = 'Source lines; coverage instrumentation is not enabled in the deployed service'
+CODE_BASIS = 'Source lines; line monitoring is unavailable in this process'
 SETUP_TIMEOUT = 90  # Covers a free-tier cold start of the target system.
 RUN_TIMEOUT = 240  # Check budget; final coverage lookup adds at most CHECK_TIMEOUT.
 CHECK_TIMEOUT = 30
@@ -92,6 +93,7 @@ async def system_setup(request: Request):
     except Exception:
         del sessions[session_id]
         raise
+    line_coverage.start()
     sessions[session_id] = 'ready'
     return JSONResponse(status_code=201, content={'session_id': session_id})
 
@@ -106,7 +108,10 @@ def system_report(request: Request):
         return problem(404, 'Unknown session.', 'system')
     if state != 'ready':
         return problem(409, 'Session preparation is still in progress.', 'system')
-    return {'session_id': session_id, 'coverage': {'code': {'covered': None, 'total': None, 'basis': CODE_BASIS}}}
+    counts = line_coverage.measure()
+    code = ({**counts, 'basis': line_coverage.BASIS} if counts
+            else {'covered': None, 'total': None, 'basis': CODE_BASIS})
+    return {'session_id': session_id, 'coverage': {'code': code}}
 
 
 # ---------------------------------------------------------------- tester
@@ -285,6 +290,49 @@ def code_coverage(http, target_url, session_id):
     return {'covered': None, 'total': None, 'basis': 'Source lines; the target system report was unavailable or malformed'}
 
 
+def _submission(check, status):
+    return check['method'] == 'POST' and check['path'] == '/api/v1/events' and check['expectedStatus'] == status
+
+
+def _link_rejection(check):
+    """A well-formed correction whose link is invalid (Model 1 rollback), not a schema rejection."""
+    body = check.get('body') if isinstance(check.get('body'), dict) else {}
+    data = body.get('data') if isinstance(body.get('data'), dict) else {}
+    return (_submission(check, 422) and body.get('eventType') == 'record.corrected'
+            and all(isinstance(data.get(key), str) and data[key].strip() for key in ('correctsEventId', 'reason')))
+
+
+def _derived_status(check, status):
+    expected = check.get('expectedBody')
+    return (check['method'] == 'GET' and check['path'].startswith('/api/v1/interactions/')
+            and check['expectedStatus'] == 200 and isinstance(expected, dict) and expected.get('status') == status)
+
+
+# Elements of docs/phase-5-models.md: Model 1 terminal outcomes and Model 2 derived states.
+MODEL_ELEMENTS = {
+    'M1 401 unauthenticated submission': lambda c: _submission(c, 401),
+    'M1 400 malformed JSON': lambda c: _submission(c, 400),
+    'M1 413 body too large': lambda c: _submission(c, 413),
+    'M1 422 invalid event': lambda c: _submission(c, 422) and not _link_rejection(c),
+    'M1 200 idempotent duplicate': lambda c: _submission(c, 200),
+    'M1 409 conflicting duplicate': lambda c: _submission(c, 409),
+    'M1 422 invalid correction link (rollback)': _link_rejection,
+    'M1 201 stored acknowledgement': lambda c: _submission(c, 201),
+    'M1 503 storage failure': lambda c: _submission(c, 503),
+    'M2 in_progress': lambda c: _derived_status(c, 'in_progress'),
+    'M2 completed': lambda c: _derived_status(c, 'completed'),
+    'M2 stopped': lambda c: _derived_status(c, 'stopped'),
+}
+MODEL_BASIS = ('Model elements in docs/phase-5-models.md exercised by at least one executed test: '
+               'the 9 terminal outcomes of Model 1 (event processing workflow) and the 3 states of '
+               'Model 2 (derived interaction status)')
+
+
+def model_coverage(executed_checks):
+    covered = [name for name, matches in MODEL_ELEMENTS.items() if any(matches(check) for check in executed_checks)]
+    return {'covered': len(covered), 'total': len(MODEL_ELEMENTS), 'basis': MODEL_BASIS}
+
+
 def coverage(status_tool, data, checks, results, code):
     executed = {row['test_id'] for row in results if row['outcome'] != 'skip'}
     operations = [op for op in data['operations']
@@ -296,7 +344,8 @@ def coverage(status_tool, data, checks, results, code):
             'component': {'covered': len(operations), 'total': len(data['operations']),
                           'basis': "Operations of the pod's common interface (Phase 2 Section 5.1) exercised by at least one executed test"},
             'system': {'covered': len(criteria), 'total': len(data['acceptanceCriteria']),
-                       'basis': 'Acceptance criteria AC-01 to AC-11 (Phase 2 Section 4.1) exercised by at least one executed test'}}
+                       'basis': 'Acceptance criteria AC-01 to AC-11 (Phase 2 Section 4.1) exercised by at least one executed test'},
+            'model': model_coverage([check for check in checks if check['name'] in executed])}
 
 
 def suite_plan():
@@ -323,7 +372,7 @@ def execute(app, session_id, session):
     target_url = session['target_url']
     report = {'session_id': session_id, 'target_url': target_url, 'results': [],
               'coverage': {name: {'covered': None, 'total': None, 'basis': 'Not measured because the tester aborted'}
-                           for name in ('code', 'component', 'system')}}
+                           for name in ('code', 'component', 'system', 'model')}}
     checks = []
     try:
         runner, checks, _ = suite_plan()

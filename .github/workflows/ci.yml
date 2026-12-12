@@ -43,6 +43,12 @@ jobs:
           python -m pip install -r requirements-dev.lock
           python -m pip install --no-deps -e .
           python -m pip check
+      - name: Static analysis (lint, security scan, dependency audit)
+        run: |
+          python -m pip install ruff==0.17.7 bandit==1.9.4 pip-audit==2.10.1
+          ruff check src tools tests --select E9,F
+          bandit -q -r src
+          pip-audit -r requirements-runtime.lock -r requirements-dev.lock --progress-spinner off
       - name: Validate contract and fixtures
         run: python tools/validate_contract.py
       - name: Apply and check migrations
