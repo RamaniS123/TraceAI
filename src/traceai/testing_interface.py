@@ -5,6 +5,7 @@ same checks. Tester and system test endpoints use {"message", "source"} error bo
 the course testing-interface specification requires.
 """
 import importlib.util
+import asyncio
 from importlib.resources import files
 import json
 import os
@@ -60,6 +61,7 @@ async def json_object(request):
 
 def init_state(app):
     app.state.system_sessions = {}
+    app.state.system_setup_lock = asyncio.Lock()
     app.state.tester_sessions = {}
     app.state.tester_lock = threading.Lock()
     app.state.tester_transport = None  # Tests inject an httpx.MockTransport here.
@@ -80,21 +82,25 @@ async def system_setup(request: Request):
         return problem(400, 'Body must be {"session_id": "<nonempty string>", "setup": {}}.', 'system')
     if not settings.test_reset_enabled:
         return problem(403, 'Test setup is disabled in this environment.', 'system')
-    sessions = request.app.state.system_sessions
-    if session_id in sessions:
-        return problem(409, 'This session ID already exists; use a new ID.', 'system')
-    sessions[session_id] = 'preparing'
-    try:
-        # Each session starts from the empty test dataset defined by the pod's reset operation.
-        await run_in_threadpool(reset_events, request.app.state.engine)
-    except SQLAlchemyError:
-        del sessions[session_id]
-        return problem(500, 'Could not reset the test dataset.', 'system')
-    except Exception:
-        del sessions[session_id]
-        raise
-    line_coverage.start()
-    sessions[session_id] = 'ready'
+    async with request.app.state.system_setup_lock:
+        sessions = request.app.state.system_sessions
+        if session_id in sessions:
+            return problem(409, 'This session ID already exists; use a new ID.', 'system')
+        # Close the previous measurement before resetting, even if its report was
+        # never fetched. Opaque keys avoid collisions between application instances.
+        line_coverage.stop()
+        key = str(uuid4())
+        sessions[session_id] = {'status': 'preparing', 'coverage_key': key}
+        try:
+            await run_in_threadpool(reset_events, request.app.state.engine)
+        except SQLAlchemyError:
+            del sessions[session_id]
+            return problem(500, 'Could not reset the test dataset.', 'system')
+        except Exception:
+            del sessions[session_id]
+            raise
+        line_coverage.start(key)
+        sessions[session_id]['status'] = 'ready'
     return JSONResponse(status_code=201, content={'session_id': session_id})
 
 
@@ -106,9 +112,9 @@ def system_report(request: Request):
     state = request.app.state.system_sessions.get(session_id)
     if state is None:
         return problem(404, 'Unknown session.', 'system')
-    if state != 'ready':
+    if state['status'] != 'ready':
         return problem(409, 'Session preparation is still in progress.', 'system')
-    counts = line_coverage.measure()
+    counts = line_coverage.finish(state['coverage_key'])
     code = ({**counts, 'basis': line_coverage.BASIS} if counts
             else {'covered': None, 'total': None, 'basis': CODE_BASIS})
     return {'session_id': session_id, 'coverage': {'code': code}}
@@ -277,7 +283,9 @@ def evaluate(runner, http, target_url, tokens, check, contract):
 def code_coverage(http, target_url, session_id):
     try:
         response = http.get(target_url + '/test/report', params={'session_id': session_id})
-        code = response.json()['coverage']['code'] if response.status_code == 200 else None
+        body = response.json() if response.status_code == 200 else None
+        code = (body['coverage']['code'] if isinstance(body, dict)
+                and body.get('session_id') == session_id else None)
     except (httpx.HTTPError, ValueError, KeyError, TypeError):
         code = None
     if isinstance(code, dict) and isinstance(code.get('basis'), str) and code['basis'].strip():

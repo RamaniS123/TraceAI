@@ -8,10 +8,13 @@ with automated checks, not an independent penetration test.
 ## Top-level claim
 
 > For its intended use (synthetic data in a coordinated classroom deployment),
-> TraceAI prevents unauthorized reading, writing and reset of records, rejects
-> hostile input without partial writes, does not leak secrets, and cannot be
-> used to send credentials or requests to unapproved hosts. The remaining risks
-> are known, documented and accepted for that use.
+> TraceAI applies bearer authorization to project API reads and writes and a
+> separate reset permission to the project reset route. Input validation,
+> transactions and safe errors limit malformed writes and information exposure
+> in the tested cases. The public tester can reset approved synthetic targets
+> without caller authentication; target approval limits destinations, not callers.
+> These controls support classroom use within the residual risks below; they do
+> not establish production security or independent acceptance of those risks.
 
 **Assets:**
 - event records, review and correction links, and audit reports;

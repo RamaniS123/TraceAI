@@ -20,7 +20,7 @@ deployment.
 | LIM-10 | No user accounts, tenant-scoped authorization or cross-interaction search; the API token grants access to all records | REQ-11 | Medium | Not for multi-tenant use |
 | LIM-12 | The 5 s database statement timeout exceeds the 1 s latency target and does not cap total request time (runbook FM-03) | REQ-13 | Medium | Candidate fix: concurrency and time budgets with a safe 503. Not implemented. |
 | LIM-13 | Model coverage is 11/12: the storage-failure (503) outcome cannot be triggered by a black-box tester | Testing | Low | Covered by PostgreSQL integration tests instead (AC-06) |
-| LIM-14 | Line coverage is measured per process since the latest `/test/setup`, so overlapping sessions share one count | Testing | Low | Run one session at a time (as LIM-02 already requires) |
+| LIM-14 | Coverage observes process-wide traffic between setup and the first report/next setup; project requests do not identify a session | Testing | Low | Reports are frozen per session, but measurements still need serial coordinated traffic (LIM-02). Pre-setup imports are excluded. |
 | LIM-15 | Render resource limits (memory, CPU, database size and connections) not recorded; runbook items L-01 to L-09 | Operations | Medium | Render owner to fill these in from the dashboard |
 | LIM-16 | No cryptographic tamper evidence; integrity relies on API immutability and a trusted database operator | REQ-09 | Medium | Hash-chained or signed records |
 
@@ -28,7 +28,7 @@ deployment.
 
 | ID | Was | Resolution |
 |---|---|---|
-| LIM-06 | Own code coverage reported as `null` | The system's `/test/report` now returns measured line counts ([testing interface](testing-interface.md)) |
+| LIM-06 | Own code coverage reported as `null` | Implemented: observed line counts with frozen session snapshots ([testing interface](testing-interface.md)). Final deployed counts still require verification. |
 | LIM-11 | Fresh reverse cross-team run blocked | On Nov 22, 2026, Team 103 tested us 130/130 and we tested Team 103 126/126 ([evidence](evidence/)). A final-version rerun is still required after deployment. |
 | — | Tester omitted `coverage.model` (course report format v2) | Added: 12 model elements from [phase-5-models.md](phase-5-models.md) |
 | — | No static analysis or dependency audit | CI runs `ruff`, `bandit` and `pip-audit`; two vulnerable dependencies were bumped |

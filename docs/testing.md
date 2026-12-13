@@ -63,7 +63,7 @@ Repeat with the other team's base URL and credentials. The evaluator uses the
 same fixed inputs and expected outputs for both teams. These results validate
 the selected functional profile. Both directions passed the adopted 0.4.2 baseline
 on November 1. The fresh November 21 forward suite passed; the independent peer
-system report and fresh reverse exchange remain network-blocked.
+system report remained network-blocked; the November 22 peer-supplied reverse report later recorded 130/130. Final-release reciprocal verification remains pending.
 
 For a local running service, using its isolated test dataset:
 

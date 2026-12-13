@@ -21,12 +21,16 @@ project API keeps the pod's `ErrorResponse` format.
   unavailable database returns `500 {"source": "system"}`; reset disabled by
   configuration returns 403.
 - `GET /test/report?session_id=...` needs no token and returns code coverage:
-  executable source lines of the `traceai` package executed since the latest
-  setup, measured process-wide with Python's `sys.monitoring`
+  executable source lines of the `traceai` package observed after that session's
+  setup, measured process-wide with Python 3.12's `sys.monitoring`
   (`src/traceai/line_coverage.py`). Each line reports once and is then disabled,
-  so the overhead is negligible. Module-level lines count as executed at import;
-  the test harness (`testing_interface.py`) is excluded. Overlapping sessions share
-  one measurement. If monitoring is unavailable, `covered` and `total` are `null`
+  avoiding repeated callbacks for that code location. No execution credit is
+  inferred for imports before setup. The test harness and counter are excluded.
+  The first report freezes the measurement. A new authorized setup also freezes
+  the previous measurement before resetting data, even if it was never fetched.
+  Each session retains its own frozen counts; old IDs never read a newer session's
+  counter. Project traffic carries no session ID, so coordinated serial traffic
+  is still required. If monitoring tool IDs are unavailable, counts are `null`
   with an explanatory `basis`.
 - Project requests do not carry a session ID. Every session starts from the empty
   dataset, so run one session at a time: a new setup clears the previous session's
