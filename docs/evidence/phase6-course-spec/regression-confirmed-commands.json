@@ -1,0 +1,90 @@
+{
+  "code_revision": "935b1ba6233e1d1b0f7ae32db04825bd66db7a24",
+  "phase": "regression",
+  "database_role": "regression",
+  "database_name": "traceai_fix_regression_test",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/traceai-audit-venv/bin/python",
+        "-m",
+        "alembic",
+        "upgrade",
+        "head"
+      ],
+      "cwd": "/workspace/TraceAI-latest-audit",
+      "exit_code": 0,
+      "started_at": "2026-12-13T03:44:17.297712+00:00",
+      "finished_at": "2026-12-13T03:44:17.948769+00:00",
+      "log": "regression-confirmed-0.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/tmp/traceai-audit-venv/bin/python",
+        "-m",
+        "alembic",
+        "upgrade",
+        "head"
+      ],
+      "cwd": "/workspace/TraceAI-latest-audit",
+      "exit_code": 0,
+      "started_at": "2026-12-13T03:44:17.948966+00:00",
+      "finished_at": "2026-12-13T03:44:18.599247+00:00",
+      "log": "regression-confirmed-1.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/tmp/traceai-audit-venv/bin/python",
+        "-m",
+        "alembic",
+        "check"
+      ],
+      "cwd": "/workspace/TraceAI-latest-audit",
+      "exit_code": 0,
+      "started_at": "2026-12-13T03:44:18.599441+00:00",
+      "finished_at": "2026-12-13T03:44:19.468553+00:00",
+      "log": "regression-confirmed-2.log",
+      "log_sha256": "43d345b67ace77ab8c4cbf575a3baddf66e8623cf7d1e0b78e602b1d641ecf50"
+    },
+    {
+      "argv": [
+        "/tmp/traceai-audit-venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=/workspace/TraceAI-latest-audit/docs/evidence/phase6-course-spec/pytest.xml"
+      ],
+      "cwd": "/workspace/TraceAI-latest-audit",
+      "exit_code": 0,
+      "started_at": "2026-12-13T03:44:19.468713+00:00",
+      "finished_at": "2026-12-13T03:44:31.777215+00:00",
+      "log": "regression-confirmed-3.log",
+      "log_sha256": "383ae5f5ace97c4447d3c5dca8fdd845a75ac90d090bf3a83dc8bdadbc210bd4"
+    },
+    {
+      "argv": [
+        "/tmp/traceai-audit-venv/bin/python",
+        "tools/check_local_reliability.py",
+        "--allow-test-reset",
+        "--report",
+        "/workspace/TraceAI-latest-audit/docs/evidence/phase6-course-spec/reliability.json"
+      ],
+      "cwd": "/workspace/TraceAI-latest-audit",
+      "exit_code": 0,
+      "started_at": "2026-12-13T03:44:31.778909+00:00",
+      "finished_at": "2026-12-13T03:44:35.879468+00:00",
+      "log": "regression-confirmed-4.log",
+      "log_sha256": "0babb4c5226a7d22bdf4a861b2ae5d68c81228cd18d0a1e0c1d0998171269692"
+    }
+  ],
+  "environment_overrides": {
+    "PYTHONPATH": "/workspace/TraceAI-latest-audit/src:/workspace/TraceAI-latest-audit",
+    "database_variables": "matching private URL for the named isolated database; value omitted",
+    "active_monitoring": false
+  },
+  "public_or_peer_requests": false
+}

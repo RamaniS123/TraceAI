@@ -1,0 +1,2974 @@
+EEEEEEEEEEEEEEEEEEEEEEEEE.EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEF.EEE [ 24%]
+EEF..................................................................... [ 49%]
+........................................................................ [ 74%]
+........................................................................ [ 99%]
+..                                                                       [100%]
+==================================== ERRORS ====================================
+____ ERROR at setup of test_complete_shared_scenario[phase-3-scenario.json] ____
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_complete_shared_scenario[phase-4-timeline-scenario.json] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_complete_shared_scenario[phase-4-records-scenario.json] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_complete_shared_scenario[phase-4-reports-scenario.json] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+____________ ERROR at setup of test_six_event_types_can_be_recorded ____________
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_exact_body_boundaries_without_content_length[65536-201] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_exact_body_boundaries_without_content_length[65537-413] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_____ ERROR at setup of test_oversize_uses_utf8_bytes_not_character_count ______
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+__ ERROR at setup of test_normalized_timestamp_and_numeric_duplicate_equality __
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_numeric_precision_is_not_lost_in_storage_or_duplicate_check _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+___ ERROR at setup of test_full_timestamp_precision_ties_and_terminal_status ___
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+______ ERROR at setup of test_concurrent_identical_submissions_store_once ______
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_________ ERROR at setup of test_bad_reset_preserves_records[payload0] _________
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_________ ERROR at setup of test_bad_reset_preserves_records[payload1] _________
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_________ ERROR at setup of test_bad_reset_preserves_records[payload2] _________
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_________ ERROR at setup of test_bad_reset_preserves_records[payload3] _________
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_________ ERROR at setup of test_bad_reset_preserves_records[payload4] _________
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+___________ ERROR at setup of test_bad_reset_preserves_records[None] ___________
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_____ ERROR at setup of test_malformed_json_is_rejected_without_records[{] _____
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+___ ERROR at setup of test_malformed_json_is_rejected_without_records[\xff] ____
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_malformed_json_is_rejected_without_records[{"eventId":"a","eventId":"b"}] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+____ ERROR at setup of test_malformed_json_is_rejected_without_records[NaN] ____
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_malformed_json_is_rejected_without_records[Infinity] __
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_authentication_precedes_parsing_and_missing_credentials_fail_closed _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+__ ERROR at setup of test_reset_disabled_by_default_and_reset_role_can_submit __
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_________ ERROR at setup of test_documented_contract_is_served_in_docs _________
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_rejected_media_types_and_routes_use_safe_error_shape __
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_review_preserves_reviewer_action_reason_and_exact_timestamp[accept] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_review_preserves_reviewer_action_reason_and_exact_timestamp[override] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_review_preserves_reviewer_action_reason_and_exact_timestamp[reject] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_review_preserves_reviewer_action_reason_and_exact_timestamp[escalate] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_incomplete_reviews_are_rejected_without_storage[data0] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_incomplete_reviews_are_rejected_without_storage[data1] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_incomplete_reviews_are_rejected_without_storage[data2] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_incomplete_reviews_are_rejected_without_storage[data3] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_incomplete_reviews_are_rejected_without_storage[data4] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_incomplete_reviews_are_rejected_without_storage[data5] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_incomplete_reviews_are_rejected_without_storage[data6] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_incomplete_reviews_are_rejected_without_storage[data7] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_incomplete_reviews_are_rejected_without_storage[data8] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_correction_preserves_original_receipt_and_exposes_link _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_missing_self_and_cross_interaction_targets_fail_atomically_with_same_safe_error _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_correction_can_be_retried_after_its_missing_target_is_accepted _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_multiple_corrections_and_chains_are_kept_as_separate_records _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_changed_correction_id_conflicts_without_retargeting_or_rewriting _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_invalid_legacy_correction_chain_cannot_receive_a_new_correction _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+____ ERROR at setup of test_concurrent_identical_corrections_store_one_copy ____
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_review_identifier_and_reason_limits_accept_the_exact_boundaries _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_correction_target_uses_the_existing_event_id_domain_without_normalization _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_previously_accepted_review_details_remain_readable_without_rewrite _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_audit_report_contains_one_interaction_versions_reviews_corrections_and_metadata _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_audit_report_authentication_precedes_interaction_lookup[none] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_audit_report_authentication_precedes_interaction_lookup[invalid] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+___ ERROR at setup of test_unknown_report_is_404_and_creates_no_interaction ____
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_audit_report_is_repeatable_read_only_and_not_cached_after_reset _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_report_recomputes_incomplete_interaction_when_late_events_arrive _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_____ ERROR at setup of test_audit_report_preserves_exact_numeric_payloads _____
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_failed_transaction_rolls_back_before_acknowledgement[statement-write] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_failed_transaction_rolls_back_before_acknowledgement[statement-reset] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_failed_transaction_rolls_back_before_acknowledgement[commit-write] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_failed_transaction_rolls_back_before_acknowledgement[commit-reset] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_pool_reconnects_after_postgresql_terminates_idle_connection _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_blocked_database_write_times_out_without_partial_storage _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_postgresql_deferred_failure_at_commit_preserves_previous_data[write] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_postgresql_deferred_failure_at_commit_preserves_previous_data[reset] _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_ ERROR at setup of test_head_health_checks_database_and_matches_get_release_headers _
+
+app_settings = Settings(database_url=SecretStr('**********'), api_token=SecretStr('**********'), reset_token=SecretStr('**********'), test_reset_enabled=True, storage_timeout_ms=5000)
+
+    @pytest.fixture
+    def client(app_settings):
+        with TestClient(create_app(app_settings)) as client:
+            client.api_headers = {'Authorization': 'Bearer ' + app_settings.api_token.get_secret_value()}
+            client.reset_headers = {'Authorization': 'Bearer ' + app_settings.reset_token.get_secret_value()}
+            response = client.post('/api/v1/test/reset', headers=client.reset_headers, json={'confirm': True})
+>           assert response.status_code == 200, 'Test database must be migrated and reachable'
+E           AssertionError: Test database must be migrated and reachable
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_api.py:44: AssertionError
+_____________ ERROR at setup of test_grouping_and_json_round_trip ______________
+
+self = <sqlalchemy.engine.base.Connection object at 0x7fac73b349b0>
+engine = Engine([REDACTED LOCAL CONNECTION STRING]
+connection = None, _has_events = None, _allow_revalidate = True
+_allow_autobegin = True
+
+    def __init__(
+        self,
+        engine: Engine,
+        connection: Optional[PoolProxiedConnection] = None,
+        _has_events: Optional[bool] = None,
+        _allow_revalidate: bool = True,
+        _allow_autobegin: bool = True,
+    ):
+        """Construct a new Connection."""
+        self.engine = engine
+        self.dialect = dialect = engine.dialect
+    
+        if connection is None:
+            try:
+>               self._dbapi_connection = engine.raw_connection()
+                                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:3319: in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:448: in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:1290: in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:712: in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:178: in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:176: in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:389: in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:674: in __init__
+    self.__connect()
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:900: in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:896: in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py:667: in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:630: in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'psycopg.Connection'>
+conninfo = "host=127.0.0.1 dbname=traceai_fix_regression_test user=traceai_fix password=[REDACTED LOCAL CREDENTIAL] port=32770 connect_timeout=3 options='-c statement_timeout=5000' hostaddr=127.0.0.1"
+autocommit = False, prepare_threshold = 5
+context = <psycopg.adapt.AdaptersMap object at 0x7fac73b34ad0>
+row_factory = None, cursor_factory = None
+kwargs = {'host': '127.0.0.1', 'dbname': 'traceai_fix_regression_test', 'user': 'traceai_fix', 'password': '[REDACTED LOCAL CREDENTIAL]', ...}
+
+    @classmethod
+    def connect(
+        cls,
+        conninfo: str = "",
+        *,
+        autocommit: bool = False,
+        prepare_threshold: int | None = 5,
+        context: AdaptContext | None = None,
+        row_factory: RowFactory[Row] | None = None,
+        cursor_factory: type[Cursor[Row]] | None = None,
+        **kwargs: ConnParam,
+    ) -> Self:
+        """
+        Connect to a database server and return a new `Connection` instance.
+        """
+    
+        params = cls._get_connection_params(conninfo, **kwargs)
+        timeout = timeout_from_conninfo(params)
+        rv = None
+        attempts = conninfo_attempts(params)
+        conn_errors: list[tuple[e.Error, str]] = []
+        for attempt in attempts:
+            tdescr = (attempt.get("host"), attempt.get("port"), attempt.get("hostaddr"))
+            descr = "host: %r, port: %r, hostaddr: %r" % tdescr
+            logger.debug("connection attempt: %s", descr)
+            try:
+                conninfo = make_conninfo("", **attempt)
+                gen = cls._connect_gen(conninfo)
+                rv = waiting.wait_conn(gen, interval=_WAIT_INTERVAL, timeout=timeout)
+            except e._WaitTimeout:
+                tex = e.ConnectionTimeout("connection timeout expired")
+                logger.debug("connection failed: %s: %s", descr, str(tex))
+                conn_errors.append((tex, descr))
+            except e.Error as ex:
+                logger.debug("connection failed: %s: %s", descr, str(ex))
+                conn_errors.append((ex, descr))
+            except e._NO_TRACEBACK as ex:
+                raise ex.with_traceback(None)
+            else:
+                logger.debug("connection succeeded: %s", descr)
+                break
+    
+        if not rv:
+            last_ex = conn_errors[-1][0]
+            if len(conn_errors) == 1:
+>               raise last_ex.with_traceback(None)
+E               psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 32770 failed: Connection refused
+E               	Is the server running on that host and accepting TCP/IP connections?
+
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/psycopg/connection.py:126: OperationalError
+
+The above exception was the direct cause of the following exception:
+
+engine = Engine([REDACTED LOCAL CONNECTION STRING]
+
+    @pytest.fixture
+    def transaction(engine):
+>       with engine.connect() as connection:
+             ^^^^^^^^^^^^^^^^
+
+tests/integration/test_foundation.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:3295: in connect
+    return self._connection_cls(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:146: in __init__
+    Connection._handle_dbapi_exception_noconnection(
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:2450: in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:144: in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:3319: in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:448: in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:1290: in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:712: in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:178: in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:176: in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:389: in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:674: in __init__
+    self.__connect()
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:900: in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:896: in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py:667: in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:630: in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'psycopg.Connection'>
+conninfo = "host=127.0.0.1 dbname=traceai_fix_regression_test user=traceai_fix password=[REDACTED LOCAL CREDENTIAL] port=32770 connect_timeout=3 options='-c statement_timeout=5000' hostaddr=127.0.0.1"
+autocommit = False, prepare_threshold = 5
+context = <psycopg.adapt.AdaptersMap object at 0x7fac73b34ad0>
+row_factory = None, cursor_factory = None
+kwargs = {'host': '127.0.0.1', 'dbname': 'traceai_fix_regression_test', 'user': 'traceai_fix', 'password': '[REDACTED LOCAL CREDENTIAL]', ...}
+
+    @classmethod
+    def connect(
+        cls,
+        conninfo: str = "",
+        *,
+        autocommit: bool = False,
+        prepare_threshold: int | None = 5,
+        context: AdaptContext | None = None,
+        row_factory: RowFactory[Row] | None = None,
+        cursor_factory: type[Cursor[Row]] | None = None,
+        **kwargs: ConnParam,
+    ) -> Self:
+        """
+        Connect to a database server and return a new `Connection` instance.
+        """
+    
+        params = cls._get_connection_params(conninfo, **kwargs)
+        timeout = timeout_from_conninfo(params)
+        rv = None
+        attempts = conninfo_attempts(params)
+        conn_errors: list[tuple[e.Error, str]] = []
+        for attempt in attempts:
+            tdescr = (attempt.get("host"), attempt.get("port"), attempt.get("hostaddr"))
+            descr = "host: %r, port: %r, hostaddr: %r" % tdescr
+            logger.debug("connection attempt: %s", descr)
+            try:
+                conninfo = make_conninfo("", **attempt)
+                gen = cls._connect_gen(conninfo)
+                rv = waiting.wait_conn(gen, interval=_WAIT_INTERVAL, timeout=timeout)
+            except e._WaitTimeout:
+                tex = e.ConnectionTimeout("connection timeout expired")
+                logger.debug("connection failed: %s: %s", descr, str(tex))
+                conn_errors.append((tex, descr))
+            except e.Error as ex:
+                logger.debug("connection failed: %s: %s", descr, str(ex))
+                conn_errors.append((ex, descr))
+            except e._NO_TRACEBACK as ex:
+                raise ex.with_traceback(None)
+            else:
+                logger.debug("connection succeeded: %s", descr)
+                break
+    
+        if not rv:
+            last_ex = conn_errors[-1][0]
+            if len(conn_errors) == 1:
+>               raise last_ex.with_traceback(None)
+E               sqlalchemy.exc.OperationalError: (psycopg.OperationalError) connection failed: connection to server at "127.0.0.1", port 32770 failed: Connection refused
+E               	Is the server running on that host and accepting TCP/IP connections?
+E               (Background on this error at: https://sqlalche.me/e/20/e3q8)
+
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/psycopg/connection.py:126: OperationalError
+_ ERROR at setup of test_duplicate_primary_key_rejected_without_partial_write __
+
+self = <sqlalchemy.engine.base.Connection object at 0x7fac73bfddf0>
+engine = Engine([REDACTED LOCAL CONNECTION STRING]
+connection = None, _has_events = None, _allow_revalidate = True
+_allow_autobegin = True
+
+    def __init__(
+        self,
+        engine: Engine,
+        connection: Optional[PoolProxiedConnection] = None,
+        _has_events: Optional[bool] = None,
+        _allow_revalidate: bool = True,
+        _allow_autobegin: bool = True,
+    ):
+        """Construct a new Connection."""
+        self.engine = engine
+        self.dialect = dialect = engine.dialect
+    
+        if connection is None:
+            try:
+>               self._dbapi_connection = engine.raw_connection()
+                                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:3319: in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:448: in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:1290: in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:712: in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:178: in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:176: in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:389: in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:674: in __init__
+    self.__connect()
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:900: in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:896: in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py:667: in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:630: in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'psycopg.Connection'>
+conninfo = "host=127.0.0.1 dbname=traceai_fix_regression_test user=traceai_fix password=[REDACTED LOCAL CREDENTIAL] port=32770 connect_timeout=3 options='-c statement_timeout=5000' hostaddr=127.0.0.1"
+autocommit = False, prepare_threshold = 5
+context = <psycopg.adapt.AdaptersMap object at 0x7fac73b1d5b0>
+row_factory = None, cursor_factory = None
+kwargs = {'host': '127.0.0.1', 'dbname': 'traceai_fix_regression_test', 'user': 'traceai_fix', 'password': '[REDACTED LOCAL CREDENTIAL]', ...}
+
+    @classmethod
+    def connect(
+        cls,
+        conninfo: str = "",
+        *,
+        autocommit: bool = False,
+        prepare_threshold: int | None = 5,
+        context: AdaptContext | None = None,
+        row_factory: RowFactory[Row] | None = None,
+        cursor_factory: type[Cursor[Row]] | None = None,
+        **kwargs: ConnParam,
+    ) -> Self:
+        """
+        Connect to a database server and return a new `Connection` instance.
+        """
+    
+        params = cls._get_connection_params(conninfo, **kwargs)
+        timeout = timeout_from_conninfo(params)
+        rv = None
+        attempts = conninfo_attempts(params)
+        conn_errors: list[tuple[e.Error, str]] = []
+        for attempt in attempts:
+            tdescr = (attempt.get("host"), attempt.get("port"), attempt.get("hostaddr"))
+            descr = "host: %r, port: %r, hostaddr: %r" % tdescr
+            logger.debug("connection attempt: %s", descr)
+            try:
+                conninfo = make_conninfo("", **attempt)
+                gen = cls._connect_gen(conninfo)
+                rv = waiting.wait_conn(gen, interval=_WAIT_INTERVAL, timeout=timeout)
+            except e._WaitTimeout:
+                tex = e.ConnectionTimeout("connection timeout expired")
+                logger.debug("connection failed: %s: %s", descr, str(tex))
+                conn_errors.append((tex, descr))
+            except e.Error as ex:
+                logger.debug("connection failed: %s: %s", descr, str(ex))
+                conn_errors.append((ex, descr))
+            except e._NO_TRACEBACK as ex:
+                raise ex.with_traceback(None)
+            else:
+                logger.debug("connection succeeded: %s", descr)
+                break
+    
+        if not rv:
+            last_ex = conn_errors[-1][0]
+            if len(conn_errors) == 1:
+>               raise last_ex.with_traceback(None)
+E               psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 32770 failed: Connection refused
+E               	Is the server running on that host and accepting TCP/IP connections?
+
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/psycopg/connection.py:126: OperationalError
+
+The above exception was the direct cause of the following exception:
+
+engine = Engine([REDACTED LOCAL CONNECTION STRING]
+
+    @pytest.fixture
+    def transaction(engine):
+>       with engine.connect() as connection:
+             ^^^^^^^^^^^^^^^^
+
+tests/integration/test_foundation.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:3295: in connect
+    return self._connection_cls(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:146: in __init__
+    Connection._handle_dbapi_exception_noconnection(
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:2450: in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:144: in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:3319: in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:448: in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:1290: in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:712: in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:178: in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:176: in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:389: in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:674: in __init__
+    self.__connect()
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:900: in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:896: in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py:667: in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:630: in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'psycopg.Connection'>
+conninfo = "host=127.0.0.1 dbname=traceai_fix_regression_test user=traceai_fix password=[REDACTED LOCAL CREDENTIAL] port=32770 connect_timeout=3 options='-c statement_timeout=5000' hostaddr=127.0.0.1"
+autocommit = False, prepare_threshold = 5
+context = <psycopg.adapt.AdaptersMap object at 0x7fac73b1d5b0>
+row_factory = None, cursor_factory = None
+kwargs = {'host': '127.0.0.1', 'dbname': 'traceai_fix_regression_test', 'user': 'traceai_fix', 'password': '[REDACTED LOCAL CREDENTIAL]', ...}
+
+    @classmethod
+    def connect(
+        cls,
+        conninfo: str = "",
+        *,
+        autocommit: bool = False,
+        prepare_threshold: int | None = 5,
+        context: AdaptContext | None = None,
+        row_factory: RowFactory[Row] | None = None,
+        cursor_factory: type[Cursor[Row]] | None = None,
+        **kwargs: ConnParam,
+    ) -> Self:
+        """
+        Connect to a database server and return a new `Connection` instance.
+        """
+    
+        params = cls._get_connection_params(conninfo, **kwargs)
+        timeout = timeout_from_conninfo(params)
+        rv = None
+        attempts = conninfo_attempts(params)
+        conn_errors: list[tuple[e.Error, str]] = []
+        for attempt in attempts:
+            tdescr = (attempt.get("host"), attempt.get("port"), attempt.get("hostaddr"))
+            descr = "host: %r, port: %r, hostaddr: %r" % tdescr
+            logger.debug("connection attempt: %s", descr)
+            try:
+                conninfo = make_conninfo("", **attempt)
+                gen = cls._connect_gen(conninfo)
+                rv = waiting.wait_conn(gen, interval=_WAIT_INTERVAL, timeout=timeout)
+            except e._WaitTimeout:
+                tex = e.ConnectionTimeout("connection timeout expired")
+                logger.debug("connection failed: %s: %s", descr, str(tex))
+                conn_errors.append((tex, descr))
+            except e.Error as ex:
+                logger.debug("connection failed: %s: %s", descr, str(ex))
+                conn_errors.append((ex, descr))
+            except e._NO_TRACEBACK as ex:
+                raise ex.with_traceback(None)
+            else:
+                logger.debug("connection succeeded: %s", descr)
+                break
+    
+        if not rv:
+            last_ex = conn_errors[-1][0]
+            if len(conn_errors) == 1:
+>               raise last_ex.with_traceback(None)
+E               sqlalchemy.exc.OperationalError: (psycopg.OperationalError) connection failed: connection to server at "127.0.0.1", port 32770 failed: Connection refused
+E               	Is the server running on that host and accepting TCP/IP connections?
+E               (Background on this error at: https://sqlalche.me/e/20/e3q8)
+
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/psycopg/connection.py:126: OperationalError
+____________ ERROR at setup of test_database_constraints[changes0] _____________
+
+self = <sqlalchemy.engine.base.Connection object at 0x7fac73b3bcb0>
+engine = Engine([REDACTED LOCAL CONNECTION STRING]
+connection = None, _has_events = None, _allow_revalidate = True
+_allow_autobegin = True
+
+    def __init__(
+        self,
+        engine: Engine,
+        connection: Optional[PoolProxiedConnection] = None,
+        _has_events: Optional[bool] = None,
+        _allow_revalidate: bool = True,
+        _allow_autobegin: bool = True,
+    ):
+        """Construct a new Connection."""
+        self.engine = engine
+        self.dialect = dialect = engine.dialect
+    
+        if connection is None:
+            try:
+>               self._dbapi_connection = engine.raw_connection()
+                                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:3319: in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:448: in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:1290: in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:712: in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:178: in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:176: in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:389: in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:674: in __init__
+    self.__connect()
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:900: in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:896: in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py:667: in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:630: in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'psycopg.Connection'>
+conninfo = "host=127.0.0.1 dbname=traceai_fix_regression_test user=traceai_fix password=[REDACTED LOCAL CREDENTIAL] port=32770 connect_timeout=3 options='-c statement_timeout=5000' hostaddr=127.0.0.1"
+autocommit = False, prepare_threshold = 5
+context = <psycopg.adapt.AdaptersMap object at 0x7fac73b6dd30>
+row_factory = None, cursor_factory = None
+kwargs = {'host': '127.0.0.1', 'dbname': 'traceai_fix_regression_test', 'user': 'traceai_fix', 'password': '[REDACTED LOCAL CREDENTIAL]', ...}
+
+    @classmethod
+    def connect(
+        cls,
+        conninfo: str = "",
+        *,
+        autocommit: bool = False,
+        prepare_threshold: int | None = 5,
+        context: AdaptContext | None = None,
+        row_factory: RowFactory[Row] | None = None,
+        cursor_factory: type[Cursor[Row]] | None = None,
+        **kwargs: ConnParam,
+    ) -> Self:
+        """
+        Connect to a database server and return a new `Connection` instance.
+        """
+    
+        params = cls._get_connection_params(conninfo, **kwargs)
+        timeout = timeout_from_conninfo(params)
+        rv = None
+        attempts = conninfo_attempts(params)
+        conn_errors: list[tuple[e.Error, str]] = []
+        for attempt in attempts:
+            tdescr = (attempt.get("host"), attempt.get("port"), attempt.get("hostaddr"))
+            descr = "host: %r, port: %r, hostaddr: %r" % tdescr
+            logger.debug("connection attempt: %s", descr)
+            try:
+                conninfo = make_conninfo("", **attempt)
+                gen = cls._connect_gen(conninfo)
+                rv = waiting.wait_conn(gen, interval=_WAIT_INTERVAL, timeout=timeout)
+            except e._WaitTimeout:
+                tex = e.ConnectionTimeout("connection timeout expired")
+                logger.debug("connection failed: %s: %s", descr, str(tex))
+                conn_errors.append((tex, descr))
+            except e.Error as ex:
+                logger.debug("connection failed: %s: %s", descr, str(ex))
+                conn_errors.append((ex, descr))
+            except e._NO_TRACEBACK as ex:
+                raise ex.with_traceback(None)
+            else:
+                logger.debug("connection succeeded: %s", descr)
+                break
+    
+        if not rv:
+            last_ex = conn_errors[-1][0]
+            if len(conn_errors) == 1:
+>               raise last_ex.with_traceback(None)
+E               psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 32770 failed: Connection refused
+E               	Is the server running on that host and accepting TCP/IP connections?
+
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/psycopg/connection.py:126: OperationalError
+
+The above exception was the direct cause of the following exception:
+
+engine = Engine([REDACTED LOCAL CONNECTION STRING]
+
+    @pytest.fixture
+    def transaction(engine):
+>       with engine.connect() as connection:
+             ^^^^^^^^^^^^^^^^
+
+tests/integration/test_foundation.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:3295: in connect
+    return self._connection_cls(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:146: in __init__
+    Connection._handle_dbapi_exception_noconnection(
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:2450: in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:144: in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:3319: in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:448: in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:1290: in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:712: in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:178: in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:176: in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:389: in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:674: in __init__
+    self.__connect()
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:900: in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:896: in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py:667: in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:630: in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'psycopg.Connection'>
+conninfo = "host=127.0.0.1 dbname=traceai_fix_regression_test user=traceai_fix password=[REDACTED LOCAL CREDENTIAL] port=32770 connect_timeout=3 options='-c statement_timeout=5000' hostaddr=127.0.0.1"
+autocommit = False, prepare_threshold = 5
+context = <psycopg.adapt.AdaptersMap object at 0x7fac73b6dd30>
+row_factory = None, cursor_factory = None
+kwargs = {'host': '127.0.0.1', 'dbname': 'traceai_fix_regression_test', 'user': 'traceai_fix', 'password': '[REDACTED LOCAL CREDENTIAL]', ...}
+
+    @classmethod
+    def connect(
+        cls,
+        conninfo: str = "",
+        *,
+        autocommit: bool = False,
+        prepare_threshold: int | None = 5,
+        context: AdaptContext | None = None,
+        row_factory: RowFactory[Row] | None = None,
+        cursor_factory: type[Cursor[Row]] | None = None,
+        **kwargs: ConnParam,
+    ) -> Self:
+        """
+        Connect to a database server and return a new `Connection` instance.
+        """
+    
+        params = cls._get_connection_params(conninfo, **kwargs)
+        timeout = timeout_from_conninfo(params)
+        rv = None
+        attempts = conninfo_attempts(params)
+        conn_errors: list[tuple[e.Error, str]] = []
+        for attempt in attempts:
+            tdescr = (attempt.get("host"), attempt.get("port"), attempt.get("hostaddr"))
+            descr = "host: %r, port: %r, hostaddr: %r" % tdescr
+            logger.debug("connection attempt: %s", descr)
+            try:
+                conninfo = make_conninfo("", **attempt)
+                gen = cls._connect_gen(conninfo)
+                rv = waiting.wait_conn(gen, interval=_WAIT_INTERVAL, timeout=timeout)
+            except e._WaitTimeout:
+                tex = e.ConnectionTimeout("connection timeout expired")
+                logger.debug("connection failed: %s: %s", descr, str(tex))
+                conn_errors.append((tex, descr))
+            except e.Error as ex:
+                logger.debug("connection failed: %s: %s", descr, str(ex))
+                conn_errors.append((ex, descr))
+            except e._NO_TRACEBACK as ex:
+                raise ex.with_traceback(None)
+            else:
+                logger.debug("connection succeeded: %s", descr)
+                break
+    
+        if not rv:
+            last_ex = conn_errors[-1][0]
+            if len(conn_errors) == 1:
+>               raise last_ex.with_traceback(None)
+E               sqlalchemy.exc.OperationalError: (psycopg.OperationalError) connection failed: connection to server at "127.0.0.1", port 32770 failed: Connection refused
+E               	Is the server running on that host and accepting TCP/IP connections?
+E               (Background on this error at: https://sqlalche.me/e/20/e3q8)
+
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/psycopg/connection.py:126: OperationalError
+____________ ERROR at setup of test_database_constraints[changes1] _____________
+
+self = <sqlalchemy.engine.base.Connection object at 0x7fac73b36690>
+engine = Engine([REDACTED LOCAL CONNECTION STRING]
+connection = None, _has_events = None, _allow_revalidate = True
+_allow_autobegin = True
+
+    def __init__(
+        self,
+        engine: Engine,
+        connection: Optional[PoolProxiedConnection] = None,
+        _has_events: Optional[bool] = None,
+        _allow_revalidate: bool = True,
+        _allow_autobegin: bool = True,
+    ):
+        """Construct a new Connection."""
+        self.engine = engine
+        self.dialect = dialect = engine.dialect
+    
+        if connection is None:
+            try:
+>               self._dbapi_connection = engine.raw_connection()
+                                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:3319: in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:448: in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:1290: in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:712: in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:178: in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:176: in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:389: in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:674: in __init__
+    self.__connect()
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:900: in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:896: in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py:667: in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:630: in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'psycopg.Connection'>
+conninfo = "host=127.0.0.1 dbname=traceai_fix_regression_test user=traceai_fix password=[REDACTED LOCAL CREDENTIAL] port=32770 connect_timeout=3 options='-c statement_timeout=5000' hostaddr=127.0.0.1"
+autocommit = False, prepare_threshold = 5
+context = <psycopg.adapt.AdaptersMap object at 0x7fac73b386e0>
+row_factory = None, cursor_factory = None
+kwargs = {'host': '127.0.0.1', 'dbname': 'traceai_fix_regression_test', 'user': 'traceai_fix', 'password': '[REDACTED LOCAL CREDENTIAL]', ...}
+
+    @classmethod
+    def connect(
+        cls,
+        conninfo: str = "",
+        *,
+        autocommit: bool = False,
+        prepare_threshold: int | None = 5,
+        context: AdaptContext | None = None,
+        row_factory: RowFactory[Row] | None = None,
+        cursor_factory: type[Cursor[Row]] | None = None,
+        **kwargs: ConnParam,
+    ) -> Self:
+        """
+        Connect to a database server and return a new `Connection` instance.
+        """
+    
+        params = cls._get_connection_params(conninfo, **kwargs)
+        timeout = timeout_from_conninfo(params)
+        rv = None
+        attempts = conninfo_attempts(params)
+        conn_errors: list[tuple[e.Error, str]] = []
+        for attempt in attempts:
+            tdescr = (attempt.get("host"), attempt.get("port"), attempt.get("hostaddr"))
+            descr = "host: %r, port: %r, hostaddr: %r" % tdescr
+            logger.debug("connection attempt: %s", descr)
+            try:
+                conninfo = make_conninfo("", **attempt)
+                gen = cls._connect_gen(conninfo)
+                rv = waiting.wait_conn(gen, interval=_WAIT_INTERVAL, timeout=timeout)
+            except e._WaitTimeout:
+                tex = e.ConnectionTimeout("connection timeout expired")
+                logger.debug("connection failed: %s: %s", descr, str(tex))
+                conn_errors.append((tex, descr))
+            except e.Error as ex:
+                logger.debug("connection failed: %s: %s", descr, str(ex))
+                conn_errors.append((ex, descr))
+            except e._NO_TRACEBACK as ex:
+                raise ex.with_traceback(None)
+            else:
+                logger.debug("connection succeeded: %s", descr)
+                break
+    
+        if not rv:
+            last_ex = conn_errors[-1][0]
+            if len(conn_errors) == 1:
+>               raise last_ex.with_traceback(None)
+E               psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 32770 failed: Connection refused
+E               	Is the server running on that host and accepting TCP/IP connections?
+
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/psycopg/connection.py:126: OperationalError
+
+The above exception was the direct cause of the following exception:
+
+engine = Engine([REDACTED LOCAL CONNECTION STRING]
+
+    @pytest.fixture
+    def transaction(engine):
+>       with engine.connect() as connection:
+             ^^^^^^^^^^^^^^^^
+
+tests/integration/test_foundation.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:3295: in connect
+    return self._connection_cls(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:146: in __init__
+    Connection._handle_dbapi_exception_noconnection(
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:2450: in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:144: in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:3319: in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:448: in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:1290: in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:712: in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:178: in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:176: in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:389: in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:674: in __init__
+    self.__connect()
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:900: in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:896: in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py:667: in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:630: in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'psycopg.Connection'>
+conninfo = "host=127.0.0.1 dbname=traceai_fix_regression_test user=traceai_fix password=[REDACTED LOCAL CREDENTIAL] port=32770 connect_timeout=3 options='-c statement_timeout=5000' hostaddr=127.0.0.1"
+autocommit = False, prepare_threshold = 5
+context = <psycopg.adapt.AdaptersMap object at 0x7fac73b386e0>
+row_factory = None, cursor_factory = None
+kwargs = {'host': '127.0.0.1', 'dbname': 'traceai_fix_regression_test', 'user': 'traceai_fix', 'password': '[REDACTED LOCAL CREDENTIAL]', ...}
+
+    @classmethod
+    def connect(
+        cls,
+        conninfo: str = "",
+        *,
+        autocommit: bool = False,
+        prepare_threshold: int | None = 5,
+        context: AdaptContext | None = None,
+        row_factory: RowFactory[Row] | None = None,
+        cursor_factory: type[Cursor[Row]] | None = None,
+        **kwargs: ConnParam,
+    ) -> Self:
+        """
+        Connect to a database server and return a new `Connection` instance.
+        """
+    
+        params = cls._get_connection_params(conninfo, **kwargs)
+        timeout = timeout_from_conninfo(params)
+        rv = None
+        attempts = conninfo_attempts(params)
+        conn_errors: list[tuple[e.Error, str]] = []
+        for attempt in attempts:
+            tdescr = (attempt.get("host"), attempt.get("port"), attempt.get("hostaddr"))
+            descr = "host: %r, port: %r, hostaddr: %r" % tdescr
+            logger.debug("connection attempt: %s", descr)
+            try:
+                conninfo = make_conninfo("", **attempt)
+                gen = cls._connect_gen(conninfo)
+                rv = waiting.wait_conn(gen, interval=_WAIT_INTERVAL, timeout=timeout)
+            except e._WaitTimeout:
+                tex = e.ConnectionTimeout("connection timeout expired")
+                logger.debug("connection failed: %s: %s", descr, str(tex))
+                conn_errors.append((tex, descr))
+            except e.Error as ex:
+                logger.debug("connection failed: %s: %s", descr, str(ex))
+                conn_errors.append((ex, descr))
+            except e._NO_TRACEBACK as ex:
+                raise ex.with_traceback(None)
+            else:
+                logger.debug("connection succeeded: %s", descr)
+                break
+    
+        if not rv:
+            last_ex = conn_errors[-1][0]
+            if len(conn_errors) == 1:
+>               raise last_ex.with_traceback(None)
+E               sqlalchemy.exc.OperationalError: (psycopg.OperationalError) connection failed: connection to server at "127.0.0.1", port 32770 failed: Connection refused
+E               	Is the server running on that host and accepting TCP/IP connections?
+E               (Background on this error at: https://sqlalche.me/e/20/e3q8)
+
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/psycopg/connection.py:126: OperationalError
+____________ ERROR at setup of test_database_constraints[changes2] _____________
+
+self = <sqlalchemy.engine.base.Connection object at 0x7fac73b409b0>
+engine = Engine([REDACTED LOCAL CONNECTION STRING]
+connection = None, _has_events = None, _allow_revalidate = True
+_allow_autobegin = True
+
+    def __init__(
+        self,
+        engine: Engine,
+        connection: Optional[PoolProxiedConnection] = None,
+        _has_events: Optional[bool] = None,
+        _allow_revalidate: bool = True,
+        _allow_autobegin: bool = True,
+    ):
+        """Construct a new Connection."""
+        self.engine = engine
+        self.dialect = dialect = engine.dialect
+    
+        if connection is None:
+            try:
+>               self._dbapi_connection = engine.raw_connection()
+                                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:3319: in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:448: in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:1290: in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:712: in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:178: in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:176: in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:389: in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:674: in __init__
+    self.__connect()
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:900: in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:896: in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py:667: in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:630: in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'psycopg.Connection'>
+conninfo = "host=127.0.0.1 dbname=traceai_fix_regression_test user=traceai_fix password=[REDACTED LOCAL CREDENTIAL] port=32770 connect_timeout=3 options='-c statement_timeout=5000' hostaddr=127.0.0.1"
+autocommit = False, prepare_threshold = 5
+context = <psycopg.adapt.AdaptersMap object at 0x7fac73b41670>
+row_factory = None, cursor_factory = None
+kwargs = {'host': '127.0.0.1', 'dbname': 'traceai_fix_regression_test', 'user': 'traceai_fix', 'password': '[REDACTED LOCAL CREDENTIAL]', ...}
+
+    @classmethod
+    def connect(
+        cls,
+        conninfo: str = "",
+        *,
+        autocommit: bool = False,
+        prepare_threshold: int | None = 5,
+        context: AdaptContext | None = None,
+        row_factory: RowFactory[Row] | None = None,
+        cursor_factory: type[Cursor[Row]] | None = None,
+        **kwargs: ConnParam,
+    ) -> Self:
+        """
+        Connect to a database server and return a new `Connection` instance.
+        """
+    
+        params = cls._get_connection_params(conninfo, **kwargs)
+        timeout = timeout_from_conninfo(params)
+        rv = None
+        attempts = conninfo_attempts(params)
+        conn_errors: list[tuple[e.Error, str]] = []
+        for attempt in attempts:
+            tdescr = (attempt.get("host"), attempt.get("port"), attempt.get("hostaddr"))
+            descr = "host: %r, port: %r, hostaddr: %r" % tdescr
+            logger.debug("connection attempt: %s", descr)
+            try:
+                conninfo = make_conninfo("", **attempt)
+                gen = cls._connect_gen(conninfo)
+                rv = waiting.wait_conn(gen, interval=_WAIT_INTERVAL, timeout=timeout)
+            except e._WaitTimeout:
+                tex = e.ConnectionTimeout("connection timeout expired")
+                logger.debug("connection failed: %s: %s", descr, str(tex))
+                conn_errors.append((tex, descr))
+            except e.Error as ex:
+                logger.debug("connection failed: %s: %s", descr, str(ex))
+                conn_errors.append((ex, descr))
+            except e._NO_TRACEBACK as ex:
+                raise ex.with_traceback(None)
+            else:
+                logger.debug("connection succeeded: %s", descr)
+                break
+    
+        if not rv:
+            last_ex = conn_errors[-1][0]
+            if len(conn_errors) == 1:
+>               raise last_ex.with_traceback(None)
+E               psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 32770 failed: Connection refused
+E               	Is the server running on that host and accepting TCP/IP connections?
+
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/psycopg/connection.py:126: OperationalError
+
+The above exception was the direct cause of the following exception:
+
+engine = Engine([REDACTED LOCAL CONNECTION STRING]
+
+    @pytest.fixture
+    def transaction(engine):
+>       with engine.connect() as connection:
+             ^^^^^^^^^^^^^^^^
+
+tests/integration/test_foundation.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:3295: in connect
+    return self._connection_cls(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:146: in __init__
+    Connection._handle_dbapi_exception_noconnection(
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:2450: in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:144: in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:3319: in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:448: in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:1290: in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:712: in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:178: in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:176: in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:389: in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:674: in __init__
+    self.__connect()
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:900: in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:896: in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py:667: in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:630: in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'psycopg.Connection'>
+conninfo = "host=127.0.0.1 dbname=traceai_fix_regression_test user=traceai_fix password=[REDACTED LOCAL CREDENTIAL] port=32770 connect_timeout=3 options='-c statement_timeout=5000' hostaddr=127.0.0.1"
+autocommit = False, prepare_threshold = 5
+context = <psycopg.adapt.AdaptersMap object at 0x7fac73b41670>
+row_factory = None, cursor_factory = None
+kwargs = {'host': '127.0.0.1', 'dbname': 'traceai_fix_regression_test', 'user': 'traceai_fix', 'password': '[REDACTED LOCAL CREDENTIAL]', ...}
+
+    @classmethod
+    def connect(
+        cls,
+        conninfo: str = "",
+        *,
+        autocommit: bool = False,
+        prepare_threshold: int | None = 5,
+        context: AdaptContext | None = None,
+        row_factory: RowFactory[Row] | None = None,
+        cursor_factory: type[Cursor[Row]] | None = None,
+        **kwargs: ConnParam,
+    ) -> Self:
+        """
+        Connect to a database server and return a new `Connection` instance.
+        """
+    
+        params = cls._get_connection_params(conninfo, **kwargs)
+        timeout = timeout_from_conninfo(params)
+        rv = None
+        attempts = conninfo_attempts(params)
+        conn_errors: list[tuple[e.Error, str]] = []
+        for attempt in attempts:
+            tdescr = (attempt.get("host"), attempt.get("port"), attempt.get("hostaddr"))
+            descr = "host: %r, port: %r, hostaddr: %r" % tdescr
+            logger.debug("connection attempt: %s", descr)
+            try:
+                conninfo = make_conninfo("", **attempt)
+                gen = cls._connect_gen(conninfo)
+                rv = waiting.wait_conn(gen, interval=_WAIT_INTERVAL, timeout=timeout)
+            except e._WaitTimeout:
+                tex = e.ConnectionTimeout("connection timeout expired")
+                logger.debug("connection failed: %s: %s", descr, str(tex))
+                conn_errors.append((tex, descr))
+            except e.Error as ex:
+                logger.debug("connection failed: %s: %s", descr, str(ex))
+                conn_errors.append((ex, descr))
+            except e._NO_TRACEBACK as ex:
+                raise ex.with_traceback(None)
+            else:
+                logger.debug("connection succeeded: %s", descr)
+                break
+    
+        if not rv:
+            last_ex = conn_errors[-1][0]
+            if len(conn_errors) == 1:
+>               raise last_ex.with_traceback(None)
+E               sqlalchemy.exc.OperationalError: (psycopg.OperationalError) connection failed: connection to server at "127.0.0.1", port 32770 failed: Connection refused
+E               	Is the server running on that host and accepting TCP/IP connections?
+E               (Background on this error at: https://sqlalche.me/e/20/e3q8)
+
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/psycopg/connection.py:126: OperationalError
+=================================== FAILURES ===================================
+________________________ test_public_health_and_startup ________________________
+
+settings = Settings(database_url=SecretStr('**********'), api_token=None, reset_token=None, test_reset_enabled=False, storage_timeout_ms=5000)
+
+    def test_public_health_and_startup(settings):
+        with TestClient(create_app(settings)) as client:
+            response = client.get("/health")
+>           assert response.status_code == 200
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/integration/test_foundation.py:56: AssertionError
+_______________________ test_session_commit_and_rollback _______________________
+
+self = <sqlalchemy.engine.base.Connection object at 0x7fac781515e0>
+engine = Engine([REDACTED LOCAL CONNECTION STRING]
+connection = None, _has_events = None, _allow_revalidate = True
+_allow_autobegin = True
+
+    def __init__(
+        self,
+        engine: Engine,
+        connection: Optional[PoolProxiedConnection] = None,
+        _has_events: Optional[bool] = None,
+        _allow_revalidate: bool = True,
+        _allow_autobegin: bool = True,
+    ):
+        """Construct a new Connection."""
+        self.engine = engine
+        self.dialect = dialect = engine.dialect
+    
+        if connection is None:
+            try:
+>               self._dbapi_connection = engine.raw_connection()
+                                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:3319: in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:448: in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:1290: in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:712: in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:178: in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:176: in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:389: in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:674: in __init__
+    self.__connect()
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:900: in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:896: in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py:667: in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:630: in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'psycopg.Connection'>
+conninfo = "host=127.0.0.1 dbname=traceai_fix_regression_test user=traceai_fix password=[REDACTED LOCAL CREDENTIAL] port=32770 connect_timeout=3 options='-c statement_timeout=5000' hostaddr=127.0.0.1"
+autocommit = False, prepare_threshold = 5
+context = <psycopg.adapt.AdaptersMap object at 0x7fac73e82960>
+row_factory = None, cursor_factory = None
+kwargs = {'host': '127.0.0.1', 'dbname': 'traceai_fix_regression_test', 'user': 'traceai_fix', 'password': '[REDACTED LOCAL CREDENTIAL]', ...}
+
+    @classmethod
+    def connect(
+        cls,
+        conninfo: str = "",
+        *,
+        autocommit: bool = False,
+        prepare_threshold: int | None = 5,
+        context: AdaptContext | None = None,
+        row_factory: RowFactory[Row] | None = None,
+        cursor_factory: type[Cursor[Row]] | None = None,
+        **kwargs: ConnParam,
+    ) -> Self:
+        """
+        Connect to a database server and return a new `Connection` instance.
+        """
+    
+        params = cls._get_connection_params(conninfo, **kwargs)
+        timeout = timeout_from_conninfo(params)
+        rv = None
+        attempts = conninfo_attempts(params)
+        conn_errors: list[tuple[e.Error, str]] = []
+        for attempt in attempts:
+            tdescr = (attempt.get("host"), attempt.get("port"), attempt.get("hostaddr"))
+            descr = "host: %r, port: %r, hostaddr: %r" % tdescr
+            logger.debug("connection attempt: %s", descr)
+            try:
+                conninfo = make_conninfo("", **attempt)
+                gen = cls._connect_gen(conninfo)
+                rv = waiting.wait_conn(gen, interval=_WAIT_INTERVAL, timeout=timeout)
+            except e._WaitTimeout:
+                tex = e.ConnectionTimeout("connection timeout expired")
+                logger.debug("connection failed: %s: %s", descr, str(tex))
+                conn_errors.append((tex, descr))
+            except e.Error as ex:
+                logger.debug("connection failed: %s: %s", descr, str(ex))
+                conn_errors.append((ex, descr))
+            except e._NO_TRACEBACK as ex:
+                raise ex.with_traceback(None)
+            else:
+                logger.debug("connection succeeded: %s", descr)
+                break
+    
+        if not rv:
+            last_ex = conn_errors[-1][0]
+            if len(conn_errors) == 1:
+>               raise last_ex.with_traceback(None)
+E               psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 32770 failed: Connection refused
+E               	Is the server running on that host and accepting TCP/IP connections?
+
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/psycopg/connection.py:126: OperationalError
+
+The above exception was the direct cause of the following exception:
+
+engine = Engine([REDACTED LOCAL CONNECTION STRING]
+
+    def test_session_commit_and_rollback(engine):
+        factory = session_factory(engine)
+        identifier = uuid4().hex
+        try:
+>           with factory.begin() as session:
+                 ^^^^^^^^^^^^^^^
+
+tests/integration/test_foundation.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py:144: in __exit__
+    next(self.gen)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:1819: in _maker_context_manager
+    with self.begin():
+         ^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/util.py:147: in __exit__
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/util.py:145: in __exit__
+    self.commit()
+<string>:2: in commit
+    ???
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:1316: in commit
+    self._prepare_impl()
+<string>:2: in _prepare_impl
+    ???
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:1290: in _prepare_impl
+    self.session.flush()
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:4353: in flush
+    self._flush(objects)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:4488: in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:4449: in _flush
+    flush_context.execute()
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/orm/unitofwork.py:465: in execute
+    rec.execute(self)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/orm/unitofwork.py:641: in execute
+    util.preloaded.orm_persistence.save_obj(
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/orm/persistence.py:69: in save_obj
+    ) in _organize_states_for_save(base_mapper, states, uowtransaction):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/orm/persistence.py:224: in _organize_states_for_save
+    for state, dict_, mapper, connection in _connections_for_states(
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/orm/persistence.py:1760: in _connections_for_states
+    connection = uowtransaction.transaction.connection(base_mapper)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:2: in connection
+    ???
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:1041: in connection
+    return self._connection_for_bind(bind, execution_options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:2: in _connection_for_bind
+    ???
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:1177: in _connection_for_bind
+    conn = self._parent._connection_for_bind(
+<string>:2: in _connection_for_bind
+    ???
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:1191: in _connection_for_bind
+    conn = bind.connect()
+           ^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:3295: in connect
+    return self._connection_cls(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:146: in __init__
+    Connection._handle_dbapi_exception_noconnection(
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:2450: in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:144: in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:3319: in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:448: in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:1290: in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:712: in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:178: in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:176: in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:389: in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:674: in __init__
+    self.__connect()
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:900: in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:896: in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py:667: in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:630: in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'psycopg.Connection'>
+conninfo = "host=127.0.0.1 dbname=traceai_fix_regression_test user=traceai_fix password=[REDACTED LOCAL CREDENTIAL] port=32770 connect_timeout=3 options='-c statement_timeout=5000' hostaddr=127.0.0.1"
+autocommit = False, prepare_threshold = 5
+context = <psycopg.adapt.AdaptersMap object at 0x7fac73e82960>
+row_factory = None, cursor_factory = None
+kwargs = {'host': '127.0.0.1', 'dbname': 'traceai_fix_regression_test', 'user': 'traceai_fix', 'password': '[REDACTED LOCAL CREDENTIAL]', ...}
+
+    @classmethod
+    def connect(
+        cls,
+        conninfo: str = "",
+        *,
+        autocommit: bool = False,
+        prepare_threshold: int | None = 5,
+        context: AdaptContext | None = None,
+        row_factory: RowFactory[Row] | None = None,
+        cursor_factory: type[Cursor[Row]] | None = None,
+        **kwargs: ConnParam,
+    ) -> Self:
+        """
+        Connect to a database server and return a new `Connection` instance.
+        """
+    
+        params = cls._get_connection_params(conninfo, **kwargs)
+        timeout = timeout_from_conninfo(params)
+        rv = None
+        attempts = conninfo_attempts(params)
+        conn_errors: list[tuple[e.Error, str]] = []
+        for attempt in attempts:
+            tdescr = (attempt.get("host"), attempt.get("port"), attempt.get("hostaddr"))
+            descr = "host: %r, port: %r, hostaddr: %r" % tdescr
+            logger.debug("connection attempt: %s", descr)
+            try:
+                conninfo = make_conninfo("", **attempt)
+                gen = cls._connect_gen(conninfo)
+                rv = waiting.wait_conn(gen, interval=_WAIT_INTERVAL, timeout=timeout)
+            except e._WaitTimeout:
+                tex = e.ConnectionTimeout("connection timeout expired")
+                logger.debug("connection failed: %s: %s", descr, str(tex))
+                conn_errors.append((tex, descr))
+            except e.Error as ex:
+                logger.debug("connection failed: %s: %s", descr, str(ex))
+                conn_errors.append((ex, descr))
+            except e._NO_TRACEBACK as ex:
+                raise ex.with_traceback(None)
+            else:
+                logger.debug("connection succeeded: %s", descr)
+                break
+    
+        if not rv:
+            last_ex = conn_errors[-1][0]
+            if len(conn_errors) == 1:
+>               raise last_ex.with_traceback(None)
+E               sqlalchemy.exc.OperationalError: (psycopg.OperationalError) connection failed: connection to server at "127.0.0.1", port 32770 failed: Connection refused
+E               	Is the server running on that host and accepting TCP/IP connections?
+E               (Background on this error at: https://sqlalche.me/e/20/e3q8)
+
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/psycopg/connection.py:126: OperationalError
+
+During handling of the above exception, another exception occurred:
+
+self = <sqlalchemy.engine.base.Connection object at 0x7fac73dff5f0>
+engine = Engine([REDACTED LOCAL CONNECTION STRING]
+connection = None, _has_events = None, _allow_revalidate = True
+_allow_autobegin = True
+
+    def __init__(
+        self,
+        engine: Engine,
+        connection: Optional[PoolProxiedConnection] = None,
+        _has_events: Optional[bool] = None,
+        _allow_revalidate: bool = True,
+        _allow_autobegin: bool = True,
+    ):
+        """Construct a new Connection."""
+        self.engine = engine
+        self.dialect = dialect = engine.dialect
+    
+        if connection is None:
+            try:
+>               self._dbapi_connection = engine.raw_connection()
+                                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:3319: in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:448: in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:1290: in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:712: in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:178: in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:176: in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:389: in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:674: in __init__
+    self.__connect()
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:900: in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:896: in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py:667: in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:630: in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'psycopg.Connection'>
+conninfo = "host=127.0.0.1 dbname=traceai_fix_regression_test user=traceai_fix password=[REDACTED LOCAL CREDENTIAL] port=32770 connect_timeout=3 options='-c statement_timeout=5000' hostaddr=127.0.0.1"
+autocommit = False, prepare_threshold = 5
+context = <psycopg.adapt.AdaptersMap object at 0x7fac73e82960>
+row_factory = None, cursor_factory = None
+kwargs = {'host': '127.0.0.1', 'dbname': 'traceai_fix_regression_test', 'user': 'traceai_fix', 'password': '[REDACTED LOCAL CREDENTIAL]', ...}
+
+    @classmethod
+    def connect(
+        cls,
+        conninfo: str = "",
+        *,
+        autocommit: bool = False,
+        prepare_threshold: int | None = 5,
+        context: AdaptContext | None = None,
+        row_factory: RowFactory[Row] | None = None,
+        cursor_factory: type[Cursor[Row]] | None = None,
+        **kwargs: ConnParam,
+    ) -> Self:
+        """
+        Connect to a database server and return a new `Connection` instance.
+        """
+    
+        params = cls._get_connection_params(conninfo, **kwargs)
+        timeout = timeout_from_conninfo(params)
+        rv = None
+        attempts = conninfo_attempts(params)
+        conn_errors: list[tuple[e.Error, str]] = []
+        for attempt in attempts:
+            tdescr = (attempt.get("host"), attempt.get("port"), attempt.get("hostaddr"))
+            descr = "host: %r, port: %r, hostaddr: %r" % tdescr
+            logger.debug("connection attempt: %s", descr)
+            try:
+                conninfo = make_conninfo("", **attempt)
+                gen = cls._connect_gen(conninfo)
+                rv = waiting.wait_conn(gen, interval=_WAIT_INTERVAL, timeout=timeout)
+            except e._WaitTimeout:
+                tex = e.ConnectionTimeout("connection timeout expired")
+                logger.debug("connection failed: %s: %s", descr, str(tex))
+                conn_errors.append((tex, descr))
+            except e.Error as ex:
+                logger.debug("connection failed: %s: %s", descr, str(ex))
+                conn_errors.append((ex, descr))
+            except e._NO_TRACEBACK as ex:
+                raise ex.with_traceback(None)
+            else:
+                logger.debug("connection succeeded: %s", descr)
+                break
+    
+        if not rv:
+            last_ex = conn_errors[-1][0]
+            if len(conn_errors) == 1:
+>               raise last_ex.with_traceback(None)
+E               psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 32770 failed: Connection refused
+E               	Is the server running on that host and accepting TCP/IP connections?
+
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/psycopg/connection.py:126: OperationalError
+
+The above exception was the direct cause of the following exception:
+
+engine = Engine([REDACTED LOCAL CONNECTION STRING]
+
+    def test_session_commit_and_rollback(engine):
+        factory = session_factory(engine)
+        identifier = uuid4().hex
+        try:
+            with factory.begin() as session:
+                session.add(Event(**event(identifier, identifier)))
+            # A new connection sees the committed record.
+            with engine.connect() as connection:
+                assert connection.execute(select(Event.event_id).where(Event.event_id == identifier)).scalar_one() == identifier
+            with pytest.raises(RuntimeError):
+                with factory.begin() as session:
+                    session.execute(delete(Event).where(Event.event_id == identifier))
+                    raise RuntimeError("Synthetic transaction failure")
+            with engine.connect() as connection:
+                assert connection.execute(select(Event.event_id).where(Event.event_id == identifier)).scalar_one() == identifier
+        finally:
+            with factory.begin() as session:
+>               session.execute(delete(Event).where(Event.event_id == identifier))
+
+tests/integration/test_foundation.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:2373: in execute
+    return self._execute_internal(
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:2261: in _execute_internal
+    conn = self._connection_for_bind(bind)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:2113: in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:2: in _connection_for_bind
+    ???
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:1191: in _connection_for_bind
+    conn = bind.connect()
+           ^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:3295: in connect
+    return self._connection_cls(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:146: in __init__
+    Connection._handle_dbapi_exception_noconnection(
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:2450: in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:144: in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:3319: in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:448: in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:1290: in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:712: in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:178: in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py:176: in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:389: in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:674: in __init__
+    self.__connect()
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:900: in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py:896: in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py:667: in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:630: in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'psycopg.Connection'>
+conninfo = "host=127.0.0.1 dbname=traceai_fix_regression_test user=traceai_fix password=[REDACTED LOCAL CREDENTIAL] port=32770 connect_timeout=3 options='-c statement_timeout=5000' hostaddr=127.0.0.1"
+autocommit = False, prepare_threshold = 5
+context = <psycopg.adapt.AdaptersMap object at 0x7fac73e82960>
+row_factory = None, cursor_factory = None
+kwargs = {'host': '127.0.0.1', 'dbname': 'traceai_fix_regression_test', 'user': 'traceai_fix', 'password': '[REDACTED LOCAL CREDENTIAL]', ...}
+
+    @classmethod
+    def connect(
+        cls,
+        conninfo: str = "",
+        *,
+        autocommit: bool = False,
+        prepare_threshold: int | None = 5,
+        context: AdaptContext | None = None,
+        row_factory: RowFactory[Row] | None = None,
+        cursor_factory: type[Cursor[Row]] | None = None,
+        **kwargs: ConnParam,
+    ) -> Self:
+        """
+        Connect to a database server and return a new `Connection` instance.
+        """
+    
+        params = cls._get_connection_params(conninfo, **kwargs)
+        timeout = timeout_from_conninfo(params)
+        rv = None
+        attempts = conninfo_attempts(params)
+        conn_errors: list[tuple[e.Error, str]] = []
+        for attempt in attempts:
+            tdescr = (attempt.get("host"), attempt.get("port"), attempt.get("hostaddr"))
+            descr = "host: %r, port: %r, hostaddr: %r" % tdescr
+            logger.debug("connection attempt: %s", descr)
+            try:
+                conninfo = make_conninfo("", **attempt)
+                gen = cls._connect_gen(conninfo)
+                rv = waiting.wait_conn(gen, interval=_WAIT_INTERVAL, timeout=timeout)
+            except e._WaitTimeout:
+                tex = e.ConnectionTimeout("connection timeout expired")
+                logger.debug("connection failed: %s: %s", descr, str(tex))
+                conn_errors.append((tex, descr))
+            except e.Error as ex:
+                logger.debug("connection failed: %s: %s", descr, str(ex))
+                conn_errors.append((ex, descr))
+            except e._NO_TRACEBACK as ex:
+                raise ex.with_traceback(None)
+            else:
+                logger.debug("connection succeeded: %s", descr)
+                break
+    
+        if not rv:
+            last_ex = conn_errors[-1][0]
+            if len(conn_errors) == 1:
+>               raise last_ex.with_traceback(None)
+E               sqlalchemy.exc.OperationalError: (psycopg.OperationalError) connection failed: connection to server at "127.0.0.1", port 32770 failed: Connection refused
+E               	Is the server running on that host and accepting TCP/IP connections?
+E               (Background on this error at: https://sqlalche.me/e/20/e3q8)
+
+/tmp/traceai-audit-venv/lib/python3.12/site-packages/psycopg/connection.py:126: OperationalError
+=============================== warnings summary ===============================
+../../tmp/traceai-audit-venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /tmp/traceai-audit-venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_foundation.py::test_public_health_and_startup
+FAILED tests/integration/test_foundation.py::test_session_commit_and_rollback
+ERROR tests/integration/test_api.py::test_complete_shared_scenario[phase-3-scenario.json]
+ERROR tests/integration/test_api.py::test_complete_shared_scenario[phase-4-timeline-scenario.json]
+ERROR tests/integration/test_api.py::test_complete_shared_scenario[phase-4-records-scenario.json]
+ERROR tests/integration/test_api.py::test_complete_shared_scenario[phase-4-reports-scenario.json]
+ERROR tests/integration/test_api.py::test_six_event_types_can_be_recorded - A...
+ERROR tests/integration/test_api.py::test_exact_body_boundaries_without_content_length[65536-201]
+ERROR tests/integration/test_api.py::test_exact_body_boundaries_without_content_length[65537-413]
+ERROR tests/integration/test_api.py::test_oversize_uses_utf8_bytes_not_character_count
+ERROR tests/integration/test_api.py::test_normalized_timestamp_and_numeric_duplicate_equality
+ERROR tests/integration/test_api.py::test_numeric_precision_is_not_lost_in_storage_or_duplicate_check
+ERROR tests/integration/test_api.py::test_full_timestamp_precision_ties_and_terminal_status
+ERROR tests/integration/test_api.py::test_concurrent_identical_submissions_store_once
+ERROR tests/integration/test_api.py::test_bad_reset_preserves_records[payload0]
+ERROR tests/integration/test_api.py::test_bad_reset_preserves_records[payload1]
+ERROR tests/integration/test_api.py::test_bad_reset_preserves_records[payload2]
+ERROR tests/integration/test_api.py::test_bad_reset_preserves_records[payload3]
+ERROR tests/integration/test_api.py::test_bad_reset_preserves_records[payload4]
+ERROR tests/integration/test_api.py::test_bad_reset_preserves_records[None]
+ERROR tests/integration/test_api.py::test_malformed_json_is_rejected_without_records[{]
+ERROR tests/integration/test_api.py::test_malformed_json_is_rejected_without_records[\xff]
+ERROR tests/integration/test_api.py::test_malformed_json_is_rejected_without_records[{"eventId":"a","eventId":"b"}]
+ERROR tests/integration/test_api.py::test_malformed_json_is_rejected_without_records[NaN]
+ERROR tests/integration/test_api.py::test_malformed_json_is_rejected_without_records[Infinity]
+ERROR tests/integration/test_api.py::test_authentication_precedes_parsing_and_missing_credentials_fail_closed
+ERROR tests/integration/test_api.py::test_reset_disabled_by_default_and_reset_role_can_submit
+ERROR tests/integration/test_api.py::test_documented_contract_is_served_in_docs
+ERROR tests/integration/test_api.py::test_rejected_media_types_and_routes_use_safe_error_shape
+ERROR tests/integration/test_api.py::test_review_preserves_reviewer_action_reason_and_exact_timestamp[accept]
+ERROR tests/integration/test_api.py::test_review_preserves_reviewer_action_reason_and_exact_timestamp[override]
+ERROR tests/integration/test_api.py::test_review_preserves_reviewer_action_reason_and_exact_timestamp[reject]
+ERROR tests/integration/test_api.py::test_review_preserves_reviewer_action_reason_and_exact_timestamp[escalate]
+ERROR tests/integration/test_api.py::test_incomplete_reviews_are_rejected_without_storage[data0]
+ERROR tests/integration/test_api.py::test_incomplete_reviews_are_rejected_without_storage[data1]
+ERROR tests/integration/test_api.py::test_incomplete_reviews_are_rejected_without_storage[data2]
+ERROR tests/integration/test_api.py::test_incomplete_reviews_are_rejected_without_storage[data3]
+ERROR tests/integration/test_api.py::test_incomplete_reviews_are_rejected_without_storage[data4]
+ERROR tests/integration/test_api.py::test_incomplete_reviews_are_rejected_without_storage[data5]
+ERROR tests/integration/test_api.py::test_incomplete_reviews_are_rejected_without_storage[data6]
+ERROR tests/integration/test_api.py::test_incomplete_reviews_are_rejected_without_storage[data7]
+ERROR tests/integration/test_api.py::test_incomplete_reviews_are_rejected_without_storage[data8]
+ERROR tests/integration/test_api.py::test_correction_preserves_original_receipt_and_exposes_link
+ERROR tests/integration/test_api.py::test_missing_self_and_cross_interaction_targets_fail_atomically_with_same_safe_error
+ERROR tests/integration/test_api.py::test_correction_can_be_retried_after_its_missing_target_is_accepted
+ERROR tests/integration/test_api.py::test_multiple_corrections_and_chains_are_kept_as_separate_records
+ERROR tests/integration/test_api.py::test_changed_correction_id_conflicts_without_retargeting_or_rewriting
+ERROR tests/integration/test_api.py::test_invalid_legacy_correction_chain_cannot_receive_a_new_correction
+ERROR tests/integration/test_api.py::test_concurrent_identical_corrections_store_one_copy
+ERROR tests/integration/test_api.py::test_review_identifier_and_reason_limits_accept_the_exact_boundaries
+ERROR tests/integration/test_api.py::test_correction_target_uses_the_existing_event_id_domain_without_normalization
+ERROR tests/integration/test_api.py::test_previously_accepted_review_details_remain_readable_without_rewrite
+ERROR tests/integration/test_api.py::test_audit_report_contains_one_interaction_versions_reviews_corrections_and_metadata
+ERROR tests/integration/test_api.py::test_audit_report_authentication_precedes_interaction_lookup[none]
+ERROR tests/integration/test_api.py::test_audit_report_authentication_precedes_interaction_lookup[invalid]
+ERROR tests/integration/test_api.py::test_unknown_report_is_404_and_creates_no_interaction
+ERROR tests/integration/test_api.py::test_audit_report_is_repeatable_read_only_and_not_cached_after_reset
+ERROR tests/integration/test_api.py::test_report_recomputes_incomplete_interaction_when_late_events_arrive
+ERROR tests/integration/test_api.py::test_audit_report_preserves_exact_numeric_payloads
+ERROR tests/integration/test_api.py::test_failed_transaction_rolls_back_before_acknowledgement[statement-write]
+ERROR tests/integration/test_api.py::test_failed_transaction_rolls_back_before_acknowledgement[statement-reset]
+ERROR tests/integration/test_api.py::test_failed_transaction_rolls_back_before_acknowledgement[commit-write]
+ERROR tests/integration/test_api.py::test_failed_transaction_rolls_back_before_acknowledgement[commit-reset]
+ERROR tests/integration/test_api.py::test_pool_reconnects_after_postgresql_terminates_idle_connection
+ERROR tests/integration/test_api.py::test_blocked_database_write_times_out_without_partial_storage
+ERROR tests/integration/test_api.py::test_postgresql_deferred_failure_at_commit_preserves_previous_data[write]
+ERROR tests/integration/test_api.py::test_postgresql_deferred_failure_at_commit_preserves_previous_data[reset]
+ERROR tests/integration/test_api.py::test_head_health_checks_database_and_matches_get_release_headers
+ERROR tests/integration/test_foundation.py::test_grouping_and_json_round_trip
+ERROR tests/integration/test_foundation.py::test_duplicate_primary_key_rejected_without_partial_write
+ERROR tests/integration/test_foundation.py::test_database_constraints[changes0]
+ERROR tests/integration/test_foundation.py::test_database_constraints[changes1]
+ERROR tests/integration/test_foundation.py::test_database_constraints[changes2]
+2 failed, 217 passed, 1 warning, 71 errors in 12.15s

@@ -1,0 +1,15 @@
+{
+  "reason": "Initial local connection-failure tracebacks exposed generated local database credentials. Raw originals retained privately outside the repository; only redacted copies may be committed.",
+  "files": [
+    {
+      "file": "pytest-initial.log",
+      "original_private_sha256": "4e10eee55fddd4dd9e3fdb33f9bcad4ec3957a90e75364a95f6d2910cfc47f6c",
+      "repository_copy_redacted": true
+    },
+    {
+      "file": "pytest-initial.xml",
+      "original_private_sha256": "933a68ee40af68e55ec67cbd6dad7f5adf0a66d0b7d89062bff4a8859aa1b39e",
+      "repository_copy_redacted": true
+    }
+  ]
+}

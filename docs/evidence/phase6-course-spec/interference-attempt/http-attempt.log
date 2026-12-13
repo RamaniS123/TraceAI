@@ -1,0 +1,7 @@
+FAILED: 28 passed, 1 failed, 13 unrun (42 checks)
+  scenario-28: Expected HTTP 200; received 404.
+Traceback (most recent call last):
+  File "/workspace/TraceAI-latest-audit/docs/evidence/phase6-course-spec/run_http.py", line 34, in <module>
+    if result:raise RuntimeError('HTTP profile failed: '+name)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: HTTP profile failed: foundation

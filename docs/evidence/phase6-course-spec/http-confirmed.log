@@ -1,0 +1,10 @@
+PASSED: 42 passed, 0 failed, 0 unrun (42 checks)
+PASSED: 68 passed, 0 failed, 0 unrun (68 checks)
+PASSED: 99 passed, 0 failed, 0 unrun (99 checks)
+PASSED: 126 passed, 0 failed, 0 unrun (126 checks)
+HEAD / 200 bytes 0
+HEAD /health 200 bytes 0
+served contract matches True
+local release probe matched expected revision
+local tester exchange exit 0 counts {'error': 0, 'fail': 0, 'pass': 126, 'skip': 0} coverage {'code': {'covered': 278, 'total': 594, 'basis': 'Executable Python source lines of the traceai service package (excluding the test harness and counter), observed since this session setup; report reads do not stop measurement; an admitted next setup seals the previous snapshot; pre-setup imports excluded'}, 'component': {'covered': 5, 'total': 5, 'basis': "Operations of the pod's common interface (Phase 2 Section 5.1) exercised by at least one executed test"}, 'system': {'covered': 9, 'total': 11, 'basis': 'Acceptance criteria AC-01 to AC-11 (Phase 2 Section 4.1) exercised by at least one executed test'}, 'model': {'covered': 17, 'total': 20, 'basis': 'Design requirements phase6-design-v1; all mapped project checks must be executed; only evaluated pass/fail responses count, not errors/skips. Mapping: https://github.com/RamaniS123/TraceAI/blob/main/docs/phase-6-design-requirements.md'}} problems []
+Earlier session snapshot preserved after a new setup

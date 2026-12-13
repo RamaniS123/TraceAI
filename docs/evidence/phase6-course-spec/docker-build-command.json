@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "docker",
+    "--host=unix:///var/run/docker.sock",
+    "build",
+    "--add-host",
+    "proxy:172.31.0.237",
+    "--tag",
+    "traceai-course-spec:935b1ba",
+    "--secret",
+    "id=https_proxy,env=HTTPS_PROXY",
+    "--secret",
+    "id=http_proxy,env=HTTP_PROXY",
+    "--secret",
+    "id=ca_bundle,src=/etc/ssl/certs/ca-certificates.crt",
+    "."
+  ],
+  "code_revision": "935b1ba6233e1d1b0f7ae32db04825bd66db7a24",
+  "exit_code": 0
+}

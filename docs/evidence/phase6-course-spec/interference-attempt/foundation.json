@@ -1,0 +1,181 @@
+{
+  "runId": "44147b4d-4809-43e9-897d-67a0f9efa007",
+  "startedAt": "2026-12-13T03:43:32.813564+00:00",
+  "finishedAt": "2026-12-13T03:43:32.934441+00:00",
+  "status": "failed",
+  "total": 42,
+  "passed": 28,
+  "failed": 1,
+  "unrun": 13,
+  "checks": [
+    {
+      "name": "scenario-01",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-02",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-03",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-04",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-05",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-06",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-07",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-08",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-09",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-10",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-11",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-12",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-13",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-14",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-15",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-16",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-17",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-18",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-19",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-20",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-21",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-22",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-23",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-24",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-25",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-26",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-27",
+      "status": "passed"
+    },
+    {
+      "name": "scenario-28",
+      "status": "failed",
+      "message": "Expected HTTP 200; received 404."
+    },
+    {
+      "name": "scenario-29",
+      "status": "unrun"
+    },
+    {
+      "name": "scenario-30",
+      "status": "unrun"
+    },
+    {
+      "name": "scenario-31",
+      "status": "unrun"
+    },
+    {
+      "name": "authentication-events-none",
+      "status": "unrun"
+    },
+    {
+      "name": "authentication-events-invalid",
+      "status": "unrun"
+    },
+    {
+      "name": "authentication-reset-none",
+      "status": "unrun"
+    },
+    {
+      "name": "authentication-reset-invalid",
+      "status": "unrun"
+    },
+    {
+      "name": "boundary-65536-reset",
+      "status": "unrun"
+    },
+    {
+      "name": "boundary-65536-submit",
+      "status": "unrun"
+    },
+    {
+      "name": "boundary-65536-storage",
+      "status": "unrun"
+    },
+    {
+      "name": "boundary-65537-reset",
+      "status": "unrun"
+    },
+    {
+      "name": "boundary-65537-submit",
+      "status": "unrun"
+    },
+    {
+      "name": "boundary-65537-storage",
+      "status": "unrun"
+    },
+    {
+      "name": "final-cleanup",
+      "status": "passed"
+    }
+  ]
+}
