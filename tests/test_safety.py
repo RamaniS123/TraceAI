@@ -82,14 +82,14 @@ def test_invalid_bodies_never_echo_input(content, caplog):
             assert CANARY not in response.text + caplog.text
 
 
-def test_remote_error_is_not_reflected_by_tester(caplog):
+def test_malformed_remote_error_is_not_reflected_by_tester(caplog):
     app = create_app(Settings(**SETTINGS))
     app.state.tester_transport = httpx.MockTransport(lambda request: httpx.Response(
-        403, json={'message': CANARY+' /srv/private.py Traceback', 'source': 'system'}))
+        403, json={'message': CANARY+' /srv/private.py Traceback', 'source': {'invalid': CANARY}}))
     with TestClient(app) as client:
         response = client.post('/tester/test/setup', json={'target_url':'https://target.test'})
-    assert response.status_code == 403
-    assert response.json() == {'message':'Target system setup returned HTTP 403.', 'source':'system'}
+    assert response.status_code == 500
+    assert response.json() == {'message':'Target system setup returned a malformed error response.', 'source':'system'}
     assert CANARY not in response.text + caplog.text
 
 

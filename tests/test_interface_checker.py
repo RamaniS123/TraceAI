@@ -19,7 +19,7 @@ def measure():
 
 def report(outcome='pass'):
     return {'session_id':'s1','target_url':TARGET,'results':[{'test_id':'health','outcome':outcome,'message':'Checked health.'}],
-            'coverage':{name:measure() for name in ('code','component','system','model')}}
+            'coverage':{name:measure() for name in ('code','component','system')}}
 
 
 def run(tmp_path, handler, *extra):
@@ -118,8 +118,10 @@ def test_inconsistent_coverage_is_rejected(covered,total):
     assert checker.measure_problems('code',{'covered':covered,'total':total,'basis':'Lines'})
 
 
-def test_report_without_model_coverage_is_flagged_like_the_course_v2_format():
+def test_model_coverage_is_required_only_for_same_team():
     stored = report()
-    del stored['coverage']['model']
-    assert checker.report_problems(stored, 's1', TARGET) == ['coverage.model needs a nonempty basis']
-    assert checker.report_problems(report(), 's1', TARGET) == []
+    assert checker.report_problems(stored, 's1', TARGET) == []
+    assert checker.report_problems(stored, 's1', TARGET, same_team=True) == ['coverage.model needs a nonempty basis']
+    stored['coverage']['model'] = measure()
+    assert checker.report_problems(stored, 's1', TARGET, same_team=True) == []
+    assert checker.report_problems(stored, 's1', TARGET) == ['Cross-team reports must omit coverage.model']

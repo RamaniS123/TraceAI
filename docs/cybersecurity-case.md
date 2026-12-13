@@ -36,7 +36,7 @@ administrator.
 |---|---|---|---|---|
 | C-01 (SEC-03) | Unauthenticated read, write or reset | Bearer tokens on every project route, compared in constant time (`auth.py`). The ordinary token cannot reset. Reset needs a separate reset token, `TRACEAI_TEST_RESET_ENABLED`, and `{"confirm": true}`. | `authentication-*` and scenario-23–26 checks; `phase4-reports-03/04`; AC-09 | Tokens are shared, long-lived and never expire (C-R2) |
 | C-02 (SEC-04) | Malformed or oversized input, injection, partial writes | Request body read with a hard 65,536-byte limit (413 above it). Duplicate JSON keys and non-finite numbers rejected. Strict schemas (422). ORM bound parameters. One transaction per event, with the correction link checked before commit. | `boundary-65536/65537` checks; scenario-11–22; correction-link tests; [Model 1](phase-5-models.md) | Within tested cases |
-| C-03 (SEC-05) | Secrets, SQL, paths or stack traces disclosed in errors or logs | Fixed error bodies; hidden SQL parameters; a safe startup failure message; redacted access logs. | Canary tests in `tests/test_safety.py` (unexpected, storage, parser and peer failures); REQ-12 | Hosting-provider logs are outside app control |
+| C-03 (SEC-05) | Secrets, SQL, paths or stack traces disclosed in errors or logs | Fixed error bodies; hidden SQL parameters; a safe startup failure message; redacted access logs. | Canary tests in `tests/test_safety.py` (unexpected, storage, parser and malformed peer failures); REQ-12 | Hosting-provider logs are outside app control |
 | C-04 (SEC-06) | Stored text runs as script in the browser (XSS) | Page rendering uses `textContent` only. CSP is `default-src 'self'; object-src 'none'; frame-ancestors 'none'`. The token is kept in JavaScript memory, not browser storage. | Playwright browser tests in CI; `main.py` security headers | — |
 | C-05 (SEC-01) | Tester used for server-side request forgery against internal or metadata hosts | An origin allowlist is checked before any network activity: own origin, configured peers, and an explicit JSON list. Anything else gets 403. | Target-policy tests; denied metadata-origin request recorded at 403 in [security results](phase-5-security-results.json) | Trusts DNS for approved names; no DNS-rebinding defense |
 | C-06 (SEC-02) | Peer credentials sent to the wrong host | Tokens are chosen by exact target origin and never come from the caller. Redirects are not followed. | Redirect regression and token-scoping tests (`tests/test_testing_interface.py`) | — |
@@ -46,7 +46,7 @@ administrator.
 | C-10 (SEC-08) | Plaintext transport to a peer | HTTPS on Render. An HTTP peer works only if the operator explicitly approves it. | Configuration review | **Open:** an approved HTTP peer exposes tokens on the network path (C-R3) |
 | C-11 | Loss of records (availability, integrity) | Startup migrations; a health check that returns 503; storage failures return a safe 503 and never a false success. | AC-06 and AC-07 tests; [Phase 6 runbook](phase-6-runbook.md) FM-01 | **Open:** database expiry and backups unconfirmed (LIM-07) |
 
-## Residual risks (accepted only for synthetic classroom use)
+## Residual risks for synthetic classroom use
 
 | ID | Risk | Severity | Required before real data |
 |---|---|---|---|
@@ -59,3 +59,5 @@ administrator.
 **Conclusion:** the controls above, verified by the CI test and static-analysis
 steps and by the cross-team runs, support the claim for synthetic classroom use.
 C-R1 to C-R5 rule out production use with real records until they are addressed.
+
+Conforming system setup problem messages are forwarded unchanged as required by the course interface. Approved peer operators must keep those messages free of credentials/internal details. Malformed problem bodies are replaced by a safe 500; peer text must be displayed as text, not executable markup.

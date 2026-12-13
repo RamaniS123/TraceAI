@@ -83,7 +83,8 @@ def test_full_session_returns_well_formed_report(client):
             assert row['source'] in {'tester', 'system', 'communication', 'unknown'}
     assert any(row['outcome'] == 'error' and row['source'] == 'system' for row in report['results'])
     assert report['coverage']['code'] == {'covered': 12, 'total': 40, 'basis': 'Source lines in the synthetic target'}
-    for name in ('component', 'system', 'model'):
+    assert 'model' not in report['coverage']
+    for name in ('component', 'system'):
         measure = report['coverage'][name]
         assert 0 <= measure['covered'] <= measure['total'] and measure['basis']
     assert report['coverage']['component'] == {**report['coverage']['component'], 'covered': 4, 'total': 5}
@@ -106,7 +107,7 @@ def test_system_setup_error_is_forwarded_and_no_session_is_created():
     app.state.tester_transport = httpx.MockTransport(target)
     with TestClient(app) as client:
         response = client.post('/tester/test/setup', json={'target_url': TARGET})
-        assert response.json() == {'message': 'Target system setup returned HTTP 409.', 'source': 'system'}
+        assert response.json() == {'message': 'Session exists.', 'source': 'system'}
         assert response.status_code == 409
         assert app.state.tester_sessions == {}
 
@@ -123,6 +124,7 @@ def test_unreachable_target_is_a_communication_error():
 def test_tokens_are_sent_only_to_the_configured_own_origin(client, seen, monkeypatch):
     setup_session(client)
     assert all('authorization' not in request.headers for request in seen)
+    assert client.post('/tester/test/run', json={'session_id': next(iter(client.app.state.tester_sessions))}).status_code == 200
     monkeypatch.setenv('TRACEAI_PUBLIC_URL', 'https://target.test')
     seen.clear()
     setup_session(client)
@@ -180,6 +182,7 @@ def test_records_profile_includes_prior_timeline_checks_and_partial_coverage(cli
 
 @pytest.mark.phase4
 def test_audit_profile_exercises_all_five_operations_without_changing_report_protocol(client, monkeypatch):
+    monkeypatch.setenv('TRACEAI_PUBLIC_URL', TARGET)
     monkeypatch.setenv('TRACEAI_TEST_REPORTS_ENABLED', 'true')
     sid = setup_session(client)
     response = client.post('/tester/test/run', json={'session_id': sid})
@@ -189,7 +192,8 @@ def test_audit_profile_exercises_all_five_operations_without_changing_report_pro
     assert any(row['test_id'].startswith('phase4-reports-') for row in report['results'])
     assert report['coverage']['component']['covered'] == report['coverage']['component']['total'] == 5
     assert report['coverage']['system']['covered'] == 9
-    assert report['coverage']['model'] == {**report['coverage']['model'], 'covered': 11, 'total': 12}
+    # Synthetic 503 errors prevent evaluation of the mapped design requirements.
+    assert report['coverage']['model'] == {**report['coverage']['model'], 'covered': 0, 'total': 20}
     assert client.get('/tester/test/report', params={'session_id': sid}).json() == report
 
 
@@ -219,6 +223,7 @@ def test_tester_base_describes_active_profile_without_access_secrets(client,monk
 
 @pytest.mark.phase4
 def test_run_budget_retains_partial_report_and_accounts_for_unrun_checks(client,monkeypatch):
+    monkeypatch.setenv('TRACEAI_PUBLIC_URL', TARGET)
     monkeypatch.setenv('TRACEAI_TEST_REPORTS_ENABLED','true')
     sid=setup_session(client)
     clock=iter([0,241])
@@ -261,23 +266,23 @@ def test_setup_redirect_is_not_followed(client, seen):
         return httpx.Response(307, headers={'Location': 'http://169.254.169.254/'})
     client.app.state.tester_transport = httpx.MockTransport(redirect)
     response = client.post('/tester/test/setup', json={'target_url': TARGET})
-    assert response.status_code == 307
+    assert response.status_code == 500  # Redirect is not a conforming setup error.
     assert len(seen) == 1
 
 
-def test_model_coverage_counts_each_model_element_once_and_never_the_untestable_storage_failure():
-    from traceai.testing_interface import MODEL_ELEMENTS, model_coverage, suite_plan
-    empty = model_coverage([])
-    assert empty['covered'] == 0 and empty['total'] == len(MODEL_ELEMENTS) == 12 and empty['basis']
-    _, checks, _ = suite_plan()  # Default Phase 3 profile: no stop or correction-link checks.
-    assert model_coverage(checks)['covered'] == 9
-    storage = {'name': 'x', 'method': 'POST', 'path': '/api/v1/events', 'expectedStatus': 503, 'auth': 'api'}
-    assert model_coverage([storage])['covered'] == 1
-    link = {**storage, 'expectedStatus': 422,
-            'body': {'eventType': 'record.corrected', 'data': {'correctsEventId': 'absent', 'reason': 'Synthetic'}}}
-    blank = {**link, 'body': {'eventType': 'record.corrected', 'data': {'correctsEventId': 'absent', 'reason': ' '}}}
-    assert [name for name, matches in MODEL_ELEMENTS.items() if matches(link)] == ['M1 422 invalid correction link (rollback)']
-    assert [name for name, matches in MODEL_ELEMENTS.items() if matches(blank)] == ['M1 422 invalid event']
+def test_model_coverage_uses_versioned_design_requirements_and_complete_check_mappings():
+    from traceai.testing_interface import DESIGN, MODEL_REQUIREMENTS, model_coverage
+    from tools.run_phase3_api_tests import planned_checks, ROOT
+    assert DESIGN['version'] == 'phase6-design-v1'
+    assert len({item['id'] for item in MODEL_REQUIREMENTS}) == len(MODEL_REQUIREMENTS) == 20
+    full = planned_checks(ROOT, include_reports=True)
+    known = {check['name'] for check in full}
+    assert all(set(item['checks']).issubset(known) for item in MODEL_REQUIREMENTS)
+    assert model_coverage([])['covered'] == 0
+    assert model_coverage(full)['covered'] == 17
+    assert model_coverage(full + full)['covered'] == 17
+    assert model_coverage([{'name': 'authentication-events-none'}])['covered'] == 0
+    assert DESIGN['mapping_url'] in model_coverage(full)['basis']
 
 
 def test_system_report_returns_measured_line_coverage_after_setup(monkeypatch):

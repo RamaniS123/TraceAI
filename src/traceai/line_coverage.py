@@ -6,8 +6,8 @@ steady-state cost is negligible. Measurement starts at system ``/test/setup`` an
 is read by system ``/test/report``; it is not enabled otherwise.
 
 Only LINE events observed after the measurement starts receive credit. Imports
-before setup receive no inferred credit. The first report or next setup freezes
-the active measurement; snapshots remain associated with their session keys.
+before setup receive no inferred credit. Reports only read the active measurement;
+an admitted new setup freezes it under the previous session's key.
 """
 import os
 import sys
@@ -18,8 +18,8 @@ from pathlib import Path
 PACKAGE_DIR = Path(__file__).resolve().parent
 EXCLUDED = frozenset({'testing_interface.py', 'line_coverage.py'})
 BASIS = ('Executable Python source lines of the traceai service package (excluding the test '
-         'harness and counter), observed after this session setup until its first report or '
-         'the next setup; process-wide via sys.monitoring; pre-setup imports excluded')
+         'harness and counter), observed since this session setup; report reads do not stop '
+         'measurement; an admitted next setup seals the previous snapshot; pre-setup imports excluded')
 
 _lock = threading.Lock()
 _hits = set()
@@ -132,5 +132,14 @@ def finish(session_id):
     with _lock:
         if session_id == _active_session:
             _stop_locked()
+        counts = _snapshots.get(session_id)
+        return dict(counts) if counts is not None else None
+
+
+def read(session_id):
+    """Read coverage so far without stopping monitoring or changing saved counts."""
+    with _lock:
+        if session_id == _active_session and _recording:
+            return _counts()
         counts = _snapshots.get(session_id)
         return dict(counts) if counts is not None else None

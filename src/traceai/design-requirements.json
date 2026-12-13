@@ -1,0 +1,207 @@
+{
+  "version": "phase6-design-v1",
+  "mapping_url": "https://github.com/RamaniS123/TraceAI/blob/main/docs/phase-6-design-requirements.md",
+  "coverage_rule": "A design requirement is covered only when every listed project check was evaluated with a pass/fail response; errors and skips do not count. Outcomes remain separate. Empty check lists require local integration evidence and remain uncovered by this HTTP suite.",
+  "requirements": [
+    {
+      "id": "DR-01",
+      "model": "Model 1",
+      "requirement": "Protected submissions reject missing and invalid credentials.",
+      "checks": [
+        "authentication-events-none",
+        "authentication-events-invalid"
+      ]
+    },
+    {
+      "id": "DR-02",
+      "model": "Models 1 and 3",
+      "requirement": "Malformed JSON and invalid event fields are rejected.",
+      "checks": [
+        "scenario-11",
+        "scenario-12",
+        "scenario-13",
+        "scenario-14",
+        "scenario-15",
+        "scenario-16",
+        "scenario-17",
+        "scenario-18",
+        "scenario-19",
+        "scenario-20",
+        "scenario-21",
+        "scenario-22"
+      ]
+    },
+    {
+      "id": "DR-03",
+      "model": "Models 1 and 3",
+      "requirement": "The raw 65536-byte boundary is accepted and 65537 bytes leave no record.",
+      "checks": [
+        "boundary-65536-submit",
+        "boundary-65536-storage",
+        "boundary-65537-submit",
+        "boundary-65537-storage"
+      ]
+    },
+    {
+      "id": "DR-04",
+      "model": "Models 1 and 3",
+      "requirement": "New valid records return stored receipts.",
+      "checks": [
+        "scenario-03",
+        "scenario-04",
+        "scenario-05",
+        "scenario-06"
+      ]
+    },
+    {
+      "id": "DR-05",
+      "model": "Model 1",
+      "requirement": "Identical duplicates do not add a record.",
+      "checks": [
+        "scenario-09",
+        "scenario-28"
+      ]
+    },
+    {
+      "id": "DR-06",
+      "model": "Model 1",
+      "requirement": "Conflicting reuse of an ID preserves the original.",
+      "checks": [
+        "scenario-10",
+        "scenario-28"
+      ]
+    },
+    {
+      "id": "DR-07",
+      "model": "Models 1 and 4",
+      "requirement": "Invalid correction links are rejected without partial insertion.",
+      "checks": [
+        "phase4-records-16",
+        "phase4-records-17",
+        "phase4-records-18",
+        "phase4-records-19"
+      ]
+    },
+    {
+      "id": "DR-08",
+      "model": "Model 1",
+      "requirement": "Statement and commit failures never acknowledge an unstored event.",
+      "checks": []
+    },
+    {
+      "id": "DR-09",
+      "model": "Model 2",
+      "requirement": "Interaction state is derived as in_progress or completed from history.",
+      "checks": [
+        "phase4-timeline-03",
+        "phase4-timeline-08"
+      ]
+    },
+    {
+      "id": "DR-10",
+      "model": "Model 2",
+      "requirement": "A stopping terminal event derives stopped status.",
+      "checks": [
+        "phase4-timeline-20"
+      ]
+    },
+    {
+      "id": "DR-11",
+      "model": "Model 3",
+      "requirement": "Records from different interactions remain separate.",
+      "checks": [
+        "scenario-07",
+        "scenario-08"
+      ]
+    },
+    {
+      "id": "DR-12",
+      "model": "Model 3",
+      "requirement": "Storage retains exact JSON numeric and timestamp representations.",
+      "checks": []
+    },
+    {
+      "id": "DR-13",
+      "model": "Model 4",
+      "requirement": "History is ordered by exact timestamp and deterministic ID ties.",
+      "checks": [
+        "phase4-timeline-17",
+        "phase4-timeline-24"
+      ]
+    },
+    {
+      "id": "DR-14",
+      "model": "Model 4",
+      "requirement": "Missing/order warnings are recomputed when late records arrive.",
+      "checks": [
+        "phase4-timeline-06",
+        "phase4-timeline-08",
+        "phase4-timeline-10"
+      ]
+    },
+    {
+      "id": "DR-15",
+      "model": "Model 4",
+      "requirement": "Corrections remain separate and leave original records unchanged.",
+      "checks": [
+        "phase4-records-10",
+        "phase4-records-11",
+        "phase4-records-12",
+        "phase4-records-13",
+        "phase4-records-14",
+        "phase4-records-21"
+      ]
+    },
+    {
+      "id": "DR-16",
+      "model": "Model 5",
+      "requirement": "Reports project one deterministic snapshot with records, versions, metadata and warnings.",
+      "checks": [
+        "phase4-reports-10",
+        "phase4-reports-11",
+        "phase4-reports-13",
+        "phase4-reports-15",
+        "phase4-reports-23",
+        "phase4-reports-25"
+      ]
+    },
+    {
+      "id": "DR-17",
+      "model": "Model 5",
+      "requirement": "Reports retain review actions and structural correction annotations.",
+      "checks": [
+        "phase4-reports-10",
+        "phase4-reports-15"
+      ]
+    },
+    {
+      "id": "DR-18",
+      "model": "Models 3 and 4",
+      "requirement": "Accepted records survive an ordinary application restart.",
+      "checks": []
+    },
+    {
+      "id": "DR-19",
+      "model": "Model 5",
+      "requirement": "Unauthenticated histories and reports reveal no interaction records.",
+      "checks": [
+        "scenario-23",
+        "scenario-24",
+        "phase4-reports-03",
+        "phase4-reports-04"
+      ]
+    },
+    {
+      "id": "DR-20",
+      "model": "Models 1 and 3",
+      "requirement": "Authorized reset returns the synthetic dataset to empty state.",
+      "checks": [
+        "scenario-29",
+        "scenario-30",
+        "scenario-31",
+        "phase4-reports-26",
+        "phase4-reports-27"
+      ]
+    }
+  ]
+}

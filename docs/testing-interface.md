@@ -26,10 +26,9 @@ project API keeps the pod's `ErrorResponse` format.
   (`src/traceai/line_coverage.py`). Each line reports once and is then disabled,
   avoiding repeated callbacks for that code location. No execution credit is
   inferred for imports before setup. The test harness and counter are excluded.
-  The first report freezes the measurement. A new authorized setup also freezes
-  the previous measurement before resetting data, even if it was never fetched.
-  Each session retains its own frozen counts; old IDs never read a newer session's
-  counter. Project traffic carries no session ID, so coordinated serial traffic
+  Report reads do not stop or reset measurement; later project requests may
+  increase the active session counts. An admitted new setup seals the previous
+  snapshot before resetting data, so old IDs never read a newer session counter. Project traffic carries no session ID, so coordinated serial traffic
   is still required. If monitoring tool IDs are unavailable, counts are `null`
   with an explanatory `basis`.
 - Project requests do not carry a session ID. Every session starts from the empty
@@ -41,7 +40,8 @@ project API keeps the pod's `ErrorResponse` format.
 - `POST /test/setup` with `{"target_url": "<system base URL>"}` creates a UUID
   session, calls the target's `/test/setup`, and returns `201` only after the
   target confirms the same ID. Target errors are returned with the target's
-  status and recognized source, with a fixed safe message.
+  status, message and source unchanged when the target supplies a conforming
+  problem body. Malformed bodies/redirects produce a safe 500 system problem.
 - `POST /test/run` with `{"session_id": ...}` runs the selected evaluator profile
   in order, reads the target's `/test/report`, and returns a suite report. The
   code default is 42 checks; the Render blueprint selects the 126-check Phase 4
@@ -55,11 +55,10 @@ project API keeps the pod's `ErrorResponse` format.
 - Coverage: `component` counts the five operations of the pod interface (Phase 2
   Section 5.1) exercised by an executed test; `system` counts acceptance criteria
   AC-01 to AC-11 (from `docs/requirements.json`) exercised by an executed test;
-  `code` is copied from the target's system report; `model` counts the 12
-  elements of [the engineering models](phase-5-models.md) exercised by an executed
-  test: the 9 terminal outcomes of Model 1 (event processing workflow) and the 3
-  states of Model 2 (derived interaction status). The storage-failure outcome
-  (503) cannot be triggered black-box, so the full suite reports 11/12.
+  `code` is copied from the target's system report. Own-team runs additionally
+  include `model`, using the versioned [20-requirement design mapping](phase-6-design-requirements.md).
+  Cross-team reports omit `model`. All mapped checks must execute for a design
+  requirement to count; duplicate tests never inflate the count.
 
 ## Credentials
 
@@ -73,7 +72,7 @@ the registry, or the repository.
 ## Check it like the graders do
 
 ```sh
-python tools/check_testing_interface.py --tester https://traceai-zm1t.onrender.com/tester --target https://traceai-zm1t.onrender.com --allow-test-reset
+python tools/check_testing_interface.py --tester https://traceai-zm1t.onrender.com/tester --target https://traceai-zm1t.onrender.com --allow-test-reset --same-team
 ```
 
 This needs no credentials. It prints the outcome counts, coverage and any
@@ -155,3 +154,41 @@ The tester endpoints remain public for the course interface, so an approved
 origin is not caller authentication or permission to run concurrent sessions.
 Coordinate access and restrict external ingress outside scheduled demonstrations
 when necessary; do not use this deployment for sensitive or production records.
+
+
+## Course specification conformance (interface 1.4.0)
+
+The supplied course interface requires model coverage only for same-team runs.
+The tester identifies its own system from the exact configured `TRACEAI_PUBLIC_URL`
+(or `RENDER_EXTERNAL_URL`) base URL, including its path. An approved peer is not
+therefore an own-team target. Own-team reports include `coverage.model`; cross-team
+reports omit it, including aborted reports. The checker uses `--same-team` for
+own-team evaluation and defaults to cross-team otherwise. The registry identifies
+team ownership; a common hostname alone does not prove it.
+
+Model coverage uses **phase6-design-v1**, the 20 existing design requirements in
+[the versioned mapping](phase-6-design-requirements.md). All checks listed for a
+requirement must produce evaluated pass/fail responses before it is counted; errors/skips do not count. The full
+HTTP suite covers 17/20; three requirements need local integration evidence.
+
+### Serial session admission and handoff
+
+A system setup is rejected with 409, without resetting data, while project calls
+are in flight or the active session has not retrieved coverage since its last
+project call. During accepted preparation, project requests receive a safe 503.
+Coverage lookup does not end measurement: later project calls mark the session
+active again and can increase counts. Once project calls finish and coverage has
+been read, a new setup may take over; it seals the prior session's counts before
+resetting. Old reports remain attributable to their original IDs.
+
+The tester reserves each target origin from successful setup through suite
+completion/abort. A conflicting setup returns 409 without calling the target.
+Invalid requests do not consume or release a session. After abort, retrieve the
+partial report; create a new session to retry, never rerun the old session.
+
+Project requests carry no session ID, so the pod's permitted operating mode is
+serial: finish the old suite before handing off. A setup after its coverage has
+been read is an explicit handoff; the old caller must not resume project calls
+after that handoff. Unlabelled late traffic cannot be identified as belonging to
+an old session. External monitoring also counts as traffic and may require a new
+coverage read before handoff. These limits are not concurrent session isolation.

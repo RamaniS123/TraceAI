@@ -26,8 +26,15 @@ def test_unexecuted_module_branch_gets_no_coverage_credit(tmp_path, monkeypatch)
 
 def test_old_session_report_is_preserved_when_a_new_session_starts(monkeypatch):
     # Controlled measurements make attribution independent of incidental framework lines.
-    monkeypatch.setattr('traceai.testing_interface.reset_events', lambda engine: None)
     measured = {'covered': 17, 'total': 100}
+    resets = []
+
+    def reset(engine):
+        resets.append(True)
+        if len(resets) > 1:
+            measured['covered'] = 3
+
+    monkeypatch.setattr('traceai.testing_interface.reset_events', reset)
     original_measure = line_coverage.measure
 
     def measurement(*args, **kwargs):
@@ -44,7 +51,7 @@ def test_old_session_report_is_preserved_when_a_new_session_starts(monkeypatch):
         headers = {'Authorization': 'Bearer synthetic-reset'}
         assert client.post('/test/setup', headers=headers, json={'session_id': 'first'}).status_code == 201
         first = client.get('/test/report', params={'session_id': 'first'}).json()
-        measured['covered'] = 3
+        assert line_coverage._recording
         assert client.post('/test/setup', headers=headers, json={'session_id': 'second'}).status_code == 201
         second = client.get('/test/report', params={'session_id': 'second'}).json()
         assert second['coverage']['code']['covered'] == 3
@@ -88,8 +95,11 @@ def test_unread_session_is_frozen_before_next_setup_resets_data(monkeypatch):
                         reset_token='synthetic-reset', test_reset_enabled=True, _env_file=None)
     with TestClient(create_app(settings)) as client:
         headers = {'Authorization': 'Bearer synthetic-reset'}
-        for session in ('unread', 'next'):
-            assert client.post('/test/setup', headers=headers, json={'session_id': session}).status_code == 201
+        assert client.post('/test/setup', headers=headers, json={'session_id': 'unread'}).status_code == 201
+        assert client.post('/test/setup', headers=headers, json={'session_id': 'next'}).status_code == 409
+        assert len(resets) == 1
+        client.get('/test/report', params={'session_id': 'unread'})
+        assert client.post('/test/setup', headers=headers, json={'session_id': 'next'}).status_code == 201
         old = client.get('/test/report', params={'session_id': 'unread'}).json()
         new = client.get('/test/report', params={'session_id': 'next'}).json()
         assert old['coverage']['code']['covered'] == 17
