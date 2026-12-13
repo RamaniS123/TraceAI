@@ -15,6 +15,10 @@ dependencies = [
   "psycopg[binary]>=3.2,<4",
   "alembic>=1.14,<2",
   "simplejson>=3.20,<4",
+  # Deployed tester (src/traceai/testing_interface.py) reuses the HTTP evaluator.
+  "httpx>=0.28,<1",
+  "jsonschema>=4.26,<5",
+  "rfc3339-validator>=0.1.4,<1",
 ]
 
 [project.optional-dependencies]
@@ -24,7 +28,7 @@ dev = ["pytest>=8,<10", "httpx>=0.28,<1", "jsonschema==4.26.0", "openapi-spec-va
 where = ["src"]
 
 [tool.setuptools.package-data]
-traceai = ["openapi.json"]
+traceai = ["openapi.json", "static/*.html", "static/*.css", "static/*.js"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -32,6 +36,7 @@ markers = [
   "integration: requires a migrated isolated PostgreSQL test database",
   "blackbox: HTTP-only tests against TRACEAI_BASE_URL (ours or another team's deployment)",
   "phase3: tests for Phase 3 requirements",
-  "phase4: tests for features planned in Phase 4 (may fail until implemented)",
+  "phase4: Phase 4 increment checks",
   "no_reset: skip the automatic reset before this test",
 ]
+

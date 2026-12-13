@@ -1,8 +1,8 @@
-# Local development: chunk 2 foundation
+# Local development
 
 Run commands from the repository root. Requires Python 3.11+ and Docker Compose
 v2. The checked-in dependency lock was validated on Python 3.12/Linux. The
-PostgreSQL service uses version 16. No public deployment is configured yet.
+PostgreSQL service uses version 16. Render deployment is described in [deployment.md](deployment.md).
 
 ## Install and configure
 
@@ -58,11 +58,11 @@ Make an internal request to `GET /health`. Expected response after migration:
 The endpoint checks the events table and migration revision. An unavailable,
 unmigrated, or mismatched database yields HTTP 503 and the same safe shape with
 status unhealthy and storage unavailable. This does not yet test write access
-or implement complete Phase 4 storage-failure analysis.
+or certify that future writes will succeed. See [Phase 4 reliability checks](phase-4-reliability.md).
 
-All four Phase 3 operations are available. `/docs` and `/openapi.json` serve the
-authored contract in `contracts/openapi.json`; warning analysis and reports are
-deferred as documented in the Phase 3 profile.
+All five shared operations are available: health, submission, history, audit report and test reset. `/docs` and `/openapi.json` serve the
+authored contract in `contracts/openapi.json`; warning analysis and audit reports
+are implemented under the provisional Phase 4 profile.
 
 ## Database design
 
@@ -120,8 +120,8 @@ integration tests at production or a shared dataset.
 - Existing contract-artifact validation still passes.
 
 The installed FastAPI/Starlette version emits one deprecation warning for the
-HTTPX-backed TestClient; tests still execute and pass. CI and complete HTTP
-conformance coverage are scheduled for chunk 4.
+HTTPX-backed TestClient; tests still execute and pass. CI and the independent
+HTTP evaluator are described in [testing instructions](testing.md).
 
 ## Chunk 3: working API
 
@@ -163,5 +163,6 @@ concurrent identical submissions, numeric/timestamp precision, and storage error
 API tests exercise destructive reset and refuse database names not ending in
 `_test`. Do not enable these tests on any important or shared dataset.
 
-Chunk 4 still adds the standalone deployed-service test runner and GitHub Actions.
-Public deployment is chunk 5; local passing tests do not establish deployment.
+The standalone API evaluator and GitHub Actions workflow are now included; see
+[testing instructions](testing.md). The chunk 5 Docker/Render configuration is prepared; account connection, launch,
+and public evaluation remain pending. See [deployment instructions](deployment.md).

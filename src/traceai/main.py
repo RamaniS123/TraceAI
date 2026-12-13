@@ -1,10 +1,13 @@
-"""Application lifecycle and the Phase 3 HTTP interface."""
+"""Application lifecycle, browser frontend, and TraceAI HTTP interface."""
 from contextlib import asynccontextmanager
 from importlib.resources import files
 import json
+import os
+import re
 
 from fastapi import Depends, FastAPI, Request
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import HTMLResponse, JSONResponse, Response
+from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException
 from sqlalchemy import text
@@ -15,9 +18,12 @@ from traceai.auth import require_access, require_reset
 from traceai.config import Settings
 from traceai.db import create_database_engine, session_factory
 from traceai.errors import APIError
-from traceai.events import get_interaction, reset_events, store_event
+from traceai.events import get_audit_report, get_interaction, reset_events, store_event
 from traceai.requests import parse_body
 from traceai.schemas import EventInput, ResetRequest
+from traceai.safety import SafeErrorBoundary, configure_safe_access_logging
+from traceai.testing_interface import init_state, system_router, tester_router
+from traceai.timing import ApplicationTiming
 
 
 def json_response(body, status=200):
@@ -26,6 +32,7 @@ def json_response(body, status=200):
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
+    configure_safe_access_logging()
     settings = settings or Settings()
     engine = create_database_engine(settings)
 
@@ -35,9 +42,28 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         engine.dispose()
 
     app = FastAPI(title="TraceAI", version="0.1.0", lifespan=lifespan)
+    app.add_middleware(SafeErrorBoundary)
+    app.add_middleware(ApplicationTiming)
+    assets = files("traceai").joinpath("static")
+    app.mount("/assets", StaticFiles(directory=str(assets)), name="assets")
+
+    @app.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse, include_in_schema=False)
+    def homepage():
+        return HTMLResponse(assets.joinpath("index.html").read_text(), headers={
+            "Cache-Control": "no-store",
+            "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+            "X-Content-Type-Options": "nosniff",
+            "Referrer-Policy": "no-referrer",
+        })
+
     app.state.engine = engine
     app.state.settings = settings
     app.state.sessions = session_factory(engine)
+    # Course cross-team testing interface: the system's /test endpoints at the root and
+    # the deployed tester under /tester (see docs/testing-interface.md).
+    init_state(app)
+    app.include_router(system_router)
+    app.include_router(tester_router, prefix="/tester")
     # Serve the reviewed contract in /docs, including conditional payload rules.
     # tools/validate_contract.py checks this wheel-bundled copy for exact parity.
     app.openapi = lambda: json.loads(files("traceai").joinpath("openapi.json").read_text())
@@ -58,8 +84,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         # Intentionally omit database URLs, statements, parameters, and stack traces.
         return JSONResponse(status_code=503, content=APIError(503, "STORAGE_UNAVAILABLE", "Required storage is unavailable.").body())
 
-    @app.get("/health")
+    @app.api_route("/health", methods=["GET", "HEAD"])
     def health():
+        headers = {"X-TraceAI-Contract": app.openapi()['info']['version']}
+        revision = os.environ.get('RENDER_GIT_COMMIT', '')
+        if re.fullmatch(r'[0-9a-fA-F]{40,64}', revision):
+            headers['X-TraceAI-Revision'] = revision
         try:
             with engine.connect() as connection:
                 connection.execute(text("SELECT event_id FROM events LIMIT 0"))
@@ -67,8 +97,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 if revision != "0001_events":
                     raise RuntimeError("Storage migration mismatch")
         except (SQLAlchemyError, RuntimeError):
-            return JSONResponse(status_code=503, content={"status": "unhealthy", "api": "available", "storage": "unavailable"})
-        return {"status": "healthy", "api": "available", "storage": "available"}
+            return JSONResponse(status_code=503, content={"status": "unhealthy", "api": "available", "storage": "unavailable"}, headers=headers)
+        return JSONResponse(content={"status": "healthy", "api": "available", "storage": "available"}, headers=headers)
 
     @app.post("/api/v1/events", dependencies=[Depends(require_access)])
     async def submit_event(request: Request):
@@ -82,6 +112,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/api/v1/interactions/{interactionId}", dependencies=[Depends(require_access)])
     def retrieve_interaction(interactionId: str):
         return json_response(get_interaction(engine, interactionId))
+
+    @app.get("/api/v1/interactions/{interactionId}/report", dependencies=[Depends(require_access)])
+    def audit_report(interactionId: str):
+        response = json_response(get_audit_report(engine, interactionId))
+        response.headers['Cache-Control'] = 'no-store'
+        return response
 
     @app.post("/api/v1/test/reset", dependencies=[Depends(require_reset)])
     async def reset_test_data(request: Request):

@@ -1,5 +1,5 @@
 """Environment-based configuration; never render secret settings in responses."""
-from pydantic import SecretStr, field_validator, model_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import make_url
 
@@ -11,17 +11,19 @@ class Settings(BaseSettings):
     api_token: SecretStr | None = None
     reset_token: SecretStr | None = None
     test_reset_enabled: bool = False
+    storage_timeout_ms: int = Field(default=5000, ge=100, le=60000)
 
     @field_validator("database_url")
     @classmethod
     def require_postgresql(cls, value: SecretStr) -> SecretStr:
         try:
-            valid = make_url(value.get_secret_value()).drivername == "postgresql+psycopg"
+            url = make_url(value.get_secret_value())
+            valid = url.drivername in ("postgres", "postgresql", "postgresql+psycopg")
         except Exception:
             valid = False
         if not valid:
             raise ValueError("A postgresql+psycopg database URL is required")
-        return value
+        return SecretStr(url.set(drivername="postgresql+psycopg").render_as_string(hide_password=False))
 
     @model_validator(mode="after")
     def distinct_tokens(self):

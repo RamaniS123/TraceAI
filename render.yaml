@@ -1,0 +1,34 @@
+# Isolated synthetic classroom/test deployment. Review Render's current free-tier limits.
+services:
+  - type: web
+    name: traceai
+    runtime: docker
+    plan: free
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    numInstances: 1
+    envVars:
+      - key: TRACEAI_DATABASE_URL
+        fromDatabase:
+          name: traceai-db
+          property: connectionString
+      - key: TRACEAI_API_TOKEN
+        generateValue: true
+      - key: TRACEAI_RESET_TOKEN
+        generateValue: true
+      - key: TRACEAI_TEST_RESET_ENABLED
+        value: "true"
+      # Phase 4 delivery: include warning, review/correction and audit-report checks.
+      - key: TRACEAI_TEST_REPORTS_ENABLED
+        value: "true"
+      # The deployed tester sends this deployment's own tokens only to this origin.
+      - key: TRACEAI_PUBLIC_URL
+        value: https://traceai-zm1t.onrender.com
+databases:
+  - name: traceai-db
+    plan: free
+    databaseName: traceai
+    user: traceai
+    postgresMajorVersion: "16"
+    ipAllowList: []
