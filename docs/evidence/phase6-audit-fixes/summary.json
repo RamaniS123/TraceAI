@@ -1,0 +1,74 @@
+{
+  "base_revision": "5055d6aa4f0bb6463a5e2fe742af9aeb348975a0",
+  "tested_code_revision": "0bfb7f1a2c01911f5829a8d824fb0837d0c7ca98",
+  "branch": "fix/phase6-audit-corrections",
+  "recorded_at": "2026-12-13T03:13:33.820285+00:00",
+  "pytest": {
+    "tests": 281,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "capacity": {
+    "events": 10000,
+    "interactions": 100,
+    "events_per_interaction": 100,
+    "restart_verified": true
+  },
+  "http_profiles_passed": [
+    42,
+    68,
+    99,
+    126
+  ],
+  "tester_checks_passed": 126,
+  "container_checks_passed": 126,
+  "browser": "passed",
+  "reliability_groups_passed": 5,
+  "static_checks": "passed; see static-commands.json",
+  "monitoring_scope": "observed only; no inferred pre-setup imports; per-session frozen snapshots; serial process-wide traffic still required",
+  "hosted": "proxy blocked; not an application-failure observation",
+  "historical_dataset": "not configured or reset",
+  "new_dataset": "retained in stopped named-volume database",
+  "first_active_attempt": "workload passed; monitoring activation not independently recorded; preserved but excluded from confirmed comparison",
+  "benchmark": {
+    "status": "passed",
+    "correct_responses": 1000,
+    "fast_correct_responses": 1000,
+    "application_seconds": {
+      "count": 1000,
+      "p50": 0.007921911,
+      "p95": 0.034065838,
+      "p99": 0.056745544,
+      "max": 0.071457009
+    },
+    "client_seconds": {
+      "count": 1000,
+      "p50": 0.11380333699889889,
+      "p95": 0.21578038700135949,
+      "p99": 0.27284175699969637,
+      "max": 0.3619801650002046
+    },
+    "maximum_inflight": 10
+  },
+  "benchmark-active-confirmed": {
+    "status": "passed",
+    "correct_responses": 1000,
+    "fast_correct_responses": 1000,
+    "application_seconds": {
+      "count": 1000,
+      "p50": 0.007896005,
+      "p95": 0.024205558,
+      "p99": 0.058651454,
+      "max": 0.078472395
+    },
+    "client_seconds": {
+      "count": 1000,
+      "p50": 0.11693107100109046,
+      "p95": 0.22108134799964319,
+      "p99": 0.2651381260002381,
+      "max": 0.60359469100149
+    },
+    "maximum_inflight": 10
+  }
+}

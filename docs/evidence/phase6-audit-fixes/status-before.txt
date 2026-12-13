@@ -1,0 +1,26 @@
+..F........F                                                             [100%]
+=================================== FAILURES ===================================
+___ test_passing_run_distinguishes_mapped_checks_from_requirement_completion ___
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-4/test_passing_run_distinguishes0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f48ce9d3c20>
+
+    def test_passing_run_distinguishes_mapped_checks_from_requirement_completion(tmp_path, capsys):
+        out = run(tmp_path, capsys)
+>       assert 'REQ-01 - Validate, store and confirm events | Status: verified for mapped checks' in out
+E       AssertionError: assert 'REQ-01 - Validate, store and confirm events | Status: verified for mapped checks' in 'Evaluator run synthetic-run started 2026-10-17T00:00:00+00:00\nResult: passed (42 passed, 0 failed, 0 unrun of 42 che...Implemented: yes\nSuccess responses conform: yes (1/1 checks) | Error responses conform: not exercised by this run\n\n'
+
+tests/test_phase_status.py:46: AssertionError
+________ test_historical_storage_evidence_does_not_verify_an_empty_run _________
+
+    def test_historical_storage_evidence_does_not_verify_an_empty_run():
+        req = next(item for item in DATA['requirements'] if item['id'] == 'REQ-08')
+        entry = status.requirement_entry(req, DATA, CHECKS, {})[0]
+>       assert 'Status: not verified by this run' in entry
+E       AssertionError: assert 'Status: not verified by this run' in 'REQ-08 - Report unhealthy storage and never confirm unstored events | Status: complete | Demonstrated by: AC-06 (Phas...econnects; tools/check_local_reliability.py checks a separate unavailable-storage process in CI; not part of this run)'
+
+tests/test_phase_status.py:126: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_phase_status.py::test_passing_run_distinguishes_mapped_checks_from_requirement_completion
+FAILED tests/test_phase_status.py::test_historical_storage_evidence_does_not_verify_an_empty_run
+2 failed, 10 passed in 0.25s

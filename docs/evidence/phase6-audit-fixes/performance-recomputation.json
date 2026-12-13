@@ -1,0 +1,152 @@
+{
+  "benchmark": {
+    "status": "passed",
+    "summary": {
+      "denominator": 1000,
+      "scheduled_results": 1000,
+      "plan_complete": true,
+      "measurement_complete": true,
+      "valid_server_measurements": 1000,
+      "missing_or_invalid_server_measurements": 0,
+      "correct_responses": 1000,
+      "incorrect_or_missing_responses": 0,
+      "fast_correct_responses": 1000,
+      "required_fast_correct_responses": 950,
+      "fast_correct_fraction": 1.0,
+      "server_durations_over_one_second": 0,
+      "integrity_before_and_after": true,
+      "performance_verdict": "passed_for_this_isolated_profile",
+      "seconds": {
+        "application": {
+          "count": 1000,
+          "p50": 0.007921911,
+          "p95": 0.034065838,
+          "p99": 0.056745544,
+          "max": 0.071457009
+        },
+        "client_end_to_end": {
+          "count": 1000,
+          "p50": 0.11380333699889889,
+          "p95": 0.21578038700135949,
+          "p99": 0.27284175699969637,
+          "max": 0.3619801650002046
+        }
+      },
+      "by_operation": {
+        "history": {
+          "application_seconds": {
+            "count": 500,
+            "p50": 0.008207686,
+            "p95": 0.032600829,
+            "p99": 0.052439587,
+            "max": 0.064675061
+          },
+          "client_end_to_end_seconds": {
+            "count": 500,
+            "p50": 0.11401656399903004,
+            "p95": 0.21331177499996556,
+            "p99": 0.25465341599920066,
+            "max": 0.32731322799918416
+          }
+        },
+        "report": {
+          "application_seconds": {
+            "count": 500,
+            "p50": 0.007670557,
+            "p95": 0.036498349,
+            "p99": 0.061609237,
+            "max": 0.071457009
+          },
+          "client_end_to_end_seconds": {
+            "count": 500,
+            "p50": 0.11344430999997712,
+            "p95": 0.2200560109995422,
+            "p99": 0.2814880900004937,
+            "max": 0.3619801650002046
+          }
+        }
+      }
+    },
+    "execution": {
+      "worker_limit": 10,
+      "maximum_observed_inflight_http_requests": 10,
+      "wall_seconds_including_client_validation": 14.653478095000537
+    },
+    "source_revision": "0bfb7f1a2c01911f5829a8d824fb0837d0c7ca98"
+  },
+  "benchmark-active-confirmed": {
+    "status": "passed",
+    "summary": {
+      "denominator": 1000,
+      "scheduled_results": 1000,
+      "plan_complete": true,
+      "measurement_complete": true,
+      "valid_server_measurements": 1000,
+      "missing_or_invalid_server_measurements": 0,
+      "correct_responses": 1000,
+      "incorrect_or_missing_responses": 0,
+      "fast_correct_responses": 1000,
+      "required_fast_correct_responses": 950,
+      "fast_correct_fraction": 1.0,
+      "server_durations_over_one_second": 0,
+      "integrity_before_and_after": true,
+      "performance_verdict": "passed_for_this_isolated_profile",
+      "seconds": {
+        "application": {
+          "count": 1000,
+          "p50": 0.007896005,
+          "p95": 0.024205558,
+          "p99": 0.058651454,
+          "max": 0.078472395
+        },
+        "client_end_to_end": {
+          "count": 1000,
+          "p50": 0.11693107100109046,
+          "p95": 0.22108134799964319,
+          "p99": 0.2651381260002381,
+          "max": 0.60359469100149
+        }
+      },
+      "by_operation": {
+        "history": {
+          "application_seconds": {
+            "count": 500,
+            "p50": 0.008170362,
+            "p95": 0.023990013,
+            "p99": 0.062134275,
+            "max": 0.073201994
+          },
+          "client_end_to_end_seconds": {
+            "count": 500,
+            "p50": 0.11816452899984142,
+            "p95": 0.22241776500050037,
+            "p99": 0.2711553970002569,
+            "max": 0.60359469100149
+          }
+        },
+        "report": {
+          "application_seconds": {
+            "count": 500,
+            "p50": 0.007590819,
+            "p95": 0.024698322,
+            "p99": 0.057367251,
+            "max": 0.078472395
+          },
+          "client_end_to_end_seconds": {
+            "count": 500,
+            "p50": 0.11611500999970303,
+            "p95": 0.21801169300124457,
+            "p99": 0.2616419020014291,
+            "max": 0.4912840300003154
+          }
+        }
+      }
+    },
+    "execution": {
+      "worker_limit": 10,
+      "maximum_observed_inflight_http_requests": 10,
+      "wall_seconds_including_client_validation": 15.433040357998834
+    },
+    "source_revision": "0bfb7f1a2c01911f5829a8d824fb0837d0c7ca98"
+  }
+}

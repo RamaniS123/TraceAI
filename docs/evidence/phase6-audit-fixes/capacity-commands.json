@@ -1,0 +1,46 @@
+{
+  "code_revision": "0bfb7f1a2c01911f5829a8d824fb0837d0c7ca98",
+  "phase": "capacity",
+  "database_role": "benchmark",
+  "database_name": "traceai_fix_benchmark_test",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/traceai-audit-venv/bin/python",
+        "-m",
+        "alembic",
+        "upgrade",
+        "head"
+      ],
+      "cwd": "/workspace/TraceAI-latest-audit",
+      "exit_code": 0,
+      "started_at": "2026-12-13T03:06:20.613060+00:00",
+      "finished_at": "2026-12-13T03:06:21.587240+00:00",
+      "log": "capacity-0.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/tmp/traceai-audit-venv/bin/python",
+        "tools/check_phase5_capacity.py",
+        "--allow-isolated-load",
+        "--manifest",
+        "/workspace/TraceAI-latest-audit/docs/evidence/phase6-audit-fixes/capacity-manifest.json",
+        "--report",
+        "/workspace/TraceAI-latest-audit/docs/evidence/phase6-audit-fixes/capacity.json"
+      ],
+      "cwd": "/workspace/TraceAI-latest-audit",
+      "exit_code": 0,
+      "started_at": "2026-12-13T03:06:21.588023+00:00",
+      "finished_at": "2026-12-13T03:07:24.087251+00:00",
+      "log": "capacity-1.log",
+      "log_sha256": "746d04ff90ffffef6e8a87922b4884eeb63d4fec59c1f1e6975268598f07e893"
+    }
+  ],
+  "environment_overrides": {
+    "PYTHONPATH": "/workspace/TraceAI-latest-audit/docs/evidence/phase6-audit-fixes/runtime:/workspace/TraceAI-latest-audit/src:/workspace/TraceAI-latest-audit",
+    "database_variables": "matching private URL for the named isolated database; value omitted",
+    "active_monitoring": false
+  },
+  "public_or_peer_requests": false
+}

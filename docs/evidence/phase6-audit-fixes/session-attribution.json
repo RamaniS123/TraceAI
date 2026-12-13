@@ -1,0 +1,22 @@
+{
+  "before": {
+    "session_id": "401df6b4-29f0-487c-a20a-8d4c991d9044",
+    "coverage": {
+      "code": {
+        "covered": 278,
+        "total": 593,
+        "basis": "Executable Python source lines of the traceai service package (excluding the test harness and counter), observed after this session setup until its first report or the next setup; process-wide via sys.monitoring; pre-setup imports excluded"
+      }
+    }
+  },
+  "after": {
+    "session_id": "401df6b4-29f0-487c-a20a-8d4c991d9044",
+    "coverage": {
+      "code": {
+        "covered": 278,
+        "total": 593,
+        "basis": "Executable Python source lines of the traceai service package (excluding the test harness and counter), observed after this session setup until its first report or the next setup; process-wide via sys.monitoring; pre-setup imports excluded"
+      }
+    }
+  }
+}

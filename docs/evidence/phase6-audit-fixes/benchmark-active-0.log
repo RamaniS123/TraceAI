@@ -1,0 +1,2 @@
+Warmup: all 10000 retained records verified; starting 1000 requests with ten clients.
+Performance: passed_for_this_isolated_profile. Evidence: /workspace/TraceAI-latest-audit/docs/evidence/phase6-audit-fixes/benchmark-active.json

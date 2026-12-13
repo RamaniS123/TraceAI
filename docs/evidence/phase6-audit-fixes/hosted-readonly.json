@@ -1,0 +1,116 @@
+{
+  "checked_at": "2026-12-13T03:11:30.104816+00:00",
+  "results": [
+    {
+      "method": "GET",
+      "url": "https://traceai-zm1t.onrender.com/health",
+      "argv": [
+        "curl",
+        "-sS",
+        "--max-time",
+        "15",
+        "-o",
+        "/dev/null",
+        "-w",
+        "%{http_code}",
+        "https://traceai-zm1t.onrender.com/health"
+      ],
+      "curl_exit": 56,
+      "http_code": "000",
+      "error": "curl: (56) CONNECT tunnel failed, response 403"
+    },
+    {
+      "method": "GET",
+      "url": "https://traceai-zm1t.onrender.com/openapi.json",
+      "argv": [
+        "curl",
+        "-sS",
+        "--max-time",
+        "15",
+        "-o",
+        "/dev/null",
+        "-w",
+        "%{http_code}",
+        "https://traceai-zm1t.onrender.com/openapi.json"
+      ],
+      "curl_exit": 56,
+      "http_code": "000",
+      "error": "curl: (56) CONNECT tunnel failed, response 403"
+    },
+    {
+      "method": "GET",
+      "url": "https://traceai-zm1t.onrender.com/tester",
+      "argv": [
+        "curl",
+        "-sS",
+        "--max-time",
+        "15",
+        "-o",
+        "/dev/null",
+        "-w",
+        "%{http_code}",
+        "https://traceai-zm1t.onrender.com/tester"
+      ],
+      "curl_exit": 56,
+      "http_code": "000",
+      "error": "curl: (56) CONNECT tunnel failed, response 403"
+    },
+    {
+      "method": "HEAD",
+      "url": "https://traceai-zm1t.onrender.com/",
+      "argv": [
+        "curl",
+        "-sS",
+        "--max-time",
+        "15",
+        "-o",
+        "/dev/null",
+        "-w",
+        "%{http_code}",
+        "--head",
+        "https://traceai-zm1t.onrender.com/"
+      ],
+      "curl_exit": 56,
+      "http_code": "000",
+      "error": "curl: (56) CONNECT tunnel failed, response 403"
+    },
+    {
+      "method": "HEAD",
+      "url": "https://traceai-zm1t.onrender.com/health",
+      "argv": [
+        "curl",
+        "-sS",
+        "--max-time",
+        "15",
+        "-o",
+        "/dev/null",
+        "-w",
+        "%{http_code}",
+        "--head",
+        "https://traceai-zm1t.onrender.com/health"
+      ],
+      "curl_exit": 56,
+      "http_code": "000",
+      "error": "curl: (56) CONNECT tunnel failed, response 403"
+    },
+    {
+      "method": "GET",
+      "url": "http://3.134.49.218:8000/health",
+      "argv": [
+        "curl",
+        "-sS",
+        "--max-time",
+        "15",
+        "-o",
+        "/dev/null",
+        "-w",
+        "%{http_code}",
+        "http://3.134.49.218:8000/health"
+      ],
+      "curl_exit": 0,
+      "http_code": "403",
+      "error": ""
+    }
+  ],
+  "scope": "Read-only probes; proxy denials do not establish application failure; no hosted setup, reset, or workload"
+}
