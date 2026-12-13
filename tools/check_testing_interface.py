@@ -59,7 +59,7 @@ def report_problems(report, session_id, target):
     coverage = report.get('coverage')
     if not isinstance(coverage, dict):
         return found + ['report coverage must be an object']
-    for name in ('code', 'component', 'system'):
+    for name in ('code', 'component', 'system', 'model'):  # Course report format v2 requires model.
         found += measure_problems(name, coverage.get(name))
     return found
 

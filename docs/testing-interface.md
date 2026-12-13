@@ -20,9 +20,14 @@ project API keeps the pod's `ErrorResponse` format.
   operation) and returns `201 {"session_id": ...}`. A reused ID returns 409; an
   unavailable database returns `500 {"source": "system"}`; reset disabled by
   configuration returns 403.
-- `GET /test/report?session_id=...` needs no token and returns code coverage.
-  Line instrumentation is not enabled in the deployed service, so `covered` and
-  `total` are `null` with an explanatory `basis`.
+- `GET /test/report?session_id=...` needs no token and returns code coverage:
+  executable source lines of the `traceai` package executed since the latest
+  setup, measured process-wide with Python's `sys.monitoring`
+  (`src/traceai/line_coverage.py`). Each line reports once and is then disabled,
+  so the overhead is negligible. Module-level lines count as executed at import;
+  the test harness (`testing_interface.py`) is excluded. Overlapping sessions share
+  one measurement. If monitoring is unavailable, `covered` and `total` are `null`
+  with an explanatory `basis`.
 - Project requests do not carry a session ID. Every session starts from the empty
   dataset, so run one session at a time: a new setup clears the previous session's
   data. Session IDs are held in memory and are lost when the free-tier service restarts.
@@ -46,7 +51,11 @@ project API keeps the pod's `ErrorResponse` format.
 - Coverage: `component` counts the five operations of the pod interface (Phase 2
   Section 5.1) exercised by an executed test; `system` counts acceptance criteria
   AC-01 to AC-11 (from `docs/requirements.json`) exercised by an executed test;
-  `code` is copied from the target's system report.
+  `code` is copied from the target's system report; `model` counts the 12
+  elements of [the engineering models](phase-5-models.md) exercised by an executed
+  test: the 9 terminal outcomes of Model 1 (event processing workflow) and the 3
+  states of Model 2 (derived interaction status). The storage-failure outcome
+  (503) cannot be triggered black-box, so the full suite reports 11/12.
 
 ## Credentials
 

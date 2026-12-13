@@ -83,7 +83,7 @@ def test_full_session_returns_well_formed_report(client):
             assert row['source'] in {'tester', 'system', 'communication', 'unknown'}
     assert any(row['outcome'] == 'error' and row['source'] == 'system' for row in report['results'])
     assert report['coverage']['code'] == {'covered': 12, 'total': 40, 'basis': 'Source lines in the synthetic target'}
-    for name in ('component', 'system'):
+    for name in ('component', 'system', 'model'):
         measure = report['coverage'][name]
         assert 0 <= measure['covered'] <= measure['total'] and measure['basis']
     assert report['coverage']['component'] == {**report['coverage']['component'], 'covered': 4, 'total': 5}
@@ -189,6 +189,7 @@ def test_audit_profile_exercises_all_five_operations_without_changing_report_pro
     assert any(row['test_id'].startswith('phase4-reports-') for row in report['results'])
     assert report['coverage']['component']['covered'] == report['coverage']['component']['total'] == 5
     assert report['coverage']['system']['covered'] == 9
+    assert report['coverage']['model'] == {**report['coverage']['model'], 'covered': 11, 'total': 12}
     assert client.get('/tester/test/report', params={'session_id': sid}).json() == report
 
 
@@ -229,6 +230,7 @@ def test_run_budget_retains_partial_report_and_accounts_for_unrun_checks(client,
     assert report['results'][0]['outcome']=='error'
     assert all(row['outcome']=='skip' for row in report['results'][1:])
     assert report['coverage']['system']['covered'] is None
+    assert report['coverage']['model']['covered'] is None and report['coverage']['model']['basis']
 
 
 @pytest.mark.parametrize('target', [
@@ -261,3 +263,47 @@ def test_setup_redirect_is_not_followed(client, seen):
     response = client.post('/tester/test/setup', json={'target_url': TARGET})
     assert response.status_code == 307
     assert len(seen) == 1
+
+
+def test_model_coverage_counts_each_model_element_once_and_never_the_untestable_storage_failure():
+    from traceai.testing_interface import MODEL_ELEMENTS, model_coverage, suite_plan
+    empty = model_coverage([])
+    assert empty['covered'] == 0 and empty['total'] == len(MODEL_ELEMENTS) == 12 and empty['basis']
+    _, checks, _ = suite_plan()  # Default Phase 3 profile: no stop or correction-link checks.
+    assert model_coverage(checks)['covered'] == 9
+    storage = {'name': 'x', 'method': 'POST', 'path': '/api/v1/events', 'expectedStatus': 503, 'auth': 'api'}
+    assert model_coverage([storage])['covered'] == 1
+    link = {**storage, 'expectedStatus': 422,
+            'body': {'eventType': 'record.corrected', 'data': {'correctsEventId': 'absent', 'reason': 'Synthetic'}}}
+    blank = {**link, 'body': {'eventType': 'record.corrected', 'data': {'correctsEventId': 'absent', 'reason': ' '}}}
+    assert [name for name, matches in MODEL_ELEMENTS.items() if matches(link)] == ['M1 422 invalid correction link (rollback)']
+    assert [name for name, matches in MODEL_ELEMENTS.items() if matches(blank)] == ['M1 422 invalid event']
+
+
+def test_system_report_returns_measured_line_coverage_after_setup(monkeypatch):
+    from traceai import line_coverage
+    monkeypatch.setattr('traceai.testing_interface.reset_events', lambda engine: None)
+    with TestClient(create_app(settings())) as client:
+        reset = {'Authorization': 'Bearer synthetic-reset-secret'}
+        assert client.post('/test/setup', json={'session_id': 'run-1', 'setup': {}}, headers=reset).status_code == 201
+        client.get('/health')
+        code = client.get('/test/report', params={'session_id': 'run-1'}).json()['coverage']['code']
+    if code['covered'] is None:  # Another tool (e.g. a coverage run) owns sys.monitoring.
+        assert code['basis'] and code['total'] is None
+        return
+    assert code['basis'] == line_coverage.BASIS
+    assert isinstance(code['covered'], int) and isinstance(code['total'], int)
+    assert 0 < code['covered'] < code['total']
+
+
+def test_line_coverage_counts_only_package_lines_and_restarts_per_session():
+    from traceai import line_coverage
+    if not line_coverage.start():
+        pytest.skip('sys.monitoring tool IDs are in use')
+    from traceai.requests import unique_object
+    first = line_coverage.measure()
+    unique_object([('a', 1)])  # Package lines executed after start are counted.
+    after = line_coverage.measure()
+    assert after['total'] == first['total'] and after['covered'] > first['covered']
+    assert all(path in line_coverage._FILES for path, _ in line_coverage._hits)
+    assert line_coverage.start() and line_coverage.measure()['covered'] <= line_coverage.measure()['total']

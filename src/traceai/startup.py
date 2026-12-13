@@ -15,8 +15,10 @@ def main():
         print('Startup failed: database migration could not be completed.', file=sys.stderr)
         return 1
     print('Database migrations completed.', flush=True)
-    os.execv(sys.executable, [sys.executable, '-m', 'uvicorn', 'traceai.main:create_app',
-                             '--factory', '--host', '0.0.0.0', '--port', os.environ.get('PORT', '8000')])
+    host = '0.0.0.0'  # nosec B104 - the container must listen on all interfaces for Render routing.
+    args = [sys.executable, '-m', 'uvicorn', 'traceai.main:create_app',
+            '--factory', '--host', host, '--port', os.environ.get('PORT', '8000')]
+    os.execv(sys.executable, args)  # nosec B606 - fixed argument list, no shell.
 
 
 if __name__ == '__main__':

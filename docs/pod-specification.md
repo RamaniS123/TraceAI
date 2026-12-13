@@ -99,6 +99,9 @@ Tester reports count coverage as follows:
   covered when at least one of its mapped checks is executed. Total = 11.
 - **Code coverage:** copied from the target's system `/test/report`; `null`
   counts with an explanatory `basis` when the target does not measure it.
+- **Model coverage (TraceAI tester):** the 9 terminal outcomes of Model 1 and the
+  3 derived states of Model 2 in [the engineering models](phase-5-models.md). An
+  element is covered when at least one executed test exercises it. Total = 12.
 
 Covered means exercised, not passed; pass and fail are reported in `results`.
 

@@ -19,7 +19,7 @@ def measure():
 
 def report(outcome='pass'):
     return {'session_id':'s1','target_url':TARGET,'results':[{'test_id':'health','outcome':outcome,'message':'Checked health.'}],
-            'coverage':{name:measure() for name in ('code','component','system')}}
+            'coverage':{name:measure() for name in ('code','component','system','model')}}
 
 
 def run(tmp_path, handler, *extra):
@@ -116,3 +116,10 @@ def test_run_and_stored_report_must_match(tmp_path):
 @pytest.mark.parametrize('covered,total',[(True,1),(None,4),(5,None),(4,2),(-1,4)])
 def test_inconsistent_coverage_is_rejected(covered,total):
     assert checker.measure_problems('code',{'covered':covered,'total':total,'basis':'Lines'})
+
+
+def test_report_without_model_coverage_is_flagged_like_the_course_v2_format():
+    stored = report()
+    del stored['coverage']['model']
+    assert checker.report_problems(stored, 's1', TARGET) == ['coverage.model needs a nonempty basis']
+    assert checker.report_problems(report(), 's1', TARGET) == []

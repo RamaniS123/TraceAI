@@ -4,7 +4,28 @@ TraceAI records synthetic AI-interaction events through a shared HTTP API.
 It supports event history and audit evidence; it does not generate AI outputs or
 certify legal compliance.
 
-## Current progress: Phase 5 chunk 6 — technical handoff and demo prepared
+## Final delivery (Phase 6)
+
+- **Deployed service:** https://traceai-zm1t.onrender.com (health:
+  `GET /health`; API under `/api/v1`, see [contracts/openapi.json](contracts/openapi.json))
+- **Automated test runner:** hosted at https://traceai-zm1t.onrender.com/tester
+  (`POST /test/setup`, `POST /test/run`, `GET /test/report`;
+  [interface spec](docs/testing-interface.openapi.yaml), [guide](docs/testing-interface.md)).
+  Run it against our system from a clone of this repository (Python 3.12+). This
+  resets the synthetic test data and needs no credentials:
+
+  ```sh
+  python -m pip install -r requirements-api-tests.txt
+  python tools/check_testing_interface.py --tester https://traceai-zm1t.onrender.com/tester --target https://traceai-zm1t.onrender.com --allow-test-reset
+  ```
+
+  The full local suite (unit, integration, API, browser and static checks) runs
+  in [CI](.github/workflows/ci.yml); see [testing](docs/testing.md) to run it locally.
+- [Pod specification](docs/pod-specification.md) · [Engineering models](docs/phase-5-models.md) · [Architecture](docs/architecture.md)
+- [Regulatory compliance case](docs/regulatory-compliance-case.md) · [Cybersecurity case](docs/cybersecurity-case.md) · [Known limitations and deviations](docs/known-limitations.md)
+- [Phase 6 handoff](docs/phase-6-handoff.md) · [Release runbook](docs/phase-6-runbook.md)
+
+## Phase 5 record — technical handoff and demo
 
 - [Phase 5 delivery status and known limitations](docs/phase-5-delivery.md)
 - [Repeatable Phase 5 demo](docs/phase-5-demo.md)
