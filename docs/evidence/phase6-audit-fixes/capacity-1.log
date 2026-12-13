@@ -1,0 +1,13 @@
+Loaded 1000/10000 events.
+Loaded 2000/10000 events.
+Loaded 3000/10000 events.
+Loaded 4000/10000 events.
+Loaded 5000/10000 events.
+Loaded 6000/10000 events.
+Loaded 7000/10000 events.
+Loaded 8000/10000 events.
+Loaded 9000/10000 events.
+Loaded 10000/10000 events.
+Capacity seed: passed; performance not measured. Evidence: /workspace/TraceAI-latest-audit/docs/evidence/phase6-audit-fixes/capacity-seed.json
+Capacity verify: passed; performance not measured. Evidence: /workspace/TraceAI-latest-audit/docs/evidence/phase6-audit-fixes/capacity-after-restart.json
+Isolated capacity: passed; performance not measured. Evidence: /workspace/TraceAI-latest-audit/docs/evidence/phase6-audit-fixes/capacity.json

@@ -1,0 +1,26 @@
+{
+  "started_at": "2026-12-13T03:44:32.113233+00:00",
+  "scope": "local-only; not pod or deployed-target coverage",
+  "results": [
+    {
+      "test_id": "local-safe-client-errors",
+      "outcome": "pass"
+    },
+    {
+      "test_id": "local-process-restart-preserves-history",
+      "outcome": "pass"
+    },
+    {
+      "test_id": "local-storage-unavailable-no-success",
+      "outcome": "pass"
+    },
+    {
+      "test_id": "local-startup-failure-safe-exit",
+      "outcome": "pass"
+    },
+    {
+      "test_id": "local-process-log-canaries",
+      "outcome": "pass"
+    }
+  ]
+}

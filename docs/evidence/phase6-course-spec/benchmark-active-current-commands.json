@@ -1,0 +1,31 @@
+{
+  "code_revision": "935b1ba6233e1d1b0f7ae32db04825bd66db7a24",
+  "phase": "benchmark-active",
+  "database_role": "benchmark",
+  "database_name": "traceai_fix_benchmark_test",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/traceai-audit-venv/bin/python",
+        "tools/phase5_benchmark.py",
+        "--allow-isolated-benchmark",
+        "--manifest",
+        "/workspace/TraceAI-latest-audit/docs/evidence/phase6-course-spec/capacity-manifest.json",
+        "--report",
+        "/workspace/TraceAI-latest-audit/docs/evidence/phase6-course-spec/benchmark-active-current.json"
+      ],
+      "cwd": "/workspace/TraceAI-latest-audit",
+      "exit_code": 0,
+      "started_at": "2026-12-13T03:47:18.692871+00:00",
+      "finished_at": "2026-12-13T03:47:43.074905+00:00",
+      "log": "benchmark-active-current-0.log",
+      "log_sha256": "9fba6c94c3b38483417243b846a6684d5f22ac18f84a14e4121a5a74de524164"
+    }
+  ],
+  "environment_overrides": {
+    "PYTHONPATH": "/workspace/TraceAI-latest-audit/docs/evidence/phase6-course-spec/runtime:/workspace/TraceAI-latest-audit/src:/workspace/TraceAI-latest-audit",
+    "database_variables": "matching private URL for the named isolated database; value omitted",
+    "active_monitoring": true
+  },
+  "public_or_peer_requests": false
+}

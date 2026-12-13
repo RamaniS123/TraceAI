@@ -16,7 +16,7 @@ certify legal compliance.
 
   ```sh
   python -m pip install -r requirements-api-tests.txt
-  python tools/check_testing_interface.py --tester https://traceai-zm1t.onrender.com/tester --target https://traceai-zm1t.onrender.com --allow-test-reset
+  python tools/check_testing_interface.py --tester https://traceai-zm1t.onrender.com/tester --target https://traceai-zm1t.onrender.com --allow-test-reset --same-team
   ```
 
   The full local suite (unit, integration, API, browser and static checks) runs

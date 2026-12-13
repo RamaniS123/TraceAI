@@ -1,0 +1,14 @@
+{
+  "observedAt": "2026-12-13T03:06:27.952838+00:00",
+  "httpStatus": 200,
+  "health": {
+    "status": "healthy",
+    "api": "available",
+    "storage": "available"
+  },
+  "contract": "0.4.2",
+  "revision": "0bfb7f1a2c01911f5829a8d824fb0837d0c7ca98",
+  "clientMs": 4.749,
+  "applicationMs": 3.233086,
+  "error": null
+}

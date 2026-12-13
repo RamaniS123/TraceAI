@@ -1,0 +1,2 @@
+PASS: OpenAPI, schema parity, 6 valid events, 11 invalid events, malformed JSON, 2 byte boundaries, 115 scenario steps and expected response schemas.
+PASS: Phase 5 profile invariants; this validator does not execute capacity/performance benchmarks.

@@ -1,0 +1,14 @@
+{
+  "regression": {
+    "database": "traceai_fix_regression_test",
+    "events": 5,
+    "interactions": 2,
+    "postgresql": "16.16 (Debian 16.16-1.pgdg12+1)"
+  },
+  "benchmark": {
+    "database": "traceai_fix_benchmark_test",
+    "events": 10000,
+    "interactions": 100,
+    "postgresql": "16.16 (Debian 16.16-1.pgdg12+1)"
+  }
+}

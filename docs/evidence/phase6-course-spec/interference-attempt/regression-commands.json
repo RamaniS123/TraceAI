@@ -1,0 +1,75 @@
+{
+  "code_revision": "935b1ba6233e1d1b0f7ae32db04825bd66db7a24",
+  "phase": "regression",
+  "database_role": "regression",
+  "database_name": "traceai_fix_regression_test",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/traceai-audit-venv/bin/python",
+        "-m",
+        "alembic",
+        "upgrade",
+        "head"
+      ],
+      "cwd": "/workspace/TraceAI-latest-audit",
+      "exit_code": 0,
+      "started_at": "2026-12-13T03:43:28.041464+00:00",
+      "finished_at": "2026-12-13T03:43:28.837180+00:00",
+      "log": "regression-0.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/tmp/traceai-audit-venv/bin/python",
+        "-m",
+        "alembic",
+        "upgrade",
+        "head"
+      ],
+      "cwd": "/workspace/TraceAI-latest-audit",
+      "exit_code": 0,
+      "started_at": "2026-12-13T03:43:28.837408+00:00",
+      "finished_at": "2026-12-13T03:43:29.706099+00:00",
+      "log": "regression-1.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/tmp/traceai-audit-venv/bin/python",
+        "-m",
+        "alembic",
+        "check"
+      ],
+      "cwd": "/workspace/TraceAI-latest-audit",
+      "exit_code": 0,
+      "started_at": "2026-12-13T03:43:29.706267+00:00",
+      "finished_at": "2026-12-13T03:43:30.586162+00:00",
+      "log": "regression-2.log",
+      "log_sha256": "43d345b67ace77ab8c4cbf575a3baddf66e8623cf7d1e0b78e602b1d641ecf50"
+    },
+    {
+      "argv": [
+        "/tmp/traceai-audit-venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=/workspace/TraceAI-latest-audit/docs/evidence/phase6-course-spec/pytest.xml"
+      ],
+      "cwd": "/workspace/TraceAI-latest-audit",
+      "exit_code": 1,
+      "started_at": "2026-12-13T03:43:30.586294+00:00",
+      "finished_at": "2026-12-13T03:43:44.644684+00:00",
+      "log": "regression-3.log",
+      "log_sha256": "c746b2a6665e399df67e338cc7f690f2e0277bb0f9d723213143799ba1c755dc"
+    }
+  ],
+  "environment_overrides": {
+    "PYTHONPATH": "/workspace/TraceAI-latest-audit/src:/workspace/TraceAI-latest-audit",
+    "database_variables": "matching private URL for the named isolated database; value omitted",
+    "active_monitoring": false
+  },
+  "public_or_peer_requests": false
+}

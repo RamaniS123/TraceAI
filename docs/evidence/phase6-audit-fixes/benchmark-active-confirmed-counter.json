@@ -1,0 +1,8 @@
+{
+  "monitoring_started": true,
+  "code": {
+    "covered": 164,
+    "total": 593
+  },
+  "scope": "local benchmark; begins after application factory; no reset or test setup"
+}

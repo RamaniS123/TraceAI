@@ -1,0 +1,11 @@
+{
+  "tested_revision": "f6ebe4e312801c0047b5314149d0bd893de8a279",
+  "credential_scan": "passed",
+  "artifacts": {
+    "README.md": "a1fd638cb31c4428318ee45edd344f770fa57dd115c5da99211b251d340b99da",
+    "pytest.log": "00a5e0fe5387e5d92e0971ef177ed084ea6701303fc54edb07d56bfcef68daf2",
+    "entrypoint-before.log": "16aedcd30d23b03ac805e7feffa7915f18329b25789ea8596b8ebfec71f1d909",
+    "commands.json": "baef80a0051ef362f19449f34ec0e49a66a975be63d73ff07c2ed14b390b77da",
+    "pytest.xml": "f9259693cfcecd044ab14b49dd999ef7b268a75a8c4b2e88cb7070b050777938"
+  }
+}

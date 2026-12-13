@@ -1,0 +1,39 @@
+Database migrations completed.
+INFO:     Started server process [13570]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:55595 (Press CTRL+C to quit)
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 200 OK
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 200 OK
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 200 OK
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 201 Created
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 201 Created
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 201 Created
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 201 Created
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 200 OK
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 200 OK
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 200 OK
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 409 Conflict
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 400 Bad Request
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 422 Unprocessable Entity
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 422 Unprocessable Entity
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 422 Unprocessable Entity
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 422 Unprocessable Entity
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 422 Unprocessable Entity
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 422 Unprocessable Entity
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 422 Unprocessable Entity
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 422 Unprocessable Entity
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 422 Unprocessable Entity
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 422 Unprocessable Entity
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 422 Unprocessable Entity
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 401 Unauthorized
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 401 Unauthorized
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 403 Forbidden
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 400 Bad Request
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 404 Not Found
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 404 Not Found
+INFO:     client - "HTTP /[redacted] HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [13570]

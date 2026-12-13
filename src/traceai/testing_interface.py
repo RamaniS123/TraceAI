@@ -5,6 +5,7 @@ same checks. Tester and system test endpoints use {"message", "source"} error bo
 the course testing-interface specification requires.
 """
 import importlib.util
+import asyncio
 from importlib.resources import files
 import json
 import os
@@ -60,9 +61,43 @@ async def json_object(request):
 
 def init_state(app):
     app.state.system_sessions = {}
+    app.state.system_setup_lock = asyncio.Lock()
+    app.state.system_state_lock = threading.Lock()
+    app.state.system_active_session = None
+    app.state.system_preparing = False
+    app.state.project_requests = 0
     app.state.tester_sessions = {}
     app.state.tester_lock = threading.Lock()
+    app.state.tester_preparing = set()
     app.state.tester_transport = None  # Tests inject an httpx.MockTransport here.
+
+
+class SessionTrafficGuard:
+    """Prevent setup from resetting in-flight or unreported project traffic."""
+
+    def __init__(self, app, state):
+        self.app, self.state = app, state
+
+    async def __call__(self, scope, receive, send):
+        if scope['type'] != 'http' or not (scope['path'].startswith('/api/v1/') or scope['path'] == '/health'):
+            await self.app(scope, receive, send)
+            return
+        with self.state.system_state_lock:
+            busy = self.state.system_preparing
+            if not busy:
+                self.state.project_requests += 1
+                active = self.state.system_active_session
+                if active is not None:
+                    self.state.system_sessions[active]['reported'] = False
+        if busy:
+            await JSONResponse({'error': {'code': 'STORAGE_UNAVAILABLE',
+                                        'message': 'Test preparation is in progress.'}}, status_code=503)(scope, receive, send)
+            return
+        try:
+            await self.app(scope, receive, send)
+        finally:
+            with self.state.system_state_lock:
+                self.state.project_requests -= 1
 
 
 # ---------------------------------------------------------------- system
@@ -80,21 +115,38 @@ async def system_setup(request: Request):
         return problem(400, 'Body must be {"session_id": "<nonempty string>", "setup": {}}.', 'system')
     if not settings.test_reset_enabled:
         return problem(403, 'Test setup is disabled in this environment.', 'system')
-    sessions = request.app.state.system_sessions
-    if session_id in sessions:
-        return problem(409, 'This session ID already exists; use a new ID.', 'system')
-    sessions[session_id] = 'preparing'
-    try:
-        # Each session starts from the empty test dataset defined by the pod's reset operation.
-        await run_in_threadpool(reset_events, request.app.state.engine)
-    except SQLAlchemyError:
-        del sessions[session_id]
-        return problem(500, 'Could not reset the test dataset.', 'system')
-    except Exception:
-        del sessions[session_id]
-        raise
-    line_coverage.start()
-    sessions[session_id] = 'ready'
+    async with request.app.state.system_setup_lock:
+        sessions = request.app.state.system_sessions
+        with request.app.state.system_state_lock:
+            if session_id in sessions:
+                return problem(409, 'This session ID already exists; use a new ID.', 'system')
+            active = request.app.state.system_active_session
+            if (request.app.state.project_requests or
+                    (active is not None and not sessions[active]['reported'])):
+                return problem(409, 'The active session must finish its project requests and retrieve coverage before another setup.', 'system')
+            request.app.state.system_preparing = True
+            request.app.state.system_active_session = None
+        # Close the previous measurement before resetting, even if its report was
+        # never fetched. Opaque keys avoid collisions between application instances.
+        line_coverage.stop()
+        key = str(uuid4())
+        sessions[session_id] = {'status': 'preparing', 'coverage_key': key, 'reported': False}
+        try:
+            await run_in_threadpool(reset_events, request.app.state.engine)
+        except SQLAlchemyError:
+            del sessions[session_id]
+            return problem(500, 'Could not reset the test dataset.', 'system')
+        except Exception:
+            del sessions[session_id]
+            raise
+        else:
+            line_coverage.start(key)
+            with request.app.state.system_state_lock:
+                sessions[session_id]['status'] = 'ready'
+                request.app.state.system_active_session = session_id
+        finally:
+            with request.app.state.system_state_lock:
+                request.app.state.system_preparing = False
     return JSONResponse(status_code=201, content={'session_id': session_id})
 
 
@@ -106,9 +158,13 @@ def system_report(request: Request):
     state = request.app.state.system_sessions.get(session_id)
     if state is None:
         return problem(404, 'Unknown session.', 'system')
-    if state != 'ready':
+    if state['status'] != 'ready':
         return problem(409, 'Session preparation is still in progress.', 'system')
-    counts = line_coverage.measure()
+    with request.app.state.system_state_lock:
+        counts = line_coverage.read(state['coverage_key'])
+        if (request.app.state.system_active_session == session_id
+                and not request.app.state.project_requests):
+            state['reported'] = True
     code = ({**counts, 'basis': line_coverage.BASIS} if counts
             else {'covered': None, 'total': None, 'basis': CODE_BASIS})
     return {'session_id': session_id, 'coverage': {'code': code}}
@@ -130,6 +186,13 @@ def load_tool(name):
 def origin(url):
     parts = urlsplit(url)
     return f'{parts.scheme}://{parts.netloc}'.lower()
+
+
+def own_system(target_url):
+    """Team identity comes from the configured system base URL, not an approved peer."""
+    own = os.environ.get('TRACEAI_PUBLIC_URL') or os.environ.get('RENDER_EXTERNAL_URL')
+    return bool(own and valid_target(own) and origin(own) == origin(target_url)
+                and urlsplit(own).path.rstrip('/') == urlsplit(target_url).path.rstrip('/'))
 
 
 def valid_target(url):
@@ -195,13 +258,28 @@ def forwarded_error(response):
     except ValueError:
         body = {}
     body = body if isinstance(body, dict) else {}
-    # Remote error text is untrusted and can contain credentials or tracebacks.
-    message = f'Target system setup returned HTTP {response.status_code}.'
-    source = body.get('source') if body.get('source') in SOURCES else 'system'
-    return problem(response.status_code, message, source)
+    if isinstance(body.get('message'), str) and body['message'].strip() and body.get('source') in SOURCES:
+        # The course requires exact propagation of a conforming system problem.
+        return problem(response.status_code, body['message'], body['source'])
+    return problem(500, 'Target system setup returned a malformed error response.', 'system')
 
 
 def prepare_target(app, target_url):
+    target_origin = origin(target_url)
+    with app.state.tester_lock:
+        if (target_origin in app.state.tester_preparing or any(
+                origin(session['target_url']) == target_origin and session['status'] in ('ready', 'running')
+                for session in app.state.tester_sessions.values())):
+            return problem(409, 'Another suite already reserves this target; run it or retrieve its completed report first.', 'tester')
+        app.state.tester_preparing.add(target_origin)
+    try:
+        return prepare_reserved_target(app, target_url)
+    finally:
+        with app.state.tester_lock:
+            app.state.tester_preparing.discard(target_origin)
+
+
+def prepare_reserved_target(app, target_url):
     session_id = str(uuid4())
     tokens = target_tokens(app, target_url)
     headers = {'Authorization': 'Bearer ' + tokens['reset']} if tokens.get('reset') else {}
@@ -277,7 +355,9 @@ def evaluate(runner, http, target_url, tokens, check, contract):
 def code_coverage(http, target_url, session_id):
     try:
         response = http.get(target_url + '/test/report', params={'session_id': session_id})
-        code = response.json()['coverage']['code'] if response.status_code == 200 else None
+        body = response.json() if response.status_code == 200 else None
+        code = (body['coverage']['code'] if isinstance(body, dict)
+                and body.get('session_id') == session_id else None)
     except (httpx.HTTPError, ValueError, KeyError, TypeError):
         code = None
     if isinstance(code, dict) and isinstance(code.get('basis'), str) and code['basis'].strip():
@@ -290,62 +370,35 @@ def code_coverage(http, target_url, session_id):
     return {'covered': None, 'total': None, 'basis': 'Source lines; the target system report was unavailable or malformed'}
 
 
-def _submission(check, status):
-    return check['method'] == 'POST' and check['path'] == '/api/v1/events' and check['expectedStatus'] == status
-
-
-def _link_rejection(check):
-    """A well-formed correction whose link is invalid (Model 1 rollback), not a schema rejection."""
-    body = check.get('body') if isinstance(check.get('body'), dict) else {}
-    data = body.get('data') if isinstance(body.get('data'), dict) else {}
-    return (_submission(check, 422) and body.get('eventType') == 'record.corrected'
-            and all(isinstance(data.get(key), str) and data[key].strip() for key in ('correctsEventId', 'reason')))
-
-
-def _derived_status(check, status):
-    expected = check.get('expectedBody')
-    return (check['method'] == 'GET' and check['path'].startswith('/api/v1/interactions/')
-            and check['expectedStatus'] == 200 and isinstance(expected, dict) and expected.get('status') == status)
-
-
-# Elements of docs/phase-5-models.md: Model 1 terminal outcomes and Model 2 derived states.
-MODEL_ELEMENTS = {
-    'M1 401 unauthenticated submission': lambda c: _submission(c, 401),
-    'M1 400 malformed JSON': lambda c: _submission(c, 400),
-    'M1 413 body too large': lambda c: _submission(c, 413),
-    'M1 422 invalid event': lambda c: _submission(c, 422) and not _link_rejection(c),
-    'M1 200 idempotent duplicate': lambda c: _submission(c, 200),
-    'M1 409 conflicting duplicate': lambda c: _submission(c, 409),
-    'M1 422 invalid correction link (rollback)': _link_rejection,
-    'M1 201 stored acknowledgement': lambda c: _submission(c, 201),
-    'M1 503 storage failure': lambda c: _submission(c, 503),
-    'M2 in_progress': lambda c: _derived_status(c, 'in_progress'),
-    'M2 completed': lambda c: _derived_status(c, 'completed'),
-    'M2 stopped': lambda c: _derived_status(c, 'stopped'),
-}
-MODEL_BASIS = ('Model elements in docs/phase-5-models.md exercised by at least one executed test: '
-               'the 9 terminal outcomes of Model 1 (event processing workflow) and the 3 states of '
-               'Model 2 (derived interaction status)')
+DESIGN = json.loads(files('traceai').joinpath('design-requirements.json').read_text())
+MODEL_REQUIREMENTS = DESIGN['requirements']
+MODEL_BASIS = (f"Design requirements {DESIGN['version']}; all mapped project checks must be executed; "
+               f"only evaluated pass/fail responses count, not errors/skips. Mapping: {DESIGN['mapping_url']}")
 
 
 def model_coverage(executed_checks):
-    covered = [name for name, matches in MODEL_ELEMENTS.items() if any(matches(check) for check in executed_checks)]
-    return {'covered': len(covered), 'total': len(MODEL_ELEMENTS), 'basis': MODEL_BASIS}
+    executed = {check['name'] for check in executed_checks}
+    covered = sum(bool(item['checks']) and set(item['checks']).issubset(executed)
+                  for item in MODEL_REQUIREMENTS)
+    return {'covered': covered, 'total': len(MODEL_REQUIREMENTS), 'basis': MODEL_BASIS}
 
 
-def coverage(status_tool, data, checks, results, code):
+def coverage(status_tool, data, checks, results, code, same_team=False):
     executed = {row['test_id'] for row in results if row['outcome'] != 'skip'}
     operations = [op for op in data['operations']
                   if any(check['name'] in executed and check['method'] == op['method']
                          and status_tool.operation_path(check['path']) == op['path'] for check in checks)]
     criteria = [ac for ac, criterion in data['acceptanceCriteria'].items()
                 if any(name in executed for name in status_tool.criterion_checks(criterion, checks))]
-    return {'code': code,
+    measured = {'code': code,
             'component': {'covered': len(operations), 'total': len(data['operations']),
                           'basis': "Operations of the pod's common interface (Phase 2 Section 5.1) exercised by at least one executed test"},
             'system': {'covered': len(criteria), 'total': len(data['acceptanceCriteria']),
-                       'basis': 'Acceptance criteria AC-01 to AC-11 (Phase 2 Section 4.1) exercised by at least one executed test'},
-            'model': model_coverage([check for check in checks if check['name'] in executed])}
+                       'basis': 'Acceptance criteria AC-01 to AC-11 (Phase 2 Section 4.1) exercised by at least one executed test'}}
+    if same_team:
+        evaluated = {row['test_id'] for row in results if row['outcome'] in ('pass', 'fail')}
+        measured['model'] = model_coverage([check for check in checks if check['name'] in evaluated])
+    return measured
 
 
 def suite_plan():
@@ -370,9 +423,11 @@ def tester_info():
 
 def execute(app, session_id, session):
     target_url = session['target_url']
+    same_team = own_system(target_url)
     report = {'session_id': session_id, 'target_url': target_url, 'results': [],
               'coverage': {name: {'covered': None, 'total': None, 'basis': 'Not measured because the tester aborted'}
-                           for name in ('code', 'component', 'system', 'model')}}
+                           for name in (('code', 'component', 'system', 'model') if same_team else
+                                        ('code', 'component', 'system'))}}
     checks = []
     try:
         runner, checks, _ = suite_plan()
@@ -390,8 +445,16 @@ def execute(app, session_id, session):
                 report['results'].append({'test_id': check['name'],
                                           **evaluate(runner, http, target_url, tokens, check, contract)})
             code = code_coverage(http, target_url, session_id)
-        report['coverage'] = coverage(status_tool, data, checks, report['results'], code)
+        report['coverage'] = coverage(status_tool, data, checks, report['results'], code, same_team)
     except Exception as exc:  # Keep recorded outcomes and account for every planned test.
+        # Best-effort final coverage retrieval also permits an orderly handoff
+        # after an abort. It never repeats a project call or a test run.
+        try:
+            with client(app, CHECK_TIMEOUT) as http:
+                report['coverage']['code'] = code_coverage(http, target_url, session_id)
+        except Exception:
+            report['coverage']['code'] = {'covered': None, 'total': None,
+                                         'basis': 'Source lines; coverage recovery after abort was unavailable'}
         done = {row['test_id'] for row in report['results']}
         remaining = [check['name'] for check in checks if check['name'] not in done]
         if remaining:

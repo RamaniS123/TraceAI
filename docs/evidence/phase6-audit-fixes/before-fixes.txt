@@ -1,0 +1,82 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+____________ test_unexecuted_module_branch_gets_no_coverage_credit _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-3/test_unexecuted_module_branch_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbe003eae40>
+
+    def test_unexecuted_module_branch_gets_no_coverage_credit(tmp_path, monkeypatch):
+        source = tmp_path / 'coverage_fixture.py'
+        source.write_text('flag = False\nif flag:\n    never_executed = 1\nran = 1\n')
+        spec = importlib.util.spec_from_file_location('coverage_fixture', source)
+        module = importlib.util.module_from_spec(spec)
+        monkeypatch.setitem(sys.modules, spec.name, module)
+        spec.loader.exec_module(module)  # Import happened before the measurement boundary.
+        monkeypatch.setattr(line_coverage, '_FILES', {line_coverage._norm(source): source})
+        assert line_coverage.start()
+        assert not hasattr(module, 'never_executed')
+>       assert line_coverage.measure()['covered'] == 0
+E       assert 4 == 0
+
+tests/test_coverage_regressions.py:24: AssertionError
+________ test_old_session_report_is_preserved_when_a_new_session_starts ________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbe03cc58b0>
+
+    def test_old_session_report_is_preserved_when_a_new_session_starts(monkeypatch):
+        # Controlled measurements make attribution independent of incidental framework lines.
+        monkeypatch.setattr('traceai.testing_interface.reset_events', lambda engine: None)
+        measured = {'covered': 17, 'total': 100}
+        original_measure = line_coverage.measure
+    
+        def measurement(*args, **kwargs):
+            if args or kwargs:
+                return original_measure(*args, **kwargs)
+            return dict(measured)
+    
+        # Patch the raw counter boundary when available, otherwise the old public counter.
+        monkeypatch.setattr(line_coverage, '_counts', lambda: dict(measured), raising=False)
+        monkeypatch.setattr(line_coverage, 'measure', measurement)
+        settings = Settings(database_url='postgresql+psycopg://unavailable@127.0.0.1:1/unavailable',
+                            reset_token='synthetic-reset', test_reset_enabled=True, _env_file=None)
+        with TestClient(create_app(settings)) as client:
+            headers = {'Authorization': 'Bearer synthetic-reset'}
+            assert client.post('/test/setup', headers=headers, json={'session_id': 'first'}).status_code == 201
+            first = client.get('/test/report', params={'session_id': 'first'}).json()
+            measured['covered'] = 3
+            assert client.post('/test/setup', headers=headers, json={'session_id': 'second'}).status_code == 201
+            second = client.get('/test/report', params={'session_id': 'second'}).json()
+            assert second['coverage']['code']['covered'] == 3
+>           assert client.get('/test/report', params={'session_id': 'first'}).json() == first
+E           AssertionError: assert {'session_id'...monitoring'}}} == {'session_id'...monitoring'}}}
+E             
+E             Omitting 1 identical items, use -vv to show
+E             Differing items:
+E             {'coverage': {'code': {'covered': 3, 'total': 100, 'basis': 'Executable Python source lines of the traceai service package (excluding the test harness), executed since the latest /test/setup; process-wide via sys.monitoring'}}} != {'coverage': {'code': {'covered': 17, 'total': 100, 'basis': 'Executable Python source lines of the traceai service package (excluding the test harness), executed since the latest /test/setup; process-wide via sys.monitoring'}}}
+E             Use -v to get more diff
+
+tests/test_coverage_regressions.py:51: AssertionError
+___________________ test_wrong_session_coverage_is_rejected ____________________
+
+    def test_wrong_session_coverage_is_rejected():
+        def target(request):
+            return httpx.Response(200, json={'session_id': 'wrong-session', 'coverage': {
+                'code': {'covered': 7, 'total': 10, 'basis': 'synthetic source lines'}}})
+    
+        with httpx.Client(transport=httpx.MockTransport(target)) as client:
+            result = code_coverage(client, 'https://synthetic.invalid', 'expected-session')
+>       assert result['covered'] is None and result['total'] is None
+E       assert (7 is None)
+
+tests/test_coverage_regressions.py:61: AssertionError
+=============================== warnings summary ===============================
+../../tmp/traceai-audit-venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /tmp/traceai-audit-venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_coverage_regressions.py::test_unexecuted_module_branch_gets_no_coverage_credit
+FAILED tests/test_coverage_regressions.py::test_old_session_report_is_preserved_when_a_new_session_starts
+FAILED tests/test_coverage_regressions.py::test_wrong_session_coverage_is_rejected
+3 failed, 1 warning in 0.94s

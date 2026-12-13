@@ -1,0 +1,12 @@
+[
+  {
+    "file": "docs/evidence/2026-11-22-team103-tests-team106-v050.json",
+    "scope": "historical cross-team format only; not new functional execution",
+    "problems": []
+  },
+  {
+    "file": "docs/evidence/2026-11-22-team106-tests-team103-v050.json",
+    "scope": "historical cross-team format only; not new functional execution",
+    "problems": []
+  }
+]

@@ -1,0 +1,39 @@
+..F..................................................................... [ 24%]
+........................................................................ [ 49%]
+........................................................................ [ 74%]
+........................................................................ [ 99%]
+..                                                                       [100%]
+=================================== FAILURES ===================================
+_________ test_complete_shared_scenario[phase-4-records-scenario.json] _________
+
+client = <starlette.testclient.TestClient object at 0x7f7d0f094560>
+scenario_file = 'phase-4-records-scenario.json'
+
+    @pytest.mark.parametrize('scenario_file', ['phase-3-scenario.json', pytest.param('phase-4-timeline-scenario.json', marks=pytest.mark.phase4), pytest.param('phase-4-records-scenario.json', marks=pytest.mark.phase4), pytest.param('phase-4-reports-scenario.json', marks=pytest.mark.phase4)])
+    def test_complete_shared_scenario(client, scenario_file):
+        scenario = json.loads((FIXTURES / scenario_file).read_text())
+        for index, step in enumerate(scenario['steps']):
+            headers = {'api': client.api_headers, 'reset': client.reset_headers,
+                       'none': {}, 'invalid': {'Authorization': 'Bearer invalid-synthetic-token'}}[step['auth']]
+            kwargs = {'headers': dict(headers)}
+            if 'body' in step:
+                kwargs['json'] = step['body']
+            if 'rawBody' in step:
+                kwargs['content'] = step['rawBody']
+                kwargs['headers']['Content-Type'] = 'application/json'
+            response = client.request(step['method'], step['path'], **kwargs)
+>           assert response.status_code == step['expectedStatus'], f'Scenario step {index}: {response.text}'
+E           AssertionError: Scenario step 10: {"error":{"code":"INTERACTION_NOT_FOUND","message":"Interaction was not found."}}
+E           assert 404 == 200
+E            +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/integration/test_api.py:82: AssertionError
+=============================== warnings summary ===============================
+../../tmp/traceai-audit-venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /tmp/traceai-audit-venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_api.py::test_complete_shared_scenario[phase-4-records-scenario.json]
+1 failed, 289 passed, 1 warning in 13.12s

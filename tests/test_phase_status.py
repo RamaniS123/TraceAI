@@ -41,12 +41,12 @@ def test_unknown_check_name_is_reported():
     assert status.problems(broken, CHECKS) == ['AC-02 refers to unknown check scenario-99']
 
 
-def test_passing_run_marks_planned_requirements_complete(tmp_path, capsys):
+def test_passing_run_distinguishes_mapped_checks_from_requirement_completion(tmp_path, capsys):
     out = run(tmp_path, capsys)
-    assert 'REQ-01 - Validate, store and confirm events | Status: complete' in out
+    assert 'REQ-01 - Validate, store and confirm events | Status: verified for mapped checks' in out
     assert 'AC-01 (20/20 checks passed)' in out
-    assert 'Status: complete' in line(out, 'REQ-03')  # Functional alignment has recorded external evidence.
-    assert 'Status: complete' in line(out, 'REQ-06')  # Implementation is established; this run's scope is still separate.
+    assert 'Status: partial' in line(out, 'REQ-03')
+    assert 'Status: not verified by this run' in line(out, 'REQ-06')
     assert 'Implemented: yes' in line(out, '[GET /api/v1/interactions/{interactionId}/report]')
     rows = out.splitlines()
     report_line = rows.index(line(out, '[GET /api/v1/interactions/{interactionId}/report]'))
@@ -118,3 +118,10 @@ def test_local_reliability_evidence_is_distinguished_from_remote_run(tmp_path, c
     out = run(tmp_path, capsys)
     assert 'local/CI evidence, not verified by this evaluator run' in line(out, 'REQ-12')
     assert 'independent Uvicorn restart checks' in line(out, 'REQ-09')
+
+
+def test_historical_storage_evidence_does_not_verify_an_empty_run():
+    req = next(item for item in DATA['requirements'] if item['id'] == 'REQ-08')
+    entry = status.requirement_entry(req, DATA, CHECKS, {})[0]
+    assert 'Status: not verified by this run' in entry
+    assert 'not part of this run' in entry

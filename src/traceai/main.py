@@ -22,7 +22,7 @@ from traceai.events import get_audit_report, get_interaction, reset_events, stor
 from traceai.requests import parse_body
 from traceai.schemas import EventInput, ResetRequest
 from traceai.safety import SafeErrorBoundary, configure_safe_access_logging
-from traceai.testing_interface import init_state, system_router, tester_router
+from traceai.testing_interface import SessionTrafficGuard, init_state, system_router, tester_router
 from traceai.timing import ApplicationTiming
 
 
@@ -42,6 +42,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         engine.dispose()
 
     app = FastAPI(title="TraceAI", version="0.1.0", lifespan=lifespan)
+    app.add_middleware(SessionTrafficGuard, state=app.state)
     app.add_middleware(SafeErrorBoundary)
     app.add_middleware(ApplicationTiming)
     assets = files("traceai").joinpath("static")

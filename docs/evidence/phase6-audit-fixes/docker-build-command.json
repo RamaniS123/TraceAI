@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "docker",
+    "--host=unix:///var/run/docker.sock",
+    "build",
+    "--add-host",
+    "proxy:172.31.0.237",
+    "--tag",
+    "traceai-audit-fixes:0bfb7f1",
+    "--secret",
+    "id=https_proxy,env=HTTPS_PROXY",
+    "--secret",
+    "id=http_proxy,env=HTTP_PROXY",
+    "--secret",
+    "id=ca_bundle,src=/etc/ssl/certs/ca-certificates.crt",
+    "."
+  ],
+  "code_revision": "0bfb7f1a2c01911f5829a8d824fb0837d0c7ca98",
+  "started_at": "2026-12-13T03:07:08.938581+00:00",
+  "finished_at": "2026-12-13T03:07:24.626061+00:00",
+  "exit_code": 0
+}

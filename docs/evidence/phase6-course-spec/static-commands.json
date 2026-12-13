@@ -1,0 +1,62 @@
+{
+  "code_revision": "935b1ba6233e1d1b0f7ae32db04825bd66db7a24",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/traceai-audit-venv/bin/python",
+        "tools/validate_contract.py"
+      ],
+      "exit_code": 0,
+      "log": "static-0.log"
+    },
+    {
+      "argv": [
+        "/tmp/traceai-audit-venv/bin/python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "log": "static-1.log"
+    },
+    {
+      "argv": [
+        "/tmp/traceai-audit-venv/bin/ruff",
+        "check",
+        "src",
+        "tools",
+        "tests",
+        "--select",
+        "E9,F",
+        "--no-cache"
+      ],
+      "exit_code": 0,
+      "log": "static-2.log"
+    },
+    {
+      "argv": [
+        "/tmp/traceai-audit-venv/bin/bandit",
+        "-q",
+        "-r",
+        "src"
+      ],
+      "exit_code": 0,
+      "log": "static-3.log"
+    },
+    {
+      "argv": [
+        "/tmp/traceai-audit-venv/bin/pip-audit",
+        "-r",
+        "requirements-runtime.lock",
+        "-r",
+        "requirements-dev.lock",
+        "--progress-spinner",
+        "off",
+        "--cache-dir",
+        "/workspace/traceai-fix-validation/pip-audit-cache"
+      ],
+      "exit_code": 0,
+      "log": "static-4.log"
+    }
+  ]
+}

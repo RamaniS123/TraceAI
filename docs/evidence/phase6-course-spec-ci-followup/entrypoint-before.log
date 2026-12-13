@@ -1,0 +1,43 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_model_coverage_uses_versioned_design_requirements_and_complete_check_mappings _
+
+    def test_model_coverage_uses_versioned_design_requirements_and_complete_check_mappings():
+        from traceai.testing_interface import DESIGN, MODEL_REQUIREMENTS, model_coverage
+>       from tools.run_phase3_api_tests import planned_checks, ROOT
+E       ModuleNotFoundError: No module named 'tools'
+
+../traceai-fix-validation/private/baseline_test_testing_interface.py:275: ModuleNotFoundError
+=============================== warnings summary ===============================
+../../tmp/traceai-audit-venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /tmp/traceai-audit-venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+../traceai-fix-validation/private/baseline_test_testing_interface.py:154
+  /workspace/traceai-fix-validation/private/baseline_test_testing_interface.py:154: PytestUnknownMarkWarning: Unknown pytest.mark.phase4 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.phase4
+
+../traceai-fix-validation/private/baseline_test_testing_interface.py:168
+  /workspace/traceai-fix-validation/private/baseline_test_testing_interface.py:168: PytestUnknownMarkWarning: Unknown pytest.mark.phase4 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.phase4
+
+../traceai-fix-validation/private/baseline_test_testing_interface.py:183
+  /workspace/traceai-fix-validation/private/baseline_test_testing_interface.py:183: PytestUnknownMarkWarning: Unknown pytest.mark.phase4 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.phase4
+
+../traceai-fix-validation/private/baseline_test_testing_interface.py:200
+  /workspace/traceai-fix-validation/private/baseline_test_testing_interface.py:200: PytestUnknownMarkWarning: Unknown pytest.mark.phase4 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.phase4
+
+../traceai-fix-validation/private/baseline_test_testing_interface.py:211
+  /workspace/traceai-fix-validation/private/baseline_test_testing_interface.py:211: PytestUnknownMarkWarning: Unknown pytest.mark.phase4 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.phase4
+
+../traceai-fix-validation/private/baseline_test_testing_interface.py:224
+  /workspace/traceai-fix-validation/private/baseline_test_testing_interface.py:224: PytestUnknownMarkWarning: Unknown pytest.mark.phase4 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.phase4
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../traceai-fix-validation/private/baseline_test_testing_interface.py::test_model_coverage_uses_versioned_design_requirements_and_complete_check_mappings
+1 failed, 7 warnings in 0.84s

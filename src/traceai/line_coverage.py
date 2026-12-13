@@ -5,9 +5,9 @@ request thread pool). Each source line reports once and is then disabled, so the
 steady-state cost is negligible. Measurement starts at system ``/test/setup`` and
 is read by system ``/test/report``; it is not enabled otherwise.
 
-Module-level lines of imported modules ran at import time, before any session,
-and are counted as executed. ``testing_interface.py`` is excluded because it is
-the test harness, not the system under test.
+Only LINE events observed after the measurement starts receive credit. Imports
+before setup receive no inferred credit. Reports only read the active measurement;
+an admitted new setup freezes it under the previous session's key.
 """
 import os
 import sys
@@ -18,12 +18,16 @@ from pathlib import Path
 PACKAGE_DIR = Path(__file__).resolve().parent
 EXCLUDED = frozenset({'testing_interface.py', 'line_coverage.py'})
 BASIS = ('Executable Python source lines of the traceai service package (excluding the test '
-         'harness), executed since the latest /test/setup; process-wide via sys.monitoring')
+         'harness and counter), observed since this session setup; report reads do not stop '
+         'measurement; an admitted next setup seals the previous snapshot; pre-setup imports excluded')
 
 _lock = threading.Lock()
 _hits = set()
 _known = {}  # co_filename -> normalized package path, or None when outside the package
 _tool_id = None
+_recording = False
+_active_session = None
+_snapshots = {}
 
 
 def _norm(path):
@@ -70,35 +74,72 @@ def _claim_tool_id():
     return None
 
 
-def start():
-    """Begin (or restart) measurement; returns False when monitoring is unavailable."""
-    global _tool_id
+def _stop_locked():
+    global _recording, _active_session
+    if _recording:
+        sys.monitoring.set_events(_tool_id, 0)
+        if _active_session is not None:
+            _snapshots[_active_session] = _counts()
+    _recording = False
+    _active_session = None
+
+
+def stop():
+    """Freeze the current session before the next setup resets shared data."""
     with _lock:
+        _stop_locked()
+
+
+def start(session_id=None):
+    """Begin (or restart) measurement; returns False when monitoring is unavailable."""
+    global _tool_id, _recording, _active_session
+    with _lock:
+        _stop_locked()
         if _tool_id is None:
             _tool_id = _claim_tool_id()
             if _tool_id is None:
+                if session_id is not None:
+                    _snapshots[session_id] = None
                 return False
         _hits.clear()
+        _active_session = session_id
+        _recording = True
         sys.monitoring.set_events(_tool_id, sys.monitoring.events.LINE)
         sys.monitoring.restart_events()  # Re-enable lines disabled during an earlier session.
         return True
 
 
-def measure():
-    """Return {'covered', 'total'} line counts, or None when measurement never started."""
-    with _lock:
-        if _tool_id is None:
-            return None
-        hits = set(_hits)
-    loaded = {_norm(module.__file__) for module in list(sys.modules.values())
-              if getattr(module, '__file__', None)}
+def _counts():
+    hits = set(_hits)
     covered = total = 0
     for norm, path in _FILES.items():
         module = compile(path.read_text(encoding='utf-8'), str(path), 'exec')
         executable = _lines(module)
         executed = {line for file, line in hits if file == norm}
-        if norm in loaded:
-            executed |= _lines(module, nested=False)
         total += len(executable)
         covered += len(executed & executable)
     return {'covered': covered, 'total': total}
+
+
+def measure():
+    """Read the raw active counter, without inferring pre-setup execution."""
+    with _lock:
+        return _counts() if _tool_id is not None else None
+
+
+def finish(session_id):
+    """Freeze and return this session's counts; later sessions cannot replace them."""
+    with _lock:
+        if session_id == _active_session:
+            _stop_locked()
+        counts = _snapshots.get(session_id)
+        return dict(counts) if counts is not None else None
+
+
+def read(session_id):
+    """Read coverage so far without stopping monitoring or changing saved counts."""
+    with _lock:
+        if session_id == _active_session and _recording:
+            return _counts()
+        counts = _snapshots.get(session_id)
+        return dict(counts) if counts is not None else None

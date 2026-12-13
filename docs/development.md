@@ -1,6 +1,6 @@
 # Local development
 
-Run commands from the repository root. Requires Python 3.11+ and Docker Compose
+Run commands from the repository root. Requires Python 3.12+ and Docker Compose
 v2. The checked-in dependency lock was validated on Python 3.12/Linux. The
 PostgreSQL service uses version 16. Render deployment is described in [deployment.md](deployment.md).
 

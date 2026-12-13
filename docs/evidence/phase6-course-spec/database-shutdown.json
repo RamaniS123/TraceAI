@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "docker",
+    "--host=unix:///var/run/docker.sock",
+    "stop",
+    "traceai-fix-regression",
+    "traceai-fix-benchmark"
+  ],
+  "exit_code": 0,
+  "volumes": "retained; no records deleted"
+}

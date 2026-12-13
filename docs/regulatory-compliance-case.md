@@ -12,8 +12,8 @@ This case is structured as claim → argument → evidence → residual gap. The
 ## Top-level claim
 
 > When an AI system sends its interaction events to TraceAI, TraceAI keeps an
-> accurate, ordered, tamper-evident history of those events, including human
-> review and corrections, and can present it for audit, so that the operator can
+> ordered history of the submitted events, retaining originals alongside human
+> review and linked corrections, and can present it for audit, so that the operator can
 > use it as part of its evidence for Art. 12, 14 and 26 obligations.
 
 Scope assumptions:

@@ -1,7 +1,7 @@
 openapi: 3.1.1
 info:
   title: TraceAI testing interface (tester and system /test endpoints)
-  version: 1.3.0
+  version: 1.4.0
   description: >-
     Course cross-team testing interface. The pod project API is described in
     contracts/openapi.json. Error bodies on these endpoints are {message, source}.
@@ -44,12 +44,21 @@ components:
         results: {type: array, items: {$ref: '#/components/schemas/Result'}}
         coverage:
           type: object
-          required: [code, component, system, model]
+          required: [code, component, system]
+          description: Model is required only for own-team runs and must be omitted for cross-team runs. Validate the relationship from the registered tester and target identities.
           properties:
             code: {$ref: '#/components/schemas/Measure'}
             component: {$ref: '#/components/schemas/Measure'}
             system: {$ref: '#/components/schemas/Measure'}
             model: {$ref: '#/components/schemas/Measure'}
+    OwnTeamSuiteReport:
+      allOf:
+        - {$ref: '#/components/schemas/SuiteReport'}
+        - {properties: {coverage: {required: [model]}}}
+    CrossTeamSuiteReport:
+      allOf:
+        - {$ref: '#/components/schemas/SuiteReport'}
+        - {properties: {coverage: {not: {required: [model]}}}}
 paths:
   /:
     get:

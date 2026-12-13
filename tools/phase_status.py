@@ -63,13 +63,14 @@ def criterion_checks(criterion, checks):
 
 
 def requirement_entry(req, data, checks, results):
-    names, evidence = [], []
+    names, evidence, scope_gaps = [], [], []
     for ac in req['acceptanceCriteria']:
         criterion = data['acceptanceCriteria'][ac]
         ac_names = criterion_checks(criterion, checks)
         names += ac_names
         if criterion.get('localEvidence'):
             evidence.append(f"{ac} ({criterion['localEvidence']}; local/CI evidence, not verified by this evaluator run)")
+            scope_gaps.append(f'{ac} also requires separate local/integration evidence.')
         if ac_names:
             counts = tally(ac_names, results)
             evidence.append(f"{ac} ({counts['passed']}/{counts['total']} checks passed)")
@@ -77,22 +78,27 @@ def requirement_entry(req, data, checks, results):
             evidence.append(f"{ac} ({criterion['otherEvidence']}; not part of this run)")
         else:
             evidence.append(f'{ac} (not automated yet)')
+        if not ac_names:
+            scope_gaps.append(f'{ac} is not exercised by this run.')
     if req.get('checks'):
         names += req['checks']
         counts = tally(req['checks'], results)
         evidence.append(f"{counts['passed']}/{counts['total']} related checks passed")
     counts = tally(list(dict.fromkeys(names)), results)
-    gaps = []
+    gaps = list(scope_gaps)
     if counts['failed']:
         gaps.append('failing checks: ' + ', '.join(counts['failed']) + '.')
     if counts['unrun']:
         gaps.append(f"{len(counts['unrun'])} check(s) did not run.")
     if req['missing']:
         gaps.append(req['missing'])
-    status = 'partial' if gaps else 'complete'
-    lines = [f"{req['id']} - {req['name']} | Status: {status} | Demonstrated by: {'; '.join(evidence)}"]
+    status = ('not verified by this run' if not counts['total'] else
+              'partial' if gaps else 'verified for mapped checks')
+    implementation = 'worked on' if req.get('workedOn') else 'not recorded'
+    lines = [f"{req['id']} - {req['name']} | Status: {status} | Implementation inventory: {implementation}"
+             f" | Evidence and scope: {'; '.join(evidence)}"]
     if gaps:
-        lines.append('  If partial: ' + ' '.join(gaps))
+        lines.append('  Scope or remaining gaps: ' + ' '.join(gaps))
     return lines
 
 

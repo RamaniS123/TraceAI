@@ -1,0 +1,42 @@
+{
+  "code_revision": "0bfb7f1a2c01911f5829a8d824fb0837d0c7ca98",
+  "container_command": [
+    "docker",
+    "--host=unix:///var/run/docker.sock",
+    "run",
+    "--detach",
+    "--name",
+    "traceai-fix-validation-app",
+    "--network",
+    "host",
+    "--env",
+    "TRACEAI_DATABASE_URL",
+    "--env",
+    "TRACEAI_API_TOKEN",
+    "--env",
+    "TRACEAI_RESET_TOKEN",
+    "--env",
+    "TRACEAI_TEST_RESET_ENABLED",
+    "--env",
+    "PORT",
+    "traceai-audit-fixes:0bfb7f1"
+  ],
+  "container_exit": 0,
+  "browser_server_command": [
+    "/tmp/traceai-audit-venv/bin/python",
+    "-m",
+    "uvicorn",
+    "traceai.main:create_app",
+    "--factory",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "46199"
+  ],
+  "browser_command": [
+    "node",
+    "/workspace/TraceAI-latest-audit/tests/browser/frontend.cjs"
+  ],
+  "browser_exit": 0,
+  "scope": "new disposable regression database only; environment secret values omitted"
+}
