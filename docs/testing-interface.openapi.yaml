@@ -74,6 +74,7 @@ paths:
         On the tester base URL the body is {target_url}. On the system base URL the
         body is {session_id, setup} and the reset bearer token is required.
         Tester targets must have an operator-approved origin; unapproved targets return 403 before outbound requests.
+        Session admission and setup-rate conflicts return 409 before outbound setup.
       requestBody:
         required: true
         content:
@@ -89,7 +90,7 @@ paths:
             application/json:
               schema: {type: object, required: [session_id], properties: {session_id: {type: string, minLength: 1}}}
         default:
-          description: 400 invalid, 401 missing token (system), 403 reset disabled or tester target unapproved, 409 existing ID, 500 failure; target errors are forwarded by the tester
+          description: 400 invalid, 401 missing token (system), 403 reset disabled or tester target unapproved, 409 existing ID or admission/rate conflict, 500 failure; target errors are forwarded by the tester
           content: {application/json: {schema: {$ref: '#/components/schemas/Problem'}}}
   /test/run:
     post:
@@ -104,7 +105,7 @@ paths:
           description: Complete suite report
           content: {application/json: {schema: {$ref: '#/components/schemas/SuiteReport'}}}
         default:
-          description: 400 invalid, 404 unknown session, 409 already run, 500 tester aborted (stored report available)
+          description: 400 invalid, 404 unknown or expired session, 409 already run, 500 tester aborted (stored report available)
           content: {application/json: {schema: {$ref: '#/components/schemas/Problem'}}}
   /test/report:
     get:
@@ -116,5 +117,5 @@ paths:
           description: "Tester returns a SuiteReport; system returns {session_id, coverage: {code}}"
           content: {application/json: {schema: {type: object}}}
         default:
-          description: 400 missing session_id, 404 unknown session, 409 not finished / still preparing
+          description: 400 missing session_id, 404 unknown, expired or evicted session, 409 not finished / still preparing
           content: {application/json: {schema: {$ref: '#/components/schemas/Problem'}}}

@@ -11,16 +11,16 @@ deployment.
 |---|---|---|---|---|
 | LIM-01 | Free-tier cold start delays the first response; there is no availability SLA | REQ-14 | Medium | Probe `GET /health` before demos and runs (`tools/check_release_health.py`) |
 | LIM-02 | Reset clears the whole shared synthetic dataset; concurrent test runs interfere | REQ-10, 14 | Medium | One resetting session at a time; save reports first |
-| LIM-03 | Tester sessions, reports and line-coverage counts are held in memory and lost on restart | REQ-14 | Medium | Download report JSON promptly; start a new session after a restart |
+| LIM-03 | Tester sessions, reports and line-coverage counts are held in memory and lost on restart; bounded retention also expires or evicts old reports | REQ-14 | Medium | Download report JSON promptly; start a new session after a restart |
 | LIM-04 | Performance not measured on Render or against the peer. The local 1,000-request profile passed, but the pod has not agreed the profile. | REQ-13 (AC-10) | Medium | Treat [local results](phase-5-performance-results.json) as supporting evidence only |
 | LIM-05 | The browser may round very large numbers | REQ-06 | Low | Use the raw JSON or API for exact values |
 | LIM-07 | Hosted database expiry and retention unknown; no backups or export schedule; no six-month retention (EU AI Act Art. 19 / 26(6)) | REQ-09 | **High** | Owner checks the Render dashboard, exports records and arranges continued hosting |
-| LIM-08 | The public tester can trigger approved resets; no caller authentication, rate limit, admission limit or session expiry | Security | **High** | Synthetic use only; restrict at ingress before any real data ([C-R1](cybersecurity-case.md)) |
+| LIM-08 | The public tester can trigger approved resets; no caller authentication. Process-local session expiry, setup-rate and admission limits reduce uncontrolled resource consumption but do not prevent an unauthorized caller | Security | **High** | Synthetic use only; restrict at ingress before any real data ([C-R1](cybersecurity-case.md)) |
 | LIM-09 | An approved HTTP peer exposes bearer tokens in transit | Security | **High** | Require HTTPS peers ([C-R3](cybersecurity-case.md)) |
 | LIM-10 | No user accounts, tenant-scoped authorization or cross-interaction search; the API token grants access to all records | REQ-11 | Medium | Not for multi-tenant use |
 | LIM-12 | The 5 s database statement timeout exceeds the 1 s latency target and does not cap total request time (runbook FM-03) | REQ-13 | Medium | Candidate fix: concurrency and time budgets with a safe 503. Not implemented. |
 | LIM-13 | Own-team model coverage evaluates 17/20 phase6-design-v1 requirements; storage/commit failure, exact storage precision and process restart need local evidence | Testing | Low | Covered by PostgreSQL integration tests instead (AC-06) |
-| LIM-14 | Coverage observes process-wide traffic since setup; reads are non-destructive; project requests do not identify a session | Testing | Low | An admitted handoff seals prior counts. Setup rejects in-flight/unreported traffic; callers must not resume an old suite after handoff. Pre-setup imports are excluded. |
+| LIM-14 | Coverage observes process-wide traffic since setup; reads are non-destructive; project requests do not identify a session | Testing | Low | An admitted handoff or expired lease seals prior counts. Setup rejects in-flight traffic and unreported active leases; callers must not resume an old suite after handoff. Pre-setup imports are excluded. |
 | LIM-15 | Render resource limits (memory, CPU, database size and connections) not recorded; runbook items L-01 to L-09 | Operations | Medium | Render owner to fill these in from the dashboard |
 | LIM-16 | No cryptographic tamper evidence; integrity relies on API immutability and a trusted database operator | REQ-09 | Medium | Hash-chained or signed records |
 

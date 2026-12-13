@@ -192,3 +192,36 @@ been read is an explicit handoff; the old caller must not resume project calls
 after that handoff. Unlabelled late traffic cannot be identified as belonging to
 an old session. External monitoring also counts as traffic and may require a new
 coverage read before handoff. These limits are not concurrent session isolation.
+
+
+### Bounded tester sessions (Phase 6 hardening)
+
+The project API and course report format remain unchanged. Limits are process-local,
+configurable with optional environment variables; no new credentials are required.
+
+| Environment variable | Default | Meaning |
+|---|---:|---|
+| `TRACEAI_TEST_SESSION_TTL_SECONDS` | 900 | Maximum time a ready tester session can wait to start; system lease also includes the setup/run/report time budgets |
+| `TRACEAI_TEST_REPORT_TTL_SECONDS` | 3600 | Retention of completed/aborted tester reports and retired system coverage snapshots |
+| `TRACEAI_TEST_SESSION_LIMIT` | 128 | Maximum stored sessions per registry; oldest retired reports can be evicted earlier when full |
+| `TRACEAI_TESTER_CONCURRENT_LIMIT` | 2 | Maximum preparing, ready or running tester suites across approved origins |
+| `TRACEAI_TESTER_SETUP_LIMIT_PER_MINUTE` | 12 | Sliding-window limit on admitted tester setup attempts, including failed outbound setup |
+
+Expired or evicted IDs return the existing 404 problem format. Setup admission
+or rate conflicts use the existing 409 problem format and make no outbound
+setup/reset request. Cleanup is lazy on subsequent testing-interface requests.
+Running tester suites and in-flight project requests are never evicted. A system
+lease can expire after its time budget without a coverage read, permitting
+recovery from an abandoned session; its last coverage snapshot remains readable
+until expiry/eviction. After this handoff, callers must not resume old project
+requests. These bounds do not authenticate callers, isolate projects, or provide
+a distributed rate limiter; save evidence promptly and coordinate synthetic runs.
+
+For own-team release verification, add `--strict-coverage` to
+`tools/check_testing_interface.py --same-team --allow-test-reset`. It requires
+measured code and model counts, compares the tester code measurement with the
+independent system snapshot, and recomputes model coverage from the local design
+inventory. The system snapshot may contain additional observed lines, but its
+denominator must match and counts must not decrease. Cross-team checks still
+accept the course's nullable measurements. CI enables strict coverage for the
+own-team test.

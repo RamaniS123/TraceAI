@@ -42,7 +42,7 @@ administrator.
 | C-06 (SEC-02) | Peer credentials sent to the wrong host | Tokens are chosen by exact target origin and never come from the caller. Redirects are not followed. | Redirect regression and token-scoping tests (`tests/test_testing_interface.py`) | — |
 | C-07 | Vulnerable third-party dependencies | Pinned lock files. CI runs `pip-audit` on both locks and fails if any known vulnerability is found. Phase 6 bumped `certifi` and `opentelemetry-api` for published advisories. | CI "Static analysis" step | New advisories appear over time; CI must keep running |
 | C-08 | Insecure code patterns | CI runs `bandit` over `src`. Two documented suppressions in `startup.py`: binding to all interfaces is required by the container, and `execv` takes a fixed argument list with no shell. `ruff` runs the pyflakes and syntax-error rules. | CI "Static analysis" step | Static tools give limited coverage |
-| C-09 (SEC-07) | Public tester triggers resets or exhausts CPU and memory | A per-run deadline of 240 s (30 s per check) and body-size bounds. Only approved targets can be reset. | Run-budget abort test | **Open:** no caller authentication, rate limit, admission limit or session expiry (C-R1) |
+| C-09 (SEC-07) | Public tester triggers resets or exhausts CPU and memory | A per-run deadline of 240 s (30 s per check), body-size bounds, bounded session retention, and process-local setup-rate/admission limits. Only approved targets can be reset. | Run-budget abort test | **Open:** callers are not authenticated; process-local limits are not a complete DoS defense (C-R1) |
 | C-10 (SEC-08) | Plaintext transport to a peer | HTTPS on Render. An HTTP peer works only if the operator explicitly approves it. | Configuration review | **Open:** an approved HTTP peer exposes tokens on the network path (C-R3) |
 | C-11 | Loss of records (availability, integrity) | Startup migrations; a health check that returns 503; storage failures return a safe 503 and never a false success. | AC-06 and AC-07 tests; [Phase 6 runbook](phase-6-runbook.md) FM-01 | **Open:** database expiry and backups unconfirmed (LIM-07) |
 
@@ -50,7 +50,7 @@ administrator.
 
 | ID | Risk | Severity | Required before real data |
 |---|---|---|---|
-| C-R1 | Anyone can call the public tester and reset approved synthetic data. No rate or admission limits. | High | Restrict `/tester` and `/test/*` at ingress or add caller authentication; add rate limits and session expiry |
+| C-R1 | Anyone can call the public tester and reset approved synthetic data despite bounded session retention and admission/setup-rate limits. | High | Restrict `/tester` and `/test/*` at ingress or add caller authentication; consider distributed rate limits |
 | C-R2 | Shared bearer tokens that never expire and can't be revoked; no per-user or tenant authorization | Medium | Per-user credentials, rotation and revocation, tenant-scoped access |
 | C-R3 | An approved HTTP peer exposes credentials | High | Require HTTPS for all peers |
 | C-R4 | Hosting or database operator compromise; no tamper-evident log | Medium | Hash-chained or signed records, least-privilege database roles |
