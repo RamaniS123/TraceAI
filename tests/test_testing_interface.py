@@ -271,11 +271,11 @@ def test_setup_redirect_is_not_followed(client, seen):
 
 
 def test_model_coverage_uses_versioned_design_requirements_and_complete_check_mappings():
-    from traceai.testing_interface import DESIGN, MODEL_REQUIREMENTS, model_coverage
-    from tools.run_phase3_api_tests import planned_checks, ROOT
+    from traceai.testing_interface import DESIGN, MODEL_REQUIREMENTS, load_tool, model_coverage
+    runner = load_tool('run_phase3_api_tests')
     assert DESIGN['version'] == 'phase6-design-v1'
     assert len({item['id'] for item in MODEL_REQUIREMENTS}) == len(MODEL_REQUIREMENTS) == 20
-    full = planned_checks(ROOT, include_reports=True)
+    full = runner.planned_checks(runner.ROOT, include_reports=True)
     known = {check['name'] for check in full}
     assert all(set(item['checks']).issubset(known) for item in MODEL_REQUIREMENTS)
     assert model_coverage([])['covered'] == 0
