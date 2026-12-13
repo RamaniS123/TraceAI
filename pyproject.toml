@@ -32,4 +32,11 @@ traceai = ["openapi.json", "design-requirements.json", "static/*.html", "static/
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["integration: requires a migrated isolated PostgreSQL test database", "phase4: Phase 4 increment checks"]
+markers = [
+  "integration: requires a migrated isolated PostgreSQL test database",
+  "blackbox: HTTP-only tests against TRACEAI_BASE_URL (ours or another team's deployment)",
+  "phase3: tests for Phase 3 requirements",
+  "phase4: Phase 4 increment checks",
+  "no_reset: skip the automatic reset before this test",
+]
+
