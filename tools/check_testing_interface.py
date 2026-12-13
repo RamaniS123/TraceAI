@@ -20,6 +20,7 @@ import httpx
 
 OUTCOMES = {'pass', 'fail', 'error', 'skip'}
 SOURCES = {'tester', 'system', 'communication', 'unknown'}
+DESIGN_INVENTORY = Path(__file__).resolve().parents[1] / 'src/traceai/design-requirements.json'
 
 
 def measure_problems(name, measure):
@@ -65,6 +66,40 @@ def report_problems(report, session_id, target, same_team=False):
         found += measure_problems('model', coverage.get('model'))
     elif 'model' in coverage:
         found.append('Cross-team reports must omit coverage.model')
+    return found
+
+
+def strict_coverage_problems(report, system_code, inventory_path=DESIGN_INVENTORY):
+    """Extra own-team checks; peer reports retain the course's nullable format."""
+    found = []
+    coverage = report['coverage']
+    for name, measure in [('tester code', coverage['code']), ('system code', system_code),
+                          ('model', coverage['model'])]:
+        if not isinstance(measure, dict) or measure_problems(name, measure):
+            found.append(f'Strict coverage: {name} has an invalid measurement.')
+        elif measure.get('covered') is None or measure.get('total', 0) <= 0:
+            found.append(f'Strict coverage: {name} must be measured with a positive total.')
+    if found:
+        return found
+    tester_code = coverage['code']
+    # The independently fetched live snapshot may legitimately have more hits,
+    # but cannot have a different denominator or lose observed lines.
+    if (system_code['total'] != tester_code['total'] or
+            system_code['covered'] < tester_code['covered']):
+        found.append('Strict coverage: tester code coverage is inconsistent with the system report.')
+    try:
+        inventory = json.loads(inventory_path.read_text(encoding='utf-8'))
+        requirements = inventory['requirements']
+        evaluated = {row['test_id'] for row in report['results']
+                     if row['outcome'] in ('pass', 'fail')}
+        expected = sum(bool(item['checks']) and set(item['checks']).issubset(evaluated)
+                       for item in requirements)
+    except (OSError, ValueError, KeyError, TypeError):
+        return found + ['Strict coverage: could not read the local design requirement inventory.']
+    model = coverage['model']
+    if (model['total'] != len(requirements) or model['covered'] != expected or
+            inventory.get('version', '') not in model['basis']):
+        found.append('Strict coverage: model counts or basis do not match the local design inventory.')
     return found
 
 
@@ -124,7 +159,7 @@ def preflight(http, tester, target, evidence):
     return 0 if evidence['status']=='ready' else 1
 
 
-def execute(http, tester, target, evidence, require_pass, same_team=False):
+def execute(http, tester, target, evidence, require_pass, same_team=False, strict_coverage=False):
     setup = request(http,evidence,'tester_setup','POST',tester+'/test/setup',json={'target_url':target})
     body = object_body(setup) if setup is not None else None
     sid = body.get('session_id') if body else None
@@ -148,6 +183,8 @@ def execute(http, tester, target, evidence, require_pass, same_team=False):
         evidence['problems'].append('System report did not return matching session and valid code coverage.')
     else:
         evidence['system_report'] = system_body
+        if strict_coverage and not found:
+            evidence['problems'] += strict_coverage_problems(report, code)
     if run is None or run.status_code != 200:
         evidence['problems'].append('Tester run did not return HTTP 200; any stored results are partial evidence.')
     elif report is not None and object_body(run) != report:
@@ -187,6 +224,8 @@ def main(argv=None, *, transport=None):
     parser.add_argument('--timeout', type=float,default=600)
     parser.add_argument('--require-pass', action='store_true')
     parser.add_argument('--same-team', action='store_true', help='Tester and target belong to the same team; require model coverage. Default is cross-team.')
+    parser.add_argument('--strict-coverage', action='store_true',
+                        help='Own-team suite only: require real code coverage and check model counts.')
     parser.add_argument('--report',type=Path,default=Path('reports/testing-interface.json'))
     args = parser.parse_args(argv)
     evidence = {'schema_version':1,'run_id':str(uuid4()),'started_at':datetime.now(timezone.utc).isoformat(),
@@ -196,15 +235,18 @@ def main(argv=None, *, transport=None):
         tester,target = base_url(args.tester),base_url(args.target)
         if tester==target or not math.isfinite(args.timeout) or args.timeout<=0:
             raise ValueError('Invalid configuration')
+        if args.strict_coverage and (not args.same_team or args.preflight):
+            raise ValueError('Strict coverage requires an own-team suite')
         if not args.preflight and not args.allow_test_reset:
             raise ValueError('Reset authorization is required')
-        evidence.update(tester_url=tester,target_url=target,relationship='same-team' if args.same_team else 'cross-team')
+        evidence.update(tester_url=tester,target_url=target,relationship='same-team' if args.same_team else 'cross-team',
+                        strict_coverage=args.strict_coverage)
     except ValueError:
-        evidence['problems'].append('Use distinct valid base URLs, a finite positive timeout, and --preflight or --allow-test-reset.')
+        evidence['problems'].append('Use distinct valid base URLs, a finite positive timeout, and --preflight or --allow-test-reset. Strict coverage requires --same-team and a suite run.')
         code = 2
     else:
         with httpx.Client(timeout=args.timeout,transport=transport,follow_redirects=False) as http:
-            code = preflight(http,tester,target,evidence) if args.preflight else execute(http,tester,target,evidence,args.require_pass,args.same_team)
+            code = preflight(http,tester,target,evidence) if args.preflight else execute(http,tester,target,evidence,args.require_pass,args.same_team,args.strict_coverage)
     evidence['finished_at'] = datetime.now(timezone.utc).isoformat()
     try:
         for key in ('suite_report','system_report'):

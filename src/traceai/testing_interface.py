@@ -4,6 +4,7 @@ The tester wraps tools/run_phase3_api_tests.py, so the CLI, CI and this service 
 same checks. Tester and system test endpoints use {"message", "source"} error bodies, as
 the course testing-interface specification requires.
 """
+from collections import deque
 import importlib.util
 import asyncio
 from importlib.resources import files
@@ -12,7 +13,7 @@ import os
 from pathlib import Path
 from secrets import compare_digest
 import threading
-from time import monotonic
+from time import monotonic, monotonic as session_clock
 from urllib.parse import urlsplit
 from uuid import uuid4
 
@@ -69,7 +70,62 @@ def init_state(app):
     app.state.tester_sessions = {}
     app.state.tester_lock = threading.Lock()
     app.state.tester_preparing = set()
+    app.state.tester_setup_attempts = deque()
     app.state.tester_transport = None  # Tests inject an httpx.MockTransport here.
+
+
+def retire_system_session(state, now):
+    """Called under system_state_lock, only when no project request is in flight."""
+    active = state.system_active_session
+    if active is None:
+        return
+    item = state.system_sessions[active]
+    line_coverage.finish(item['coverage_key'])
+    item['expires_at'] = now + state.settings.test_report_ttl_seconds
+    state.system_active_session = None
+
+
+def prune_system_sessions(state, now, *, make_room=False):
+    """Expire session leases and bound old coverage snapshots under the system lock."""
+    active = state.system_active_session
+    if (active is not None and not state.project_requests and
+            state.system_sessions[active]['expires_at'] <= now):
+        retire_system_session(state, now)
+    sessions = state.system_sessions
+    for sid, item in list(sessions.items()):
+        if sid != state.system_active_session and item['status'] == 'ready' and item['expires_at'] <= now:
+            line_coverage.forget(item['coverage_key'])
+            del sessions[sid]
+    if make_room:
+        while len(sessions) >= state.settings.test_session_limit:
+            # Dict insertion order is oldest-first; never evict an active preparation.
+            oldest = next((sid for sid, item in sessions.items()
+                           if sid != state.system_active_session and item['status'] == 'ready'), None)
+            if oldest is None:
+                break
+            line_coverage.forget(sessions.pop(oldest)['coverage_key'])
+
+
+def prune_tester_sessions(state, now, *, make_room=False):
+    """Called under tester_lock; never expire a running suite."""
+    sessions = state.tester_sessions
+    for sid, item in list(sessions.items()):
+        if item['status'] != 'running' and item['expires_at'] <= now:
+            del sessions[sid]
+    if make_room:
+        while len(sessions) + len(state.tester_preparing) >= state.settings.test_session_limit:
+            oldest = next((sid for sid, item in sessions.items()
+                           if item['status'] in ('done', 'aborted')), None)
+            if oldest is None:
+                break
+            del sessions[oldest]
+
+
+def complete_tester_session(state, session, status, report):
+    """Keep terminal reports available for a bounded interval."""
+    with state.tester_lock:
+        session.update(status=status, report=report,
+                       expires_at=session_clock() + state.settings.test_report_ttl_seconds)
 
 
 class SessionTrafficGuard:
@@ -118,31 +174,39 @@ async def system_setup(request: Request):
     async with request.app.state.system_setup_lock:
         sessions = request.app.state.system_sessions
         with request.app.state.system_state_lock:
+            now = session_clock()
+            prune_system_sessions(request.app.state, now)
             if session_id in sessions:
                 return problem(409, 'This session ID already exists; use a new ID.', 'system')
             active = request.app.state.system_active_session
             if (request.app.state.project_requests or
                     (active is not None and not sessions[active]['reported'])):
                 return problem(409, 'The active session must finish its project requests and retrieve coverage before another setup.', 'system')
+            # Retire old measurements only after admission; no rejected setup resets data.
+            retire_system_session(request.app.state, now)
+            prune_system_sessions(request.app.state, now, make_room=True)
             request.app.state.system_preparing = True
-            request.app.state.system_active_session = None
-        # Close the previous measurement before resetting, even if its report was
-        # never fetched. Opaque keys avoid collisions between application instances.
+            key = str(uuid4())
+            sessions[session_id] = {'status': 'preparing', 'coverage_key': key,
+                                    'reported': False, 'expires_at': now}
+        # Freeze any orphaned process measurement (e.g. an earlier local app instance).
         line_coverage.stop()
-        key = str(uuid4())
-        sessions[session_id] = {'status': 'preparing', 'coverage_key': key, 'reported': False}
         try:
             await run_in_threadpool(reset_events, request.app.state.engine)
         except SQLAlchemyError:
-            del sessions[session_id]
+            with request.app.state.system_state_lock:
+                del sessions[session_id]
             return problem(500, 'Could not reset the test dataset.', 'system')
-        except Exception:
-            del sessions[session_id]
+        except BaseException:
+            with request.app.state.system_state_lock:
+                del sessions[session_id]
             raise
         else:
             line_coverage.start(key)
             with request.app.state.system_state_lock:
-                sessions[session_id]['status'] = 'ready'
+                sessions[session_id].update(status='ready',
+                                            expires_at=session_clock() + settings.test_session_ttl_seconds
+                                            + SETUP_TIMEOUT + RUN_TIMEOUT + CHECK_TIMEOUT)
                 request.app.state.system_active_session = session_id
         finally:
             with request.app.state.system_state_lock:
@@ -155,12 +219,13 @@ def system_report(request: Request):
     session_id = request.query_params.get('session_id')
     if not session_id:
         return problem(400, 'The session_id query parameter is required.', 'system')
-    state = request.app.state.system_sessions.get(session_id)
-    if state is None:
-        return problem(404, 'Unknown session.', 'system')
-    if state['status'] != 'ready':
-        return problem(409, 'Session preparation is still in progress.', 'system')
     with request.app.state.system_state_lock:
+        prune_system_sessions(request.app.state, session_clock())
+        state = request.app.state.system_sessions.get(session_id)
+        if state is None:
+            return problem(404, 'Unknown session.', 'system')
+        if state['status'] != 'ready':
+            return problem(409, 'Session preparation is still in progress.', 'system')
         counts = line_coverage.read(state['coverage_key'])
         if (request.app.state.system_active_session == session_id
                 and not request.app.state.project_requests):
@@ -267,10 +332,25 @@ def forwarded_error(response):
 def prepare_target(app, target_url):
     target_origin = origin(target_url)
     with app.state.tester_lock:
+        now = session_clock()
+        prune_tester_sessions(app.state, now)
         if (target_origin in app.state.tester_preparing or any(
                 origin(session['target_url']) == target_origin and session['status'] in ('ready', 'running')
                 for session in app.state.tester_sessions.values())):
             return problem(409, 'Another suite already reserves this target; run it or retrieve its completed report first.', 'tester')
+        active = len(app.state.tester_preparing) + sum(
+            item['status'] in ('ready', 'running') for item in app.state.tester_sessions.values())
+        if active >= app.state.settings.tester_concurrent_limit:
+            return problem(409, 'Tester admission limit reached; retry after active suites finish.', 'tester')
+        attempts = app.state.tester_setup_attempts
+        while attempts and attempts[0] <= now - 60:
+            attempts.popleft()
+        if len(attempts) >= app.state.settings.tester_setup_limit_per_minute:
+            return problem(409, 'Tester setup rate limit reached; retry later.', 'tester')
+        prune_tester_sessions(app.state, now, make_room=True)
+        if len(app.state.tester_sessions) + len(app.state.tester_preparing) >= app.state.settings.test_session_limit:
+            return problem(409, 'Tester session capacity reached; retry later.', 'tester')
+        attempts.append(now)
         app.state.tester_preparing.add(target_origin)
     try:
         return prepare_reserved_target(app, target_url)
@@ -297,7 +377,9 @@ def prepare_reserved_target(app, target_url):
     if confirmed != session_id:
         return problem(500, 'Target system setup did not return the supplied session ID.', 'system')
     with app.state.tester_lock:
-        app.state.tester_sessions[session_id] = {'target_url': target_url, 'status': 'ready', 'report': None}
+        app.state.tester_sessions[session_id] = {
+            'target_url': target_url, 'status': 'ready', 'report': None,
+            'expires_at': session_clock() + app.state.settings.test_session_ttl_seconds}
     return JSONResponse(status_code=201, content={'session_id': session_id})
 
 
@@ -465,11 +547,9 @@ def execute(app, session_id, session):
         elif not checks:
             report['results'].append({'test_id': 'tester-start', 'outcome': 'error', 'source': 'tester',
                                       'message': f'The tester could not load its test plan ({type(exc).__name__}).'})
-        with app.state.tester_lock:
-            session.update(status='aborted', report=report)
+        complete_tester_session(app.state, session, 'aborted', report)
         return problem(500, 'The tester aborted; retrieve the stored report with /test/report.', 'tester')
-    with app.state.tester_lock:
-        session.update(status='done', report=report)
+    complete_tester_session(app.state, session, 'done', report)
     return JSONResponse(status_code=200, content=report)
 
 
@@ -480,6 +560,7 @@ async def tester_run(request: Request):
     if not isinstance(session_id, str) or not session_id:
         return problem(400, 'Body must be {"session_id": "<id from /test/setup>"}.', 'tester')
     with request.app.state.tester_lock:
+        prune_tester_sessions(request.app.state, session_clock())
         session = request.app.state.tester_sessions.get(session_id)
         if session is None:
             return problem(404, 'Unknown tester session.', 'tester')
@@ -495,6 +576,7 @@ def tester_report(request: Request):
     if not session_id:
         return problem(400, 'The session_id query parameter is required.', 'tester')
     with request.app.state.tester_lock:
+        prune_tester_sessions(request.app.state, session_clock())
         session = request.app.state.tester_sessions.get(session_id)
         if session is None:
             return problem(404, 'Unknown tester session.', 'tester')

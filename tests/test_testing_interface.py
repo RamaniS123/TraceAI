@@ -312,3 +312,116 @@ def test_line_coverage_counts_only_package_lines_and_restarts_per_session():
     assert after['total'] == first['total'] and after['covered'] > first['covered']
     assert all(path in line_coverage._FILES for path, _ in line_coverage._hits)
     assert line_coverage.start() and line_coverage.measure()['covered'] <= line_coverage.measure()['total']
+
+
+def test_abandoned_ready_tester_session_expires(client, seen, monkeypatch):
+    now = [1000.0]
+    monkeypatch.setattr('traceai.testing_interface.session_clock', lambda: now[0])
+    sid = setup_session(client)
+    assert_error_body(client.post('/tester/test/setup', json={'target_url': TARGET}), 409, 'tester')
+    before = len(seen)
+    now[0] += client.app.state.settings.test_session_ttl_seconds
+    assert_error_body(client.post('/tester/test/run', json={'session_id': sid}), 404, 'tester')
+    assert_error_body(client.get('/tester/test/report', params={'session_id': sid}), 404, 'tester')
+    assert setup_session(client) != sid
+    assert len(seen) == before + 1
+
+
+def test_active_tester_limit_rejects_before_outbound_setup(client, seen, monkeypatch):
+    second = 'https://second.test/system'
+    third = 'https://third.test/system'
+    monkeypatch.setenv('TRACEAI_TESTER_ALLOWED_TARGETS', json.dumps([TARGET, second, third]))
+    setup_session(client)
+    assert client.post('/tester/test/setup', json={'target_url': second}).status_code == 201
+    assert_error_body(client.post('/tester/test/setup', json={'target_url': third}), 409, 'tester')
+    assert len(seen) == 2
+
+
+def test_setup_rate_limit_uses_bounded_window(client, seen, monkeypatch):
+    now = [1000.0]
+    monkeypatch.setattr('traceai.testing_interface.session_clock', lambda: now[0])
+    client.app.state.settings.tester_setup_limit_per_minute = 1
+    sid = setup_session(client)
+    assert client.post('/tester/test/run', json={'session_id': sid}).status_code == 200
+    before = len(seen)
+    assert_error_body(client.post('/tester/test/setup', json={'target_url': TARGET}), 409, 'tester')
+    assert len(seen) == before
+    now[0] += 60
+    assert setup_session(client) != sid
+
+
+def test_completed_reports_expire_and_history_is_bounded(client, monkeypatch):
+    now = [1000.0]
+    monkeypatch.setattr('traceai.testing_interface.session_clock', lambda: now[0])
+    client.app.state.settings.test_session_limit = 2
+    def finish():
+        sid = setup_session(client)
+        assert client.post('/tester/test/run', json={'session_id': sid}).status_code == 200
+        return sid
+    first, second = finish(), finish()
+    assert client.get('/tester/test/report', params={'session_id': first}).status_code == 200
+    third = finish()
+    assert_error_body(client.get('/tester/test/report', params={'session_id': first}), 404, 'tester')
+    assert client.get('/tester/test/report', params={'session_id': second}).status_code == 200
+    assert len(client.app.state.tester_sessions) == 2
+    now[0] += client.app.state.settings.test_report_ttl_seconds
+    assert_error_body(client.get('/tester/test/report', params={'session_id': third}), 404, 'tester')
+    assert not client.app.state.tester_sessions
+
+
+def test_running_tester_session_is_not_expired(client, monkeypatch):
+    now = [1000.0]
+    monkeypatch.setattr('traceai.testing_interface.session_clock', lambda: now[0])
+    sid = setup_session(client)
+    with client.app.state.tester_lock:
+        client.app.state.tester_sessions[sid]['status'] = 'running'
+    now[0] += 100000
+    assert_error_body(client.get('/tester/test/report', params={'session_id': sid}), 409, 'tester')
+    assert_error_body(client.post('/tester/test/setup', json={'target_url': TARGET}), 409, 'tester')
+    assert sid in client.app.state.tester_sessions
+
+
+def test_system_lease_recovers_without_expiring_inflight_project_traffic(monkeypatch):
+    from traceai import line_coverage
+    now = [1000.0]
+    resets = []
+    monkeypatch.setattr('traceai.testing_interface.session_clock', lambda: now[0])
+    monkeypatch.setattr('traceai.testing_interface.reset_events', lambda engine: resets.append(True))
+    with TestClient(create_app(settings())) as client:
+        reset = {'Authorization': 'Bearer synthetic-reset-secret'}
+        def prepare(sid):
+            return client.post('/test/setup', json={'session_id': sid}, headers=reset)
+        assert prepare('old').status_code == 201
+        key = client.app.state.system_sessions['old']['coverage_key']
+        now[0] = client.app.state.system_sessions['old']['expires_at']
+        with client.app.state.system_state_lock:
+            client.app.state.project_requests = 1
+        assert_error_body(prepare('new'), 409, 'system')
+        assert len(resets) == 1
+        with client.app.state.system_state_lock:
+            client.app.state.project_requests = 0
+        assert prepare('new').status_code == 201
+        assert len(resets) == 2
+        assert client.get('/test/report', params={'session_id': 'old'}).status_code == 200
+        now[0] += client.app.state.settings.test_report_ttl_seconds
+        assert_error_body(client.get('/test/report', params={'session_id': 'old'}), 404, 'system')
+        assert key not in line_coverage._snapshots
+    line_coverage.stop()
+
+
+def test_system_history_cap_discards_only_retired_snapshots(monkeypatch):
+    from traceai import line_coverage
+    monkeypatch.setattr('traceai.testing_interface.reset_events', lambda engine: None)
+    with TestClient(create_app(settings(test_session_limit=2))) as client:
+        reset = {'Authorization': 'Bearer synthetic-reset-secret'}
+        for sid in ('first', 'second', 'third'):
+            assert client.post('/test/setup', json={'session_id': sid}, headers=reset).status_code == 201
+            if sid == 'first':
+                key = client.app.state.system_sessions[sid]['coverage_key']
+            assert client.get('/test/report', params={'session_id': sid}).status_code == 200
+        assert_error_body(client.get('/test/report', params={'session_id': 'first'}), 404, 'system')
+        assert client.get('/test/report', params={'session_id': 'second'}).status_code == 200
+        assert client.app.state.system_active_session == 'third'
+        assert len(client.app.state.system_sessions) == 2
+        assert key not in line_coverage._snapshots
+    line_coverage.stop()

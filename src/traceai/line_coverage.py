@@ -143,3 +143,11 @@ def read(session_id):
             return _counts()
         counts = _snapshots.get(session_id)
         return dict(counts) if counts is not None else None
+
+
+def forget(session_id):
+    """Discard an expired/evicted session's snapshot without affecting another session."""
+    with _lock:
+        if session_id == _active_session:
+            _stop_locked()
+        _snapshots.pop(session_id, None)
