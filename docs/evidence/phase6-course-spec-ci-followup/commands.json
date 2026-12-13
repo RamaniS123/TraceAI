@@ -1,0 +1,27 @@
+{
+  "tested_revision": "f6ebe4e312801c0047b5314149d0bd893de8a279",
+  "prior_ci_run": "https://github.com/RamaniS123/TraceAI/actions/runs/49063578664",
+  "prior_ci_result": "failure at Run tests; raw logs proxy-blocked; annotation only reports exit 1",
+  "local_before": {
+    "argv": [
+      "/tmp/traceai-audit-venv/bin/pytest",
+      "-q",
+      "/workspace/traceai-fix-validation/private/baseline_test_testing_interface.py::test_model_coverage_uses_versioned_design_requirements_and_complete_check_mappings",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "exit_code": 1,
+    "source": "99dcb3a test snapshot"
+  },
+  "local_after": {
+    "argv": [
+      "/tmp/traceai-audit-venv/bin/pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--junitxml=docs/evidence/phase6-course-spec-ci-followup/pytest.xml"
+    ],
+    "exit_code": 0
+  },
+  "application_source": "unchanged from 935b1ba; test import correction only"
+}
